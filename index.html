@@ -2034,7 +2034,9 @@ function showDock(actions){
   document.getElementById('dock').hidden=false;
   document.getElementById('actions').innerHTML=actions;
 }
-function nameNim(){return esc(Store.data.detectiveName)+' 탐정님'}
+// 이름을 안 적으면 학생마다 다른 번호 이름을 붙임 (예: 탐정1340)
+function autoName(){return '탐정'+(1000+Math.floor(Math.random()*9000))}
+function nameNim(){const n=Store.data.detectiveName||'';return esc(n)+(/^탐정\d/.test(n)?'님':' 탐정님')}
 
 /* 첫 소개 */
 const INTRO=[
@@ -2058,10 +2060,10 @@ function renderIntro(){
   const last=introIdx===INTRO.length-1;
   showDock(last
     ? `<label class="label" for="nameIn">탐정 등록부 · 이름</label>
-       <input class="name-in" id="nameIn" maxlength="12" autocomplete="off" placeholder="예: 김탐정" value="${esc(Store.data.detectiveName)}">
+       <input class="name-in" id="nameIn" maxlength="12" autocomplete="off" placeholder="비워 두면 자동 번호 (예: 탐정1340)" value="${esc(Store.data.detectiveName)}">
        <div class="row"><button class="btn" data-act="o-name" data-key="o-name">✒ 등록부에 서명하기</button></div>`
     : `<div class="row"><button class="btn" data-act="o-intro-next" data-key="o-next">다음 ▶</button>
-       ${Store.data.detectiveName?'<button class="btn sub" data-nav="#/home">건너뛰기</button>':''}</div>`);
+       <button class="btn sub" data-act="o-skip">건너뛰기</button></div>`);
   officeSay(INTRO[introIdx][1],INTRO[introIdx][0]);
   if(last) setTimeout(()=>{const i=document.getElementById('nameIn');i&&i.focus({preventScroll:true})},50);
 }
@@ -2145,9 +2147,9 @@ function officeAct(name,val){
     case 'o-intro-next': introIdx=Math.min(introIdx+1,INTRO.length-1);renderIntro();break;
     case 'o-name':{
       const v=document.getElementById('nameIn').value.trim();
-      if(!v){officeSay('등록부 칸이 비어 있어요. 이름을 한 글자 이상 적어 주세요!');return}
-      Store.data.detectiveName=v.slice(0,12);Store.save();introIdx=0;
+      Store.data.detectiveName=v?v.slice(0,12):autoName();Store.save();introIdx=0;
       location.hash='#/home';break;}
+    case 'o-skip': if(!Store.data.detectiveName){Store.data.detectiveName=autoName();Store.save()} introIdx=0;location.hash='#/home';break;
     case 'o-replay': introIdx=0;location.hash='#/intro';break;
     case 'o-notebook': document.getElementById('nbBtn').click();break;
     case 'o-save-card': saveCardImage();break;
@@ -2512,7 +2514,7 @@ function route(){
   if(m) return openCase(decodeURIComponent(m[1]));
   if(h==='#/intro') return renderIntro();
   if(h==='#/cases') return renderCases();
-  if(h==='#/home') return renderHome();
+  if(h==='#/home'){if(!Store.data.detectiveName){Store.data.detectiveName=autoName();Store.save()} return renderHome();}
   if(h==='#/notes') return renderNotes();
   if(h==='#/practice') return renderPractice();
   if(h==='#/card') return renderCard();
