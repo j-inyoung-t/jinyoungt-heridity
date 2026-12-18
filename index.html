@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-NHreNVRtN4s4ILkj5XLhBYKP1fHpLWhuXq6eRAUy17Y='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-C21RjH2jfdpWTdLAFwbXA7A/gRmOgboUWlJ8B/sjBWM='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>유전 탐정 사무소</title>
@@ -1397,12 +1397,47 @@ function newCaseState(ctx){
 function markWrong(st,step){if(st.first[step-1]===null) st.first[step-1]=false}
 function markRight(st,step){if(st.first[step-1]===null) st.first[step-1]=true}
 
+/* ---------- 풀던 사건 이어 하기: 화면이 바뀔 때마다 기기에 저장 ---------- */
+function progressSavable(){return view&&view.st&&view.st.mode!=='training'&&!view.ctx.c.practice&&CASE_BY_ID[caseIdOf()]}
+function caseIdOf(){return view.ctxs?view.ctxs[0].c.comboOf.id:view.ctx.c.id}
+function saveProgress(){
+  if(!progressSavable()) return;
+  const st=view.st, id=caseIdOf(), P=Store.data.progress||(Store.data.progress={});
+  if(st.step==='done'){if(P[id]){delete P[id];Store.save()}return}
+  const untouched=st.step===1&&!st.s1.sel.length&&!st.s1.trio&&!st.hintsUsed&&!(st.obs&&st.obs.seen.length)&&!st.part;
+  if(untouched){if(P[id]){delete P[id];Store.save()}return}
+  P[id]=cleanProgress({step:st.step,part:st.part||0,s1:st.s1,sentences:st.sentences||[],geno:st.geno,active:st.active,s2done:st.s2done,
+    first:st.first,hintLevel:st.hintLevel,hintsUsed:st.hintsUsed,fin:st.fin,obs:st.obs,elapsed:Date.now()-st.start,saved:Date.now()});
+  Store.save();
+}
+function restoreProgress(){
+  const id=caseIdOf(), p=(Store.data.progress||{})[id];
+  if(!p) return;
+  const st=view.st;
+  if(view.ctxs){const last=view.ctxs.length-1;st.part=Math.min(p.part,last);st.sentences=p.sentences.map(esc);view.ctx=view.ctxs[p.step===3?last:st.part]}
+  const P=view.ctx.P, has=i=>!!P[i];
+  st.step=p.step;st.first=p.first;st.hintsUsed=p.hintsUsed;st.hintLevel=p.hintLevel;st.s2done=p.s2done;
+  st.start=Date.now()-Math.min(p.elapsed,864e5);
+  st.s1={phase:p.s1.phase,sel:p.s1.sel.filter(has),sentence:esc(p.s1.sentence),
+    trio:p.s1.trio&&(p.s1.trio.clue?has(p.s1.trio.clue):p.s1.trio.parents.every(has)&&has(p.s1.trio.child))?p.s1.trio:null};
+  if(st.s1.phase!=='select'&&!st.s1.trio) st.s1.phase='select';
+  st.geno={};Object.entries(p.geno).forEach(([i,g])=>{if(has(i)) st.geno[i]=g});
+  st.active=has(p.active)?p.active:null;
+  st.fin={sel:p.fin.sel.filter(has)};
+  if(st.obs&&p.obs){st.obs.seen=p.obs.seen;st.obs.done=p.obs.done}
+  const where=st.step===1?'① 단계':st.step===2?'② 유전자형 추론':'③ 마지막 질문';
+  if(st.step===2&&!st.active&&!st.s2done) st.active=nextSuggested(view.ctx,st);
+  if(st.step===3&&view.ctxs) comboToStep3();
+  const ap=st.step===2&&st.active&&view.ctx.P[st.active];
+  say(`다시 왔군요! 지난번에 멈춘 <b>${where}</b>부터 이어서 수사해요.${ap?` ${ap.who}, ${josa(view.ctx.rules.phenoName(ap.pheno),'이에요','예요')}. 유전자형은?`:''}${st.step===3?'<br>'+(view.ctxs?comboStep3Line():view.ctx.c.final?finalLine(view.ctx):step3Line(view.ctx)):''}`,'happy');
+}
 function openCase(id){
   const c=CASE_BY_ID[id];
   if(!c){location.hash=id==='연습'?'#/practice':'#/case/1-1';return}
   if(!view||view.ctx.c.id!==id){
     if(c.type==='combined'){const ctxs=prepareCombo(c);view={ctx:ctxs[0],ctxs,st:newCaseState(ctxs[0])};view.st.part=0;view.st.sentences=[];view.st.line={mood:'think',text:c.intro}}
     else{const ctx=prepare(c);view={ctx,st:newCaseState(ctx)}}
+    if(progressSavable()) try{restoreProgress()}catch(e){delete Store.data.progress[id];const v=view;v.st=newCaseState(v.ctxs?v.ctxs[0]:v.ctx);if(v.ctxs){v.ctx=v.ctxs[0];v.st.part=0;v.st.sentences=[]}}
     Speech.cur=null}
   renderCase();
 }
@@ -2003,7 +2038,7 @@ function act(name,val){
     case 'pun': punCycle(val);break;
     case 'pun-check': punCheck();break;
     case 'pun-clear': st.pun={...st.pun,gx:[null,null],gy:[null,null],cells:[[null,null],[null,null]],ok:false,bad:[]};break;
-    case 'restart': if(view.ctxs){view=null;Speech.cur=null;break}view.st=newCaseState(ctx);Speech.cur=null;break;
+    case 'restart': if(Store.data.progress) delete Store.data.progress[caseIdOf()];Store.save();if(view.ctxs){view=null;Speech.cur=null;break}view.st=newCaseState(ctx);Speech.cur=null;break;
     case 'next-part': comboNextPart();break;
     case 'pr-next': startPractice();return;
     case 'pun-tab': comboPunTab(+val);break;
@@ -2011,6 +2046,7 @@ function act(name,val){
   rerender();
 }
 function rerender(){
+  if(location.hash.startsWith('#/case/')) saveProgress();
   const key=document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.key;
   route();
   if(key){const el=document.querySelector(`[data-key="${CSS.escape(key)}"]`);if(el) el.focus({preventScroll:true})}
@@ -2026,6 +2062,8 @@ document.addEventListener('click',e=>{
   if(p){tapPerson(p.dataset.id);return}
   if(b&&!b.disabled) act(b.dataset.act,b.dataset.val);
 });
+addEventListener('pagehide',()=>{if(location.hash.startsWith('#/case/')) saveProgress()});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&location.hash.startsWith('#/case/')) saveProgress()});
 document.addEventListener('keydown',e=>{
   const p=e.target.closest&&e.target.closest('.person');
   if(p&&view&&(e.key==='Enter'||e.key===' ')){e.preventDefault();tapPerson(p.dataset.id)}
@@ -2180,14 +2218,15 @@ const Store={
   KEY:'geneDetective.v1',
   data:{version:1,detectiveName:'',cases:{},practice:{solved:0,bestStreak:0},wrongNote:[]},
   load(){try{const d=JSON.parse(localStorage.getItem(this.KEY));if(d&&typeof d==='object'&&!Array.isArray(d)) this.data=cleanStore(d)}catch(e){}},
-  save(){try{localStorage.setItem(this.KEY,JSON.stringify(this.data))}catch(e){}},
+  save(){try{localStorage.setItem(this.KEY,JSON.stringify(this.data))}catch(e){}
+    if(!this.asked&&navigator.storage&&navigator.storage.persist){this.asked=true;navigator.storage.persisted().then(p=>p||navigator.storage.persist()).catch(()=>{})}},
 };
 /* 저장 데이터 검증: 알려진 항목만, 정해진 형식(문자열 길이·숫자·참거짓)으로만 남김 */
 function cleanStore(d){
   const num=v=>Number.isFinite(+v)&&+v>=0?Math.min(Math.floor(+v),1e13):0;
   const ID=/^[\w가-힣-]{1,16}$/, obj=v=>v&&typeof v==='object'&&!Array.isArray(v);
   const o={version:1,detectiveName:typeof d.detectiveName==='string'?d.detectiveName.slice(0,12):'',cases:{},
-    practice:{solved:0,bestStreak:0,streak:0},wrongNote:[]};
+    practice:{solved:0,bestStreak:0,streak:0},wrongNote:[],progress:{}};
   if(obj(d.practice)) for(const k of ['solved','bestStreak','streak']) o.practice[k]=num(d.practice[k]);
   if(obj(d.settings)){o.settings={};for(const k of ['typing','calm','bgm']) if(typeof d.settings[k]==='boolean') o.settings[k]=d.settings[k]}
   if(obj(d.cases)) for(const [id,r] of Object.entries(d.cases)){
@@ -2197,7 +2236,31 @@ function cleanStore(d){
       missed:Array.isArray(r.missed)?r.missed.slice(0,10).map(num):[],overcome:!!r.overcome,date:num(r.date)};
   }
   if(Array.isArray(d.wrongNote)) o.wrongNote=d.wrongNote.filter(x=>typeof x==='string'&&ID.test(x)).slice(0,50);
+  o.progress={};
+  if(obj(d.progress)) for(const [id,p] of Object.entries(d.progress).slice(0,40)){
+    if(!ID.test(id)||!obj(p)) continue;
+    const q=cleanProgress(p);if(q) o.progress[id]=q;
+  }
   return o;
+}
+/* 풀던 사건 기록: 사람 번호(Ⅱ-3 등)·숫자·참거짓·짧은 평문만 남김 */
+function cleanProgress(p){
+  const obj=v=>v&&typeof v==='object'&&!Array.isArray(v), PID=/^[IVX]+-\d{1,2}$/, num=v=>Number.isFinite(+v)&&+v>=0?Math.min(Math.floor(+v),1e13):0;
+  const ids=a=>Array.isArray(a)?a.filter(x=>typeof x==='string'&&PID.test(x)).slice(0,20):[];
+  const txt=v=>typeof v==='string'?v.slice(0,300):'';
+  if(![1,2,3].includes(p.step)) return null;
+  const s1=obj(p.s1)?p.s1:{}, q={step:p.step,part:Math.min(num(p.part),5),saved:num(p.saved),elapsed:num(p.elapsed),
+    s1:{phase:['select','which','done'].includes(s1.phase)?s1.phase:'select',sel:ids(s1.sel),trio:null,sentence:txt(s1.sentence)},
+    sentences:Array.isArray(p.sentences)?p.sentences.slice(0,5).map(txt):[],geno:{},active:typeof p.active==='string'&&PID.test(p.active)?p.active:null,
+    s2done:!!p.s2done,first:[0,1,2].map(k=>Array.isArray(p.first)&&typeof p.first[k]==='boolean'?p.first[k]:null),
+    hintLevel:{1:0,2:0,3:0},hintsUsed:num(p.hintsUsed),fin:{sel:ids(obj(p.fin)&&p.fin.sel)},
+    obs:obj(p.obs)?{seen:Array.isArray(p.obs.seen)?p.obs.seen.filter(x=>[0,1,2].includes(x)):[],done:!!p.obs.done}:null};
+  if(obj(s1.trio)){const t=s1.trio;
+    if(typeof t.clue==='string'&&PID.test(t.clue)) q.s1.trio={clue:t.clue};
+    else if(ids(t.parents).length===2&&typeof t.child==='string'&&PID.test(t.child)) q.s1.trio={parents:ids(t.parents),child:t.child};}
+  if(obj(p.geno)) for(const [i,g] of Object.entries(p.geno)) if(PID.test(i)&&obj(g)) q.geno[i]={done:!!g.done,wrong:Math.min(num(g.wrong),99)};
+  if(obj(p.hintLevel)) for(const k of [1,2,3]) q.hintLevel[k]=Math.min(num(p.hintLevel[k]),3);
+  return q;
 }
 Store.load();
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -2263,7 +2326,8 @@ function renderIntro(){
 function renderHome(){
   view=null;
   const s=solvedList(), total=BOOKS.reduce((n,b)=>n+b.cases.length,0);
-  const nextCase=nextRecommended();
+  const pg=Object.entries(Store.data.progress||{}).filter(([k])=>CASE_BY_ID[k]&&!(Store.data.cases[k]&&Store.data.cases[k].status==='solved')).sort((a,b)=>b[1].saved-a[1].saved)[0];
+  const nextCase=pg?pg[0]:nextRecommended();
   document.getElementById('app').innerHTML=`
   <section class="office">
     <p class="office-kicker">중학교 3학년 과학 · 사람의 유전</p>
@@ -2279,7 +2343,7 @@ function renderHome(){
     </div>
   </section>`;
   showDock(`<button class="btn" data-nav="#/cases">📁 사건 기록실로</button>
-    ${nextCase?`<button class="btn sub" data-nav="#/case/${nextCase}">▶ 수사 재개: 사건 ${nextCase}</button>`:''}
+    ${nextCase?`<button class="btn sub" data-nav="#/case/${nextCase}">▶ ${pg?`이어서 수사: 사건 ${nextCase} (${['','①','②','③'][pg[1].step]}단계)`:`수사 재개: 사건 ${nextCase}`}</button>`:''}
     <div class="row"><button class="btn sub" data-nav="#/notes">🗂 미제 사건 노트${noteList().filter(x=>!x.r.overcome).length?` (${noteList().filter(x=>!x.r.overcome).length})`:''}</button><button class="btn sub" data-nav="#/card">🪪 인증 카드</button></div>
     <div class="row"><button class="btn sub" data-act="o-notebook">📖 탐정 수첩</button><button class="btn sub" data-nav="#/practice">🎯 무한 연습장</button></div>
     <div class="row"><button class="btn sub" data-act="o-replay">👋 첫 브리핑 다시 듣기</button><button class="btn sub" data-nav="#/settings">⚙ 설정</button></div>`);
