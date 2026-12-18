@@ -219,6 +219,9 @@ button.pc:hover{background:#fff3cf}
 
 /* 사무소(첫 소개·홈) */
 .top-nav{display:flex;gap:8px}
+.bgm-btn{padding:6px 12px}.bgm-btn svg{width:20px;height:20px}
+.bgm-btn[aria-pressed="true"]{background:rgba(196,154,72,.45);border-color:#e8c77a}
+.bgm-btn[aria-pressed="true"] .bgm-x{display:none}
 .office{min-height:calc(100vh - 130px);display:flex;flex-direction:column;justify-content:center;gap:14px;padding:10px 6px 30px;color:#f4e6c9}
 .office-kicker{margin:0;font-size:16px;letter-spacing:.12em;color:var(--gold)}
 .office-title{margin:0;font-family:var(--title-font);font-weight:800;font-size:clamp(52px,8vw,100px);line-height:1.02;color:#fbf1dc;text-shadow:0 4px 18px rgba(0,0,0,.55);letter-spacing:-.01em}
@@ -226,21 +229,8 @@ button.pc:hover{background:#fff3cf}
 .intro .office-title{animation:rise .8s ease-out both}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .intro-dots{display:flex;gap:8px;margin-top:10px}
-/* 첫 화면 폴라로이드 영상 */
-.office.intro{position:relative}
-.polaroid{position:absolute;right:clamp(16px,5vw,100px);top:clamp(20px,8vh,90px);width:clamp(250px,31vw,440px);margin:0;background:#fbf8f1;padding:10px 10px 0;border-radius:2px;
-  box-shadow:0 2px 0 #e6dcc6,0 16px 34px rgba(0,0,0,.6);transform:rotate(3deg);animation:polaroidIn 1s cubic-bezier(.2,.8,.3,1.15) both .2s}
-.polaroid::before{content:'';position:absolute;z-index:1;top:-9px;left:50%;width:20px;height:20px;border-radius:50%;transform:translateX(-50%);
-  background:radial-gradient(circle at 35% 30%,#ff9a8a,#b02c22 60%,#6e140c);box-shadow:0 3px 5px rgba(0,0,0,.45)}
-.polaroid .ph{aspect-ratio:16/9;overflow:hidden;background:#1d1610}
-.polaroid video{display:block;width:100%;height:100%;object-fit:cover;filter:sepia(1) brightness(.22) contrast(.6);opacity:.35;transition:filter 1.6s ease,opacity 1s ease}
-.polaroid.dev video{filter:none;opacity:1}
-.polaroid figcaption{font:800 19px var(--title-font);color:#3a2f25;text-align:center;padding:8px 0 10px;letter-spacing:.04em}
-@keyframes polaroidIn{from{opacity:0;transform:translateY(-36px) rotate(-7deg)}to{opacity:1;transform:rotate(3deg)}}
-@media (max-width:699px){.polaroid{position:relative;right:auto;top:auto;width:min(62vw,300px);align-self:flex-end;margin:-6px 4px 0 0;padding:7px 7px 0}.polaroid figcaption{font-size:15px;padding:5px 0 7px}}
-@media (max-width:699px) and (max-height:640px){.polaroid{display:none}}
-body.calm .polaroid,body.calm .polaroid video{animation:none;transition:none}
-@media (prefers-reduced-motion:reduce){.polaroid,.polaroid video{animation:none;transition:none}}
+/* 첫 화면: 아래 유진이 영상으로 움직임 (배경을 지운 캔버스) */
+.hero canvas.hero-vid{display:block;width:118%;margin-left:-9%;height:auto;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 14%),linear-gradient(to right,transparent 0,#000 7%,#000 93%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent 0,#000 14%),linear-gradient(to right,transparent 0,#000 7%,#000 93%,transparent 100%);mask-composite:intersect;filter:drop-shadow(0 6px 10px rgba(0,0,0,.55));animation:hero-pop .32s ease-out}
 .intro-dots i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.3)}
 .intro-dots i.on{background:var(--gold)}
 .id-card{display:flex;gap:16px;align-items:center;max-width:470px;background:linear-gradient(135deg,#fbf7ee,#efe3c8);color:var(--ink);border-radius:14px;padding:14px 18px;box-shadow:0 12px 28px rgba(0,0,0,.5);border:2px solid #c9a86a}
@@ -343,6 +333,10 @@ body.calm *,body.calm *::before,body.calm *::after{animation:none!important;tran
     유전 탐정 사무소
   </a>
   <nav class="top-nav">
+  <button class="nb-btn bgm-btn" id="bgmBtn" type="button" aria-pressed="false" title="배경 음악 켜기/끄기">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path class="bgm-x" d="M3 3l18 18"/></svg>
+    <span class="sr-only">배경 음악</span>
+  </button>
   <button class="nb-btn" type="button" data-nav="#/cases">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h7l2 2h9v11H3z"/></svg>
     <span class="nb-txt">사건부</span>
@@ -1309,7 +1303,8 @@ function playLine(line){
   Speech.cur=line;
   const el=document.getElementById('speechText'), hero=document.getElementById('hero');
   const mood=MOODS[line.mood]||MOODS.think;
-  if(hero.dataset.mood!==mood){hero.dataset.mood=mood;hero.innerHTML=img(mood,'','')}
+  if(hero.dataset.mood==='video'&&document.querySelector('.office.intro')&&introVideo&&!introVideo._fail){}
+  else if(hero.dataset.mood!==mood){hero.dataset.mood=mood;hero.innerHTML=img(mood,'','')}
   document.getElementById('speechLive').innerHTML=line.text;
   clearInterval(Speech.timer);
   Speech.finish=()=>{clearInterval(Speech.timer);Speech.timer=null;el.innerHTML=line.text};
@@ -2056,26 +2051,50 @@ let introIdx=0;
 /* 첫 화면 폴라로이드 영상: 앞의 검은 화면(0.4초)은 건너뛰고 한 번만 재생한 뒤 마지막 장면에서 멈춘다 */
 let introVideo=null;
 function mountIntroVideo(){
-  const slot=document.getElementById('polaroidSlot');if(!slot) return;
-  const still=settings().calm||matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hero=document.getElementById('hero');if(!hero) return;
   if(!introVideo){
     const v=introVideo=document.createElement('video');
     v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.preload='auto';
-    const develop=()=>{if(v._dev) return;v._dev=true;const f=v.closest('.polaroid');f&&f.classList.add('dev')};
-    const showLast=()=>{v.pause();if(v.duration) v.currentTime=v.duration-0.05;develop()};
-    // 앞 0.4초는 검은 화면 → 덜 현상된 폴라로이드 효과로 가리고, 그 뒤에 색을 드러낸다
-    v.addEventListener('timeupdate',()=>{if(v.currentTime>0.42) develop()});
-    v.addEventListener('canplay',()=>{
-      if(v._started) return;v._started=true;
-      if(still){showLast();return}
-      setTimeout(()=>v.play().catch(showLast),700);
-    });
-    v.addEventListener('error',()=>{const f=v.closest('.polaroid');if(f) f.hidden=true});
+    const cv=v._cv=document.createElement('canvas');cv.className='hero-vid';cv.setAttribute('aria-hidden','true');
+    // 원본 1280×720 중 인물이 있는 가운데(가로 20%~88%)만 잘라 씀
+    const SX=256,SW=870,SH=720,W=cv.width=435,H=cv.height=360;
+    const ctx=cv.getContext('2d',{willReadFrequently:true});
+    const seen=new Uint8Array(W*H),q=new Int32Array(W*H);
+    const draw=()=>{
+      ctx.clearRect(0,0,W,H);ctx.drawImage(v,SX,0,SW,SH,0,0,W,H);
+      const im=ctx.getImageData(0,0,W,H),d=im.data;
+      // 크림색 배경(≈245,242,236)과의 거리
+      const dist=k=>Math.abs(d[k]-245)+Math.abs(d[k+1]-242)+Math.abs(d[k+2]-236);
+      seen.fill(0);let h=0,t=0;
+      const push=p=>{if(!seen[p]&&dist(p*4)<60){seen[p]=1;q[t++]=p}};
+      for(let x=0;x<W;x++) push(x);                       // 위쪽 가장자리
+      for(let y=0;y<H;y++){push(y*W);push(y*W+W-1)}        // 양옆 (아래는 인물 몸)
+      while(h<t){const p=q[h++],x=p%W;
+        if(x>0) push(p-1); if(x<W-1) push(p+1); if(p>=W) push(p-W); if(p<W*(H-1)) push(p+W)}
+      for(let p=0;p<W*H;p++) if(seen[p]){const k=p*4,e=dist(k);d[k+3]=e<22?0:Math.min(255,(e-22)*7)}
+      // 머리카락 가장자리의 흰 테두리 없애기: 배경 옆 2픽셀은 배경색을 빼서 다시 계산
+      for(let ring=1;ring<=2;ring++){
+        for(let p=W;p<W*(H-1);p++){ if(seen[p]) continue;
+          if(seen[p-1]===ring||seen[p+1]===ring||seen[p-W]===ring||seen[p+W]===ring){
+            seen[p]=ring+1;const k=p*4,a=Math.min(1,dist(k)/(ring===1?260:200));
+            if(a<1){d[k]=Math.max(0,(d[k]-245*(1-a))/Math.max(a,.05));d[k+1]=Math.max(0,(d[k+1]-242*(1-a))/Math.max(a,.05));d[k+2]=Math.max(0,(d[k+2]-236*(1-a))/Math.max(a,.05));d[k+3]=Math.round(255*a)}
+          }}
+      }
+      ctx.putImageData(im,0,0);
+    };
+    const loop=()=>{if(v.currentTime>=0.42) draw(); if(!v.paused&&!v.ended) (v.requestVideoFrameCallback?v.requestVideoFrameCallback(loop):requestAnimationFrame(loop))};
+    const still=()=>settings().calm||matchMedia('(prefers-reduced-motion: reduce)').matches;
+    v.addEventListener('loadeddata',()=>{
+      if(still()){v.currentTime=Math.max(0.5,v.duration-0.05);v.addEventListener('seeked',draw,{once:true});return}
+      v.currentTime=0.45;v.addEventListener('seeked',()=>{draw();v.play().then(loop).catch(()=>{})},{once:true});
+    },{once:true});
+    v.addEventListener('ended',draw);
+    v.addEventListener('error',()=>{v._fail=true;const h=document.getElementById('hero');if(h&&h.dataset.mood==='video'){h.dataset.mood='';officeLine&&(Speech.cur=null,playLine(officeLine))}});
     v.src='images/yujin-intro.mp4';
   }
-  slot.appendChild(introVideo);
-  if(introVideo._dev) slot.parentElement.classList.add('dev');
-  else if(introVideo._started&&introVideo.paused&&!introVideo.ended) introVideo.play().catch(()=>{});
+  if(introVideo._fail) return;
+  hero.dataset.mood='video';
+  if(introVideo._cv.parentNode!==hero){hero.innerHTML='';hero.appendChild(introVideo._cv)}
 }
 function renderIntro(){
   view=null;
@@ -2085,9 +2104,7 @@ function renderIntro(){
     <h1 class="office-title">유전<br>탐정 사무소</h1>
     <p class="office-sub">가계도 속 단서로 의뢰인의 사건을 해결하라</p>
     <div class="intro-dots" aria-hidden="true">${INTRO.map((_,i)=>`<i class="${i<=introIdx?'on':''}"></i>`).join('')}</div>
-    <figure class="polaroid${introVideo&&introVideo._dev?' dev':''}" aria-hidden="true"><div class="ph" id="polaroidSlot"></div><figcaption>탐정 유진</figcaption></figure>
   </section>`;
-  mountIntroVideo();
   const last=introIdx===INTRO.length-1;
   showDock(last
     ? `<label class="label" for="nameIn">탐정 등록부 · 이름</label>
@@ -2096,6 +2113,7 @@ function renderIntro(){
        <div class="label">등록부는 이 기기 서랍에만 보관함. 외부 전송 없음.</div>`
     : `<div class="row"><button class="btn" data-act="o-intro-next" data-key="o-next">다음 ▶</button>
        ${Store.data.detectiveName?'<button class="btn sub" data-nav="#/home">건너뛰기</button>':''}</div>`);
+  mountIntroVideo();
   officeSay(INTRO[introIdx][1],INTRO[introIdx][0]);
   if(last) setTimeout(()=>{const i=document.getElementById('nameIn');i&&i.focus({preventScroll:true})},50);
 }
@@ -2498,6 +2516,7 @@ function renderSettings(){
     <h1 class="page-title">사무소 설정</h1>
     <p class="page-sub">이 기기에만 적용됨.</p>
     <div class="set-list">
+      <label class="set-row"><span><b>배경 음악</b><small>사무소 배경 음악 재생. 화면 위쪽 ♪ 버튼으로도 켜고 끌 수 있음.</small></span><input type="checkbox" data-set="bgm" ${S.bgm?'checked':''}></label>
       <label class="set-row"><span><b>글자 다다닥 연출</b><small>유진의 대사를 한 글자씩 표시. 끄면 한 번에 표시.</small></span><input type="checkbox" data-set="typing" ${S.typing?'checked':''}></label>
       <label class="set-row"><span><b>움직임 줄이기</b><small>반짝이는 동그라미, 캐릭터 움직임 등 애니메이션 정지.</small></span><input type="checkbox" data-set="calm" ${S.calm?'checked':''}></label>
       <div class="set-row"><span><b>탐정 이름</b><small>인증 카드에 기재되는 이름.</small></span><span class="set-name"><input id="setName" class="name-in" maxlength="12" value="${esc(Store.data.detectiveName||'')}"><button class="btn sub small" data-act="o-rename">바꾸기</button></span></div>
@@ -2508,11 +2527,31 @@ function renderSettings(){
   showDock(`<button class="btn" data-nav="#/home">🏠 사무실로</button>`);
   officeSay(resetArmed?'잠깐! 정말 모든 기록을 지울까요? 지우면 <b>되돌릴 수 없어요</b>.':'사무소 설정이에요. 공용 태블릿이라면 수업이 끝나고 <b>기록 초기화</b>를 해 두면 좋아요.',resetArmed?'think':'hint');
 }
-function settings(){return {typing:true,calm:false,...(Store.data.settings||{})}}
-function applySettings(){document.body.classList.toggle('calm',settings().calm)}
+function settings(){return {typing:true,calm:false,bgm:true,...(Store.data.settings||{})}}
+function applySettings(){document.body.classList.toggle('calm',settings().calm);BGM.sync()}
+/* 배경 음악: 브라우저가 소리 자동 재생을 막으므로 첫 터치·클릭 때 시작 */
+const BGM={a:null,
+  el(){if(!this.a){this.a=new Audio('bgm.mp3');this.a.loop=true;this.a.volume=.3;this.a.preload='none'}return this.a},
+  sync(){const on=settings().bgm,b=document.getElementById('bgmBtn');
+    if(b) b.setAttribute('aria-pressed',on&&this.a&&!this.a.paused?'true':'false');
+    if(!on&&this.a) this.a.pause();},
+  play(){const a=this.el();a.play().then(()=>this.sync()).catch(()=>this.sync())},
+};
+document.addEventListener('pointerdown',function first(e){
+  if(e.target.closest&&e.target.closest('#bgmBtn')) return;
+  if(settings().bgm) BGM.play();
+},{once:true,capture:true});
+document.addEventListener('click',e=>{
+  if(!e.target.closest||!e.target.closest('#bgmBtn')) return;
+  const playing=BGM.a&&!BGM.a.paused;
+  Store.data.settings={...settings(),bgm:!playing};Store.save();
+  if(playing){BGM.a.pause();BGM.sync()} else BGM.play();
+  const cb=document.querySelector('input[data-set="bgm"]');if(cb) cb.checked=!playing;
+});
 document.addEventListener('change',e=>{
   const k=e.target.dataset&&e.target.dataset.set;if(!k) return;
   Store.data.settings={...settings(),[k]:e.target.checked};Store.save();applySettings();
+  if(k==='bgm'&&e.target.checked) BGM.play();
 });
 applySettings();
 
