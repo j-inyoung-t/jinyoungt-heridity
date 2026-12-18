@@ -2,6 +2,8 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-NHreNVRtN4s4ILkj5XLhBYKP1fHpLWhuXq6eRAUy17Y='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>유전 탐정 사무소</title>
 <meta name="description" content="가계도 속 단서로 의뢰인의 사건을 해결하라. 중학교 3학년 과학 '사람의 유전' 가계도 분석 탐정 게임.">
@@ -1407,8 +1409,10 @@ function openCase(id){
 
 /* 그림: images/이름.webp, 없으면 images/original/이름.png */
 function img(name,cls,alt){
-  return `<img class="${cls}" src="images/${name}.webp" alt="${alt}" decoding="async" onerror="this.onerror=null;this.src='images/original/${name}.png'">`;
+  return `<img class="${cls}" src="images/${name}.webp" alt="${alt}" decoding="async" data-fb="images/original/${name}.png">`;
 }
+/* webp를 못 읽으면 원본 png로 한 번만 바꿈 */
+document.addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG'&&t.dataset.fb){const fb=t.dataset.fb;delete t.dataset.fb;t.src=fb}},true);
 
 function renderCase(){
   const {ctx,st}=view, c=ctx.c;
@@ -2175,9 +2179,26 @@ function practiceSelfTest(){
 const Store={
   KEY:'geneDetective.v1',
   data:{version:1,detectiveName:'',cases:{},practice:{solved:0,bestStreak:0},wrongNote:[]},
-  load(){try{const d=JSON.parse(localStorage.getItem(this.KEY));if(d&&typeof d==='object') this.data={...this.data,...d}}catch(e){}},
+  load(){try{const d=JSON.parse(localStorage.getItem(this.KEY));if(d&&typeof d==='object'&&!Array.isArray(d)) this.data=cleanStore(d)}catch(e){}},
   save(){try{localStorage.setItem(this.KEY,JSON.stringify(this.data))}catch(e){}},
 };
+/* 저장 데이터 검증: 알려진 항목만, 정해진 형식(문자열 길이·숫자·참거짓)으로만 남김 */
+function cleanStore(d){
+  const num=v=>Number.isFinite(+v)&&+v>=0?Math.min(Math.floor(+v),1e13):0;
+  const ID=/^[\w가-힣-]{1,16}$/, obj=v=>v&&typeof v==='object'&&!Array.isArray(v);
+  const o={version:1,detectiveName:typeof d.detectiveName==='string'?d.detectiveName.slice(0,12):'',cases:{},
+    practice:{solved:0,bestStreak:0,streak:0},wrongNote:[]};
+  if(obj(d.practice)) for(const k of ['solved','bestStreak','streak']) o.practice[k]=num(d.practice[k]);
+  if(obj(d.settings)){o.settings={};for(const k of ['typing','calm','bgm']) if(typeof d.settings[k]==='boolean') o.settings[k]=d.settings[k]}
+  if(obj(d.cases)) for(const [id,r] of Object.entries(d.cases)){
+    if(!ID.test(id)||!obj(r)||r.status!=='solved') continue;
+    o.cases[id]={status:'solved',firstTry:Array.isArray(r.firstTry)?r.firstTry.slice(0,10).map(Boolean):[],
+      hints:num(r.hints),seconds:num(r.seconds),best:num(r.best),
+      missed:Array.isArray(r.missed)?r.missed.slice(0,10).map(num):[],overcome:!!r.overcome,date:num(r.date)};
+  }
+  if(Array.isArray(d.wrongNote)) o.wrongNote=d.wrongNote.filter(x=>typeof x==='string'&&ID.test(x)).slice(0,50);
+  return o;
+}
 Store.load();
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function solvedList(){return Object.entries(Store.data.cases).filter(([,v])=>v.status==='solved')}
@@ -2623,7 +2644,7 @@ async function saveCardImage(){
   g.textAlign='right';g.font=`800 28px ${TF}`;g.fillStyle='#5a3d22';g.fillText('소장 탐정 유진',W-60,655);g.textAlign='left';
   const st=await load('images/motion/stamp-star.svg');if(st){g.save();g.globalAlpha=.85;g.translate(W-200,430);g.rotate(-.18);g.drawImage(st,-120,-80,240,160);g.restore()}
   g.fillStyle='#8a7a62';g.font=`18px ${BF}`;g.fillText('Copyright © @j_inyoung_t',60,676);
-  const a=document.createElement('a');a.download=`유전탐정_인증카드_${k.name}.png`;a.href=cv.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove();
+  const a=document.createElement('a');a.download=`유전탐정_인증카드_${String(k.name).replace(/[\\/:*?"<>|\u0000-\u001f]/g,'').slice(0,12)||'탐정'}.png`;a.href=cv.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove();
   officeSay('카드를 이미지로 저장했어요! 다운로드 폴더나 사진첩에서 찾아 제출해요.','happy');
 }
 
