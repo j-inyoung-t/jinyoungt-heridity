@@ -2059,8 +2059,7 @@ function renderIntro(){
   showDock(last
     ? `<label class="label" for="nameIn">탐정 등록부 · 이름</label>
        <input class="name-in" id="nameIn" maxlength="12" autocomplete="off" placeholder="예: 김탐정" value="${esc(Store.data.detectiveName)}">
-       <div class="row"><button class="btn" data-act="o-name" data-key="o-name">✒ 등록부에 서명하기</button></div>
-       <div class="label">등록부는 이 기기 서랍에만 보관함. 외부 전송 없음.</div>`
+       <div class="row"><button class="btn" data-act="o-name" data-key="o-name">✒ 등록부에 서명하기</button></div>`
     : `<div class="row"><button class="btn" data-act="o-intro-next" data-key="o-next">다음 ▶</button>
        ${Store.data.detectiveName?'<button class="btn sub" data-nav="#/home">건너뛰기</button>':''}</div>`);
   officeSay(INTRO[introIdx][1],INTRO[introIdx][0]);
@@ -2085,7 +2084,6 @@ function renderHome(){
         <div class="id-stat">해결한 사건 <b>${s.length}</b> / ${total} · 단서 없이 단독 해결 <b>${s.filter(([,v])=>!v.hints).length}</b></div>
       </div>
     </div>
-    <p class="privacy">🔒 탐정 이름·수사 기록은 이 기기 서랍에만 보관. 외부 전송 없음.</p>
   </section>`;
   showDock(`<button class="btn" data-nav="#/cases">📁 사건 기록실로</button>
     ${nextCase?`<button class="btn sub" data-nav="#/case/${nextCase}">▶ 수사 재개: 사건 ${nextCase}</button>`:''}
@@ -2463,7 +2461,6 @@ function renderSettings(){
   document.getElementById('app').innerHTML=`
   <section class="casebook">
     <h1 class="page-title">사무소 설정</h1>
-    <p class="page-sub">이 기기에만 적용됨.</p>
     <div class="set-list">
       <label class="set-row"><span><b>배경 음악</b><small>사무소 배경 음악 재생. 화면 위쪽 ♪ 버튼으로도 켜고 끌 수 있음.</small></span><input type="checkbox" data-set="bgm" ${S.bgm?'checked':''}></label>
       <label class="set-row"><span><b>글자 다다닥 연출</b><small>유진의 대사를 한 글자씩 표시. 끄면 한 번에 표시.</small></span><input type="checkbox" data-set="typing" ${S.typing?'checked':''}></label>
