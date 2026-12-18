@@ -1,0 +1,209 @@
+/* 유전 탐정 사무소 · 선택형 화면 스타일
+   로컬 시뮬레이션에서는 최상위 요소에 gd-skin을 붙여 사용합니다. */
+.gd-skin .folder-body{
+  background-color:#d7b182;
+  background-image:linear-gradient(104deg,#fff3cc42,transparent 28%,#713b1512 82%,#f2d29e40),
+    repeating-linear-gradient(5deg,#6a300906 0 1px, transparent 1px 5px);
+  box-shadow:inset 0 0 20px #98541c42,inset 0 1px #ffe9bf,0 2px 2px #3918054a,0 10px 18px #2611034a;
+}
+.gd-skin .folder-tab{background:#e1bd8f;box-shadow:inset 0 1px #ffe4be}
+.gd-skin .paper{background-color:#fffdf7;box-shadow:0 1px 2px #5e341853,2px 4px #f1e0c7,4px 6px #9b6e4170,inset 0 0 35px #9c5b1410}
+
+.gd-skin .case-title,.gd-skin .letter,.gd-skin .speech .text{word-break:keep-all;overflow-wrap:anywhere}
+.gd-skin .case-head,.gd-skin .letter>div{min-width:0}
+.gd-skin .letter{align-items:center}
+.gd-skin .letter>div{flex:1}
+.gd-skin .letter img{align-self:center}
+.gd-skin .actions .row .btn{white-space:nowrap}
+/* 편지의 오른쪽에 도장을 놓아 가계도의 이름과 유전자형을 가리지 않게 합니다. */
+.gd-skin .paper:has(> .stamp-img){display:grid;grid-template-columns:minmax(0,1fr);--gd-seal:clamp(143px,19vw,203px)}
+.gd-skin .paper:has(> .stamp-img)>*{grid-column:1;min-width:0}
+.gd-skin .paper:has(> .stamp-img)>.case-head{grid-row:1}
+.gd-skin .paper:has(> .stamp-img)>.letter{grid-row:2;padding-right:var(--gd-seal);min-height:calc(var(--gd-seal) * .57)}
+.gd-skin .paper:has(> .stamp-img)>.letter img{display:none}
+.gd-skin .paper:has(> .stamp-img)>.stamp-img{position:static;transform:none;grid-row:2;width:var(--gd-seal);align-self:center;justify-self:end;margin-top:8px;z-index:1}
+.gd-skin .paper:has(> .stamp-img)>.pedigree-wrap{grid-row:3}
+.gd-skin .paper:has(> .stamp-img)>.legend{grid-row:4}
+.gd-skin .gd-lamp{display:inline-block;width:29px;height:29px;flex:none}
+.gd-skin .gd-ink svg,.gd-skin .gd-tick svg,.gd-skin .gd-lamp svg{display:block;width:100%;height:auto}
+@keyframes gd-sleeve{from{opacity:.4;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes gd-pencil{from{transform:scaleX(.04)}to{transform:scaleX(1)}}
+@keyframes gd-note{from{opacity:0;transform:translateY(7px) rotate(-1deg)}to{opacity:1;transform:none}}
+@keyframes gd-emphasis{0%,100%{box-shadow:none}38%{box-shadow:0 0 0 5px #0a726429}}
+@media (prefers-reduced-motion:no-preference){
+ .gd-skin .gd-enter{animation:gd-sleeve .32s ease-out both}
+ .gd-skin .gd-take-note{animation:gd-note .25s ease-out both}
+ .gd-skin .gd-underline{transform-origin:left;animation:gd-pencil .32s ease-out both}
+ .gd-skin .gd-picked{animation:gd-emphasis .4s ease-out}
+}
+.gd-skin[data-motion=off] :is(.gd-enter,.gd-take-note,.gd-underline,.gd-picked,.stamp),[data-motion=off] .gd-skin :is(.gd-enter,.gd-take-note,.gd-underline,.gd-picked,.stamp){animation:none!important}
+.gd-skin[data-motion=off] .person .shape,[data-motion=off] .gd-skin .person .shape{transition:none}
+@media(prefers-reduced-motion:reduce){.gd-skin .person .shape{transition:none}}
+@media(max-width:590px){
+ .gd-skin .topbar{gap:6px;padding:0 12px;min-height:54px}
+ .gd-skin .brand,.gd-skin .nb-btn{white-space:nowrap;gap:5px;letter-spacing:-.04em}
+ .gd-skin .brand{font-size:clamp(17px,5vw,21px)}
+ .gd-skin .nb-btn{font-size:16px;padding-left:10px}
+ .gd-skin .brand svg,.gd-skin .nb-btn svg{width:21px;height:21px}
+ .gd-skin .folder-body{padding:8px}
+ .gd-skin .paper{padding:14px}
+
+ .gd-skin .case-title{font-size:clamp(25px,7.4vw,33px);line-height:1.23;letter-spacing:-.04em}
+ .gd-skin .case-head{gap:8px}
+ .gd-skin .letter{padding:9px 11px;gap:8px;font-size:16px;line-height:1.55;display:block}
+ .gd-skin .letter:not(:has(.gd-ink)):has(img){position:relative}
+ .gd-skin .letter:has(img) .who{padding-right:56px;min-height:43px;display:flex;align-items:center}
+ .gd-skin .letter img{position:absolute;top:2px;right:6px;width:58px;margin:0}
+ .gd-skin .paper:has(> .stamp-img)>.letter{position:static;padding:9px 11px}
+ .gd-skin .paper:has(> .stamp-img)>.letter .who{display:flex;align-items:center;min-height:49px;padding-right:86px}
+ .gd-skin .paper:has(> .stamp-img)>.stamp-img{align-self:start;width:111px;margin:10px 0 0}
+ .gd-skin .actions .row .btn{font-size:16px;padding-inline:7px}
+ .gd-skin .legend{gap:8px 18px}
+ .gd-skin .stepper .txt{font-size:15px}
+ .gd-skin .topbar{gap:6px}
+ .gd-skin .nb-btn{padding-inline:9px}
+}
+.gd-skin[data-motion=off] :is(.hero img,.speech .more,.caret){animation:none!important}
+/* 대사창이 가계도와 겹치지 않도록 작은 화면에서는 본문 다음에 둡니다. */
+@media(max-width:999px){
+ .gd-skin:has(.dock) main{padding-bottom:12px}
+ .gd-skin .dock{position:static;inset:auto;padding-top:15px}
+ .gd-skin .dock-inner{width:min(100%,760px);margin:0 auto;align-items:end}
+ .gd-skin .dock+.sr-only{position:absolute}
+ .gd-skin footer{position:static;padding:5px 12px 14px;text-align:right;font-size:13px}
+ .gd-skin .speech .text{font-size:16px;line-height:1.52}
+ .gd-skin .speech{padding:20px 12px 12px}
+ .gd-skin .actions .label{font-size:16px}
+}
+@media(min-width:1000px){
+ .gd-skin .dock-inner{align-items:center}
+ .gd-skin .dock-inner .speech,.gd-skin .dock-inner .actions{width:100%}
+ .gd-skin .dock-inner .hero{align-self:center;margin-inline:0}
+ .gd-skin .speech:before{right:calc(50% - 12px)}
+ .gd-skin .speech .text{max-height:26vh;overflow:auto;scrollbar-width:thin}
+ .gd-skin .dock .actions{max-height:40vh;overflow:auto}
+ .gd-skin .hero{width:clamp(126px,min(28vh,65%),270px)}
+}
+@media(max-height:820px) and (min-width:1000px){
+ .gd-skin main{padding-top:0}
+ .gd-skin .topbar{padding-block:5px}
+ .gd-skin .paper{padding-block:13px}
+ .gd-skin .letter{padding-block:7px;margin-top:9px}
+ .gd-skin .letter img{width:82px}
+ .gd-skin .case-title{font-size:clamp(27px,4.6vh,39px)}
+ .gd-skin .speech .text{font-size:17px;line-height:1.5}
+ .gd-skin .dock-inner{padding-bottom:18px}
+ .gd-skin .hero{width:clamp(118px,26vh,215px);margin-bottom:-28px}
+ .gd-skin .dock{top:38px}
+}
+@media(max-height:630px) and (min-width:1000px){
+ .gd-skin .dock-inner{justify-content:flex-start;overflow-y:auto;padding:20px 5px 12px;pointer-events:auto}
+ .gd-skin .dock-inner>*{flex-shrink:0}
+}
+
+/* 사무소와 유진. 각 장면에 한 사람만 등장하며 등록증은 사무소 문장을 씁니다. */
+.gd-skin:has(.office)::before,.gd-skin:has(.casebook)::before{
+ background-color:#102f2d;
+ background-image:linear-gradient(90deg,rgba(0,22,21,.57) 0%,rgba(1,29,27,.13) 58%,rgba(32,17,8,.16)),
+  linear-gradient(180deg,rgba(13,25,22,.25),transparent 42%,rgba(18,9,5,.32)),url("../office-interior.webp");
+ background-size:cover;background-position:center;background-repeat:no-repeat;
+}
+.gd-skin:has(.office) .office{padding-left:clamp(8px,4vw,72px);min-height:calc(100svh - 122px);gap:20px}
+.gd-skin .office-kicker{display:flex;gap:10px;align-items:center;color:#ffdb96;text-shadow:0 1px 4px #0a1d19;font-weight:700;letter-spacing:.07em}
+.gd-skin .office-kicker::before{content:"";width:28px;height:2px;background:#e8bd78;box-shadow:0 1px 1px #23160366}
+.gd-skin .office-title{line-height:1.1;font-size:clamp(49px,6.85vw,104px);letter-spacing:-.04em;text-wrap:balance}
+.gd-skin .office-sub,.gd-skin .privacy{max-width:24em;word-break:keep-all;text-shadow:0 1px 5px #071c18,0 2px 12px #0c3027;color:#fff7e2}
+.gd-skin .privacy{font-size:16px}
+.gd-skin .intro-dots i.on{background:#ffd08c;box-shadow:0 0 0 2px #301f1840}
+.gd-skin .intro-dots i.on:not(:has(+.on)){width:29px;border-radius:9px}
+.gd-skin .hero img{height:auto;max-height:none;aspect-ratio:4/5;object-fit:contain;object-position:bottom center}
+.gd-skin .hero img[src*="detective-thinking."]{content:url("../yujin-think.webp")}
+.gd-skin .hero img[src*="detective-hint."]{content:url("../yujin-hint.webp")}
+.gd-skin .hero img[src*="detective-solved."]{content:url("../yujin-solved.webp")}
+.gd-skin:has(.intro-dots i:nth-child(2).on + i:not(.on)) .hero img[src*="detective-thinking."]{content:url("../yujin-letter.webp")}
+.gd-skin:has(.office:not(.intro)) .hero img[src*="detective-solved."]{content:url("../yujin-letter.webp")}
+.gd-skin .id-photo{border:0;background:transparent;overflow:visible;width:95px;height:95px}
+.gd-skin .id-photo img[src*="detective-"]{content:url("agency.svg");width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 2px 1px #46230036)}
+.gd-skin .id-card{background:linear-gradient(120deg,#fff8e7,#eadabc);border-radius:7px;box-shadow:inset 0 0 0 3px #fff7e7,inset 0 0 0 4px #b09662,0 10px 22px #0004}
+.gd-skin .id-name{overflow-wrap:anywhere}
+.gd-skin .actions .row .btn{min-width:0;white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+.gd-skin .actions .row .btn[data-act="hint"]{white-space:nowrap}
+.gd-skin .dock .speech{background:#fffaf0}
+.gd-skin .dock .actions{background:linear-gradient(120deg,#0b4a45fa,#0b3936fb);border:1px solid #d4b57a88;box-shadow:0 6px 24px #160d0766,inset 0 0 0 3px #00322c66}
+.gd-skin .dock .btn:not(.sub){background:#fff1ce;border-color:#fff6df}
+.gd-skin .dock .btn:not(.sub):hover:not(:disabled){background:#ffe2a3}
+.gd-skin .dock .actions .label{font-size:16px}
+@media(min-width:1000px){
+ .gd-skin:has(.office) .dock-inner{justify-content:flex-end}
+ .gd-skin:has(.office) .hero{width:clamp(155px,min(34vh,80%),330px);margin:4px auto -35px;align-self:center}
+ .gd-skin:has(.office.intro) .hero{width:clamp(160px,min(43vh,92%),400px);margin-bottom:-30px}
+ .gd-skin:has(.office.intro) .speech{min-height:100px}
+ .gd-skin:has(.office.intro .intro-dots i:last-child.on) .hero{width:clamp(148px,31vh,305px)}
+ .gd-skin .dock:has(.hero) .hero{flex-shrink:1;display:flex;min-height:0}
+ .gd-skin .dock:has(.hero) .hero img{width:100%;max-height:100%;object-fit:contain;object-position:center bottom}
+ .gd-skin .dock-inner .speech,.gd-skin .dock-inner .actions{flex-shrink:0}
+}
+@media(max-width:999px){
+ .gd-skin:has(.office) .office{min-height:0;gap:12px;padding:clamp(15px,4vh,45px) 3vw 8px}
+ .gd-skin:has(.office) main{padding-bottom:8px}
+ .gd-skin:has(.office)::before{background-position:48% 50%;background-image:linear-gradient(110deg,#001f1edd,#061c1978 50%,#1409031c),url("../office-interior.webp")}
+ .gd-skin:has(.office) .dock-inner{grid-template-columns:35% minmax(0,1fr);max-width:770px;align-items:center}
+ .gd-skin:has(.office) .hero{margin-bottom:-20px;align-self:end}
+ .gd-skin:has(.office) .office-title{font-size:clamp(42px,8.25vw,77px)}
+ .gd-skin:has(.office) .dock .speech{margin-right:4px;align-self:center}
+ .gd-skin:has(.office) .speech::before{bottom:43%}
+ .gd-skin .id-card{gap:11px;padding:12px 13px}
+ .gd-skin .id-photo{width:74px;height:74px}
+ .gd-skin .id-name{font-size:23px}
+ .gd-skin .office-kicker{font-size:16px;letter-spacing:0}
+ .gd-skin .office-sub{font-size:17px}
+ .gd-skin .intro-dots{margin-top:0}
+ .gd-skin:has(.office) .privacy{font-size:15px}
+}
+@media(max-width:420px){
+ .gd-skin:has(.office) .office{padding-top:12px;padding-inline:6px;gap:9px}
+ .gd-skin:has(.office) .dock-inner{grid-template-columns:34% minmax(0,1fr)}
+ .gd-skin:has(.office) .speech .text{line-height:1.45;max-height:none}
+ .gd-skin:has(.office) .office-title{font-size:39px}
+ .gd-skin:has(.office) .office-sub{font-size:16px}
+ .gd-skin .id-card{padding:12px;gap:8px}
+ .gd-skin .id-photo{width:68px;height:68px}
+}
+@media (prefers-reduced-motion:reduce){.gd-skin .intro .office-title{animation:none}}
+/* 1-1 의뢰서의 단서. 사진과 관찰용 스케치의 쓰임을 나눕니다. */
+.gd-skin .paper:not(:has(.stamp-img)) .letter:has(>img[src*="clue-ear."]){
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(238px,42%);align-items:center;gap:14px;padding:12px 14px
+}
+.gd-skin .letter img[src*="clue-ear."]{
+ content:url("family-clues.svg");position:static;width:100%;height:auto;aspect-ratio:960 / 426;object-fit:contain;transform:none;
+ background:#fffaf0;border:1px solid #cdbfa6;box-shadow:1px 3px 4px #56341724;filter:none;display:block;margin:0
+}
+.gd-skin .letter:has(>img[src*="clue-ear."]) .who{font-size:16px;padding:0;min-height:0}
+.gd-skin .letter:has(>img[src*="clue-ear."]) p{word-break:keep-all;font-size:16px}
+@media(max-width:1199px) and (min-width:1000px), (max-width:680px){
+ .gd-skin .paper:not(:has(.stamp-img)) .letter:has(>img[src*="clue-ear."]){grid-template-columns:1fr;gap:7px;padding:9px}
+ .gd-skin .letter img[src*="clue-ear."]{max-width:336px;justify-self:center}
+}
+.gd-skin:has(.letter img[src*="clue-ear."]) .modal:has(#nbTitle) h3:first-of-type+ul::after{
+ content:"";display:block;background:url("observe.svg") center/contain no-repeat;width:min(100%,370px);aspect-ratio:500/202;margin:10px auto;
+}
+
+/* 휴대폰 세로 화면에서 첫 브리핑을 읽을 때 유진의 표정과 소품을 크게 보여 줍니다. */
+@media(max-width:580px) and (min-height:674px) and (orientation:portrait){
+ .gd-skin:has(.office.intro) .dock-inner:not(:has(#nameIn)){
+   grid-template-columns:minmax(0,1fr);justify-items:stretch;gap:8px;padding-inline:13px
+ }
+ .gd-skin:has(.office.intro) .dock-inner:not(:has(#nameIn)) .hero{
+   grid-row:1;justify-self:center;width:min(78vw,clamp(135px,calc(80svh - 403px),310px));margin:0 0 -31px 8vw
+ }
+ .gd-skin:has(.office.intro) .dock-inner:not(:has(#nameIn)) .speech{
+   grid-row:2;margin:0;min-height:111px;padding:21px 16px 12px;align-self:stretch
+ }
+ .gd-skin:has(.office.intro) .dock-inner:not(:has(#nameIn)) .speech::before{
+   left:56%;bottom:100%;border:12px solid transparent;border-top:0;border-bottom:14px solid var(--teal)
+ }
+ .gd-skin:has(.office.intro) .dock-inner:not(:has(#nameIn)) .actions{grid-row:3}
+ .gd-skin:has(.office.intro) .office{padding-top:clamp(12px,2.3svh,23px);gap:10px}
+ .gd-skin:has(.office.intro) .dock{padding-top:7px}
+}
+@media(prefers-reduced-motion:reduce){.gd-skin:has(.letter img[src*="clue-ear."]) .modal:has(#nbTitle) h3:first-of-type+ul::after{background-image:url("observe-still.svg")}}

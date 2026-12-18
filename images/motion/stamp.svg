@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 176" width="280" height="176" role="img" aria-label="해결" class="gd-stamp" fill="none">
+<title>해결</title>
+<style>
+.gd-stamp .press{transform-origin:140px 88px;animation:gd-stamp-press .43s both}
+.gd-stamp .fleck{transform-origin:140px 88px;opacity:0;animation:gd-stamp-ink .31s .14s ease-out both}
+.gd-stamp .medal{transform-origin:231px 45px;animation:gd-stamp-star .34s .3s cubic-bezier(.24,1.3,.65,1) both}
+@keyframes gd-stamp-press{0%{opacity:0;transform:translateY(-10px) rotate(-4deg) scale(1.23)}29%{opacity:.8;transform:translateY(-4px) scale(1.09)}42%{opacity:1;transform:translateY(1px) scale(.965)}69%{transform:scale(1.02)}100%{opacity:1;transform:none}}
+@keyframes gd-stamp-ink{0%{opacity:0;transform:scale(.8)}28%{opacity:.88}100%{opacity:0;transform:scale(1.06)}}
+@keyframes gd-stamp-star{from{opacity:0;transform:scale(.55) rotate(-23deg)}to{opacity:1;transform:none}}
+.gd-stamp *{pointer-events:none}
+[data-motion="off"] .gd-stamp *, .gd-stamp[data-motion="off"] *{animation:none!important}
+@media (prefers-reduced-motion:reduce){.gd-stamp *{animation:none!important}}
+@media print{.gd-stamp *{animation:none!important}}
+</style>
+<defs>
+<pattern id="gd-stamp-wear" patternUnits="userSpaceOnUse" width="46" height="34" patternTransform="rotate(21)"><rect width="46" height="34" fill="#fff"/><g fill="#222"><path d="m7 6 1 1.1L4 8Zm27 10 5 .2-2 1.1-4 .1Z"/><circle cx="18" cy="19" r=".87"/><circle cx="39" cy="30" r="1.05"/><circle cx="6" cy="26" r=".59"/><path d="m29 2 2 1m-4 25 1.3 1" stroke="#111" stroke-width="1.2"/></g></pattern>
+<mask id="gd-stamp-mask" x="0" y="0" width="280" height="176" maskUnits="userSpaceOnUse"><rect width="280" height="176" fill="url(#gd-stamp-wear)"/></mask></defs>
+<g transform="rotate(-9 140 88)">
+<g fill="#bb3028" class="fleck"><circle cx="24" cy="72" r="3.3"/><circle cx="83" cy="24" r="2.5"/><circle cx="200" cy="151" r="3.1"/><circle cx="40" cy="147" r="2.4"/><circle cx="252" cy="108" r="3.5"/><circle cx="219" cy="29" r="1.8"/><path d="m36 48-8-10 3-2m70 111-6 9 4 1m149-86 12-2-3-4z"/></g>
+<g class="press">
+<g mask="url(#gd-stamp-mask)" stroke="#b42e26" stroke-linejoin="round">
+<rect x="41" y="36" width="198" height="104" rx="9" stroke-width="7.6"/>
+<rect x="49" y="44" width="182" height="88" rx="4" stroke-width="2.2"/>
+<g stroke-width="9" stroke-linejoin="miter">
+<path d="M77 59h25M65 74h49M123 54v68m0-36h15m0-32v69"/>
+<circle cx="89" cy="101" r="16"/>
+<path d="M155 61h25q-.2 15-24 22M193 63h19m-22 14h22m0-23v32M162 93h50v13h-49v13h55"/>
+</g></g>
+
+</g></g>
+</svg>

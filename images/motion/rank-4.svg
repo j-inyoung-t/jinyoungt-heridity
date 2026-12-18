@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" width="192" height="192" role="img" aria-label="명탐정 배지" class="gd-rank-4" fill="none">
+<title>명탐정 배지</title>
+<style>
+.gd-rank-4 .glint{opacity:0;animation:gds3 .88s .13s ease-out both}
+.gd-rank-4 .stars{transform-origin:96px 128px;animation:gdr3 .51s .04s ease-out both}
+@keyframes gds3{0%{transform:translateX(-136px);opacity:0}42%{opacity:.55}100%{transform:translateX(140px);opacity:0}}
+@keyframes gdr3{0%{opacity:0;transform:translateY(4px)}65%{opacity:1;transform:translateY(-1px)}100%{opacity:1;transform:none}}
+.gd-rank-4 *{pointer-events:none}
+[data-motion="off"] .gd-rank-4 *, .gd-rank-4[data-motion="off"] *{animation:none!important}
+@media (prefers-reduced-motion:reduce){.gd-rank-4 *{animation:none!important}}
+@media print{.gd-rank-4 *{animation:none!important}}
+</style>
+<defs>
+ <linearGradient id="rank4metal" x1="0" x2=".78" y2="1"><stop offset="0" stop-color="#ffed9f"/><stop offset="0.29" stop-color="#bd762c"/><stop offset="0.49" stop-color="#ffeabc"/><stop offset="0.8" stop-color="#965815"/><stop offset="1" stop-color="#f1b33f"/></linearGradient>
+ <linearGradient id="rank4glass" x1="0" x2=".6" y2="1"><stop stop-color="#3e8581"/><stop offset=".38" stop-color="#226460"/><stop offset="1" stop-color="#102f3e"/></linearGradient>
+ <clipPath id="rank4clip"><path d="M96 13 Q119 32 159 34L155 104Q152 146 96 175Q40 146 37 104L33 34Q73 32 96 13Z"/></clipPath></defs>
+ <g fill="url(#rank4metal)" stroke="#75441a" stroke-width="1.25"><path d="M78 164Q1 130 21 49" fill="none" stroke-width="3"/><path d="M0 0Q-15 -1 -16 -16Q-2 -12 0 0ZM0 -2Q-3 -15 6 -22Q11 -10 0 -2Z" transform="translate(54 148) rotate(-40) scale(.72)"/><path d="M0 0Q-15 -1 -16 -16Q-2 -12 0 0ZM0 -2Q-3 -15 6 -22Q11 -10 0 -2Z" transform="translate(42 137) rotate(-34) scale(.72)"/><path d="M0 0Q-15 -1 -16 -16Q-2 -12 0 0ZM0 -2Q-3 -15 6 -22Q11 -10 0 -2Z" transform="translate(32 123) rotate(-23) scale(.72)"/><path d="M0 0Q-15 -1 -16 -16Q-2 -12 0 0ZM0 -2Q-3 -15 6 -22Q11 -10 0 -2Z" transform="translate(23 107) rotate(-9) scale(.72)"/><path d="M0 0Q-15 -1 -16 -16Q-2 -12 0 0ZM0 -2Q-3 -15 6 -22Q11 -10 0 -2Z" transform="translate(18 90) rotate(5) scale(.72)"/><path d="M0 0Q-15 -1 -16 -16Q-2 -12 0 0ZM0 -2Q-3 -15 6 -22Q11 -10 0 -2Z" transform="translate(17 73) rotate(18) scale(.72)"/><path d="M0 0Q-15 -1 -16 -16Q-2 -12 0 0ZM0 -2Q-3 -15 6 -22Q11 -10 0 -2Z" transform="translate(19 58) rotate(24) scale(.72)"/></g><g transform="translate(192 0) scale(-1 1)"><g fill="url(#rank4metal)" stroke="#75441a" stroke-width="1.25"><path d="M78 164Q1 130 21 49" fill="none" stroke-width="3"/><path d="M0 0Q-15 -1 -16 -16Q-2 -12 0 0ZM0 -2Q-3 -15 6 -22Q11 -10 0 -2Z" transform="translate(54 148) rotate(-40) scale(.72)"/><path d="M0 0Q-15 -1 -16 -16Q-2 -12 0 0ZM0 -2Q-3 -15 6 -22Q11 -10 0 -2Z" transform="translate(42 137) rotate(-34) scale(.72)"/><path d="M0 0Q-15 -1 -16 -16Q-2 -12 0 0ZM0 -2Q-3 -15 6 -22Q11 -10 0 -2Z" transform="translate(32 123) rotate(-23) scale(.72)"/><path d="M0 0Q-15 -1 -16 -16Q-2 -12 0 0ZM0 -2Q-3 -15 6 -22Q11 -10 0 -2Z" transform="translate(23 107) rotate(-9) scale(.72)"/><path d="M0 0Q-15 -1 -16 -16Q-2 -12 0 0ZM0 -2Q-3 -15 6 -22Q11 -10 0 -2Z" transform="translate(18 90) rotate(5) scale(.72)"/><path d="M0 0Q-15 -1 -16 -16Q-2 -12 0 0ZM0 -2Q-3 -15 6 -22Q11 -10 0 -2Z" transform="translate(17 73) rotate(18) scale(.72)"/><path d="M0 0Q-15 -1 -16 -16Q-2 -12 0 0ZM0 -2Q-3 -15 6 -22Q11 -10 0 -2Z" transform="translate(19 58) rotate(24) scale(.72)"/></g></g>
+ <path d="M96 13 Q119 32 159 34L155 104Q152 146 96 175Q40 146 37 104L33 34Q73 32 96 13Z" fill="url(#rank4metal)" stroke="#633c1d" stroke-width="2.6"/>
+ <path d="M96 24Q117 39 149.5 42L146 103Q143 139 96 165Q49 139 46 103L42.5 42Q75 39 96 24Z" fill="#102f3e" stroke="#fff3c8" stroke-width="1.7"/>
+ <path d="M96 30Q120 45 144 46L141 102Q139 133 96 159Q53 133 51 102L48 46Q72 45 96 30Z" stroke="#f1b33f" stroke-width="1.3"/>
+ <path d="M111 94L129 112" stroke="#111c1c" stroke-width="15" stroke-linecap="round"/>
+ <path d="M111 94L129 112" stroke="url(#rank4metal)" stroke-width="11.5" stroke-linecap="round"/>
+ <circle r="29.5" cx="89" cy="77.5" fill="url(#rank4glass)" stroke="#0d2527" stroke-width="11"/>
+ <circle r="29.5" cx="89" cy="77" stroke="url(#rank4metal)" stroke-width="7"/>
+ <g stroke="#fff4d0" stroke-width="2.9">
+ <path d="M81 68H97M89 68V86M75 62h11v11H75Z"/><circle cx="99.5" cy="67.5" r="5.5" fill="#102f3e"/><circle cx="89" cy="90" r="5.5" fill="#fff4d0"/>
+ </g>
+ <path d="M66 70Q70 57 84 54" stroke="#fff6cc" opacity=".56" stroke-linecap="round" stroke-width="2"/>
+ <g class="stars" fill="#ffdfa0"><path d="M72.0 117.3L74.3 122.4L79.8 123.0L75.7 126.7L76.8 132.1L72.0 129.4L67.2 132.1L68.3 126.7L64.2 123.0L69.7 122.4Z"/><path d="M88.0 121.3L90.3 126.4L95.8 127.0L91.7 130.7L92.8 136.1L88.0 133.4L83.2 136.1L84.3 130.7L80.2 127.0L85.7 126.4Z"/><path d="M104.0 121.3L106.3 126.4L111.8 127.0L107.7 130.7L108.8 136.1L104.0 133.4L99.2 136.1L100.3 130.7L96.2 127.0L101.7 126.4Z"/><path d="M120.0 117.3L122.3 122.4L127.8 123.0L123.7 126.7L124.8 132.1L120.0 129.4L115.2 132.1L116.3 126.7L112.2 123.0L117.7 122.4Z"/></g>
+ <path d="M72 28 81 7 96 20 111 7 120 28Z" fill="url(#rank4metal)" stroke="#835013" stroke-width="1.4"/><path d="m96 12 9 14-9 11-9-11Z" fill="#b03824" stroke="#ffdd8b" stroke-width="2"/><path d="m96 16 1 10-7-1Z" fill="#ffc382"/>
+ <g clip-path="url(#rank4clip)"><path class="glint" d="M69 0H99L157 192H128Z" fill="#fffcdb"/></g>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216 172" width="216" height="172" role="img" aria-label="사건 파일 열기" class="gd-folder" fill="none">
+<title>사건 파일 열기</title>
+<style>
+.gd-folder .leaf{animation:gd-leaf .62s cubic-bezier(.2,.74,.32,1) both;transform-origin:105px 125px}
+.gd-folder .flap{animation:gd-flap .55s cubic-bezier(.2,.7,.3,1) both;transform-origin:110px 151px}
+.gd-folder .glass{animation:gd-glass .68s cubic-bezier(.25,.65,.25,1) both;transform-origin:153px 108px}
+@keyframes gd-flap{0%{transform:scaleY(1.24) skewX(5deg)}58%{transform:scaleY(.92) skewX(-2deg)}100%{transform:none}}
+@keyframes gd-leaf{0%,14%{transform:translateY(43px) rotate(4deg)}66%{transform:translateY(-5px) rotate(-2deg)}100%{transform:none}}
+@keyframes gd-glass{0%,26%{transform:translate(-22px,9px) rotate(-15deg);opacity:0}53%{opacity:1}77%{transform:translate(4px,-5px) rotate(5deg)}100%{transform:none}}
+.gd-folder *{pointer-events:none}
+[data-motion="off"] .gd-folder *, .gd-folder[data-motion="off"] *{animation:none!important}
+@media (prefers-reduced-motion:reduce){.gd-folder *{animation:none!important}}
+@media print{.gd-folder *{animation:none!important}}
+</style>
+<defs><linearGradient id="gd-leather" x2="0" y2="1"><stop stop-color="#f8d59d"/><stop offset="1" stop-color="#d99e57"/></linearGradient><linearGradient id="gd-rim" x2=".65" y2="1"><stop stop-color="#ffe6a1"/><stop offset=".5" stop-color="#cf8b3f"/><stop offset="1" stop-color="#a4591b"/></linearGradient></defs>
+<ellipse cx="107" cy="152" rx="88" ry="7" fill="#3f251f" opacity=".13"/>
+<path d="M23 142 12 45Q11 35 23 35h53l12 13h89q10 0 10 11l-3 83z" fill="#b27739" stroke="#69421c" stroke-width="3"/>
+<g transform="rotate(4 90 68)"><rect x="33" y="39" width="137" height="90" rx="4" fill="#164c48" stroke="#0b3230" stroke-width="3"/></g>
+<g class="leaf"><g transform="rotate(-6 98 78)">
+<rect x="41" y="18" width="126" height="83" rx="4" fill="#fff6dd" stroke="#b78853" stroke-width="2.5"/>
+<path d="M99 36h20m-10 0v17m-21 0h42M88 53v9m42-9v9" stroke="#164c48" stroke-width="3.4"/>
+<g fill="#fffdf4" stroke="#164c48" stroke-width="3.4"><path d="M85 29h14v14H85z"/><circle cx="126" cy="36" r="7.4"/><circle cx="88" cy="69.5" r="7.4"/><path d="M123 62h14v14h-14z"/></g>
+<path d="M57 18V15a7 7 0 0 1 14 0v21a5 5 0 0 1-10 0V19" stroke="#c6442d" stroke-width="3.8" stroke-linecap="round"/></g></g>
+<g class="flap"><path d="M25 143 18 88q-1-7 8-7h157q10 0 8 9l-9 53q-1 8-11 8H36q-9 0-11-8z" fill="url(#gd-leather)" stroke="#764622" stroke-width="3.2"/>
+<path d="M25 86h158" stroke="#fff4cc" stroke-width="3"/>
+<rect x="41" y="98" width="57" height="22" rx="2" fill="#fff2d2" stroke="#b9813d" stroke-width="2"/><path d="M49 106h41m-41 7h25" stroke="#9f6839" stroke-width="3"/>
+<circle cx="45" cy="135" r="4" fill="#986034"/><circle cx="45" cy="134" r="3.2" fill="#ffe6ad"/></g>
+<g class="glass"><path d="m171 125 25 26" stroke="#65351b" stroke-width="15" stroke-linecap="round"/><path d="m181 133 14 14" stroke="#ad7440" stroke-width="4" stroke-linecap="round"/>
+<circle cx="151" cy="106" r="31" fill="#daeee9" fill-opacity=".86" stroke="#553819" stroke-width="11"/>
+<circle cx="151" cy="106" r="31" stroke="url(#gd-rim)" stroke-width="7"/>
+<path d="M133 104a20 20 0 0 1 18-17" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72" width="72" height="72" role="img" aria-label="선택함" class="gd-select" fill="none">
+<title>선택함</title>
+<style>
+.gd-select .pin{transform-origin:36px 36px;animation:gd-pin .29s cubic-bezier(.18,.78,.36,1.12) both}
+.gd-select .pencil{stroke-dasharray:52;animation:gd-tick .19s ease-out .08s both}
+.gd-select .echo{opacity:0;transform-origin:36px 36px;animation:gd-echo .39s ease-out both}
+@keyframes gd-pin{0%{transform:scale(.64);opacity:0}66%{transform:scale(1.06);opacity:1}100%{transform:scale(1)}}
+@keyframes gd-echo{0%{opacity:0;transform:scale(.6)}40%{opacity:.6}100%{opacity:0;transform:scale(1.1)}}
+@keyframes gd-tick{from{stroke-dashoffset:52}to{stroke-dashoffset:0}}
+.gd-select *{pointer-events:none}
+[data-motion="off"] .gd-select *, .gd-select[data-motion="off"] *{animation:none!important}
+@media (prefers-reduced-motion:reduce){.gd-select *{animation:none!important}}
+@media print{.gd-select *{animation:none!important}}
+</style>
+<circle class="echo" cx="36" cy="36" r="31" stroke="#086963" stroke-width="3"/>
+<g class="pin"><circle cx="36" cy="36" r="26" stroke="#fffdf3" stroke-width="4" fill="#0b5551"/>
+<path class="pencil" d="M23 36.5 32 45 49.5 26.5" stroke="#fff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>

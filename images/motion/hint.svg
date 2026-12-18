@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="단서가 떠올랐어요" class="gd-hint" fill="none">
+<title>단서가 떠올랐어요</title>
+<style>
+.gd-hint .rays{transform-origin:48px 41px;animation:gd-sun .47s .07s ease-out both}
+.gd-hint .bulb{transform-origin:48px 78px;animation:gd-bulb .45s ease-out both}
+.gd-hint .light{animation:gd-light .4s ease-out both}
+@keyframes gd-bulb{0%{transform:rotate(-9deg)}44%{transform:rotate(5deg)}72%{transform:rotate(-2deg)}100%{transform:rotate(0)}}
+@keyframes gd-sun{0%{opacity:0;transform:scale(.55)}56%{opacity:1;transform:scale(1.05)}100%{opacity:1;transform:scale(1)}}
+@keyframes gd-light{0%{fill:#fff6d6}60%{fill:#ffdd74}100%{fill:#ffda75}}
+.gd-hint *{pointer-events:none}
+[data-motion="off"] .gd-hint *, .gd-hint[data-motion="off"] *{animation:none!important}
+@media (prefers-reduced-motion:reduce){.gd-hint *{animation:none!important}}
+@media print{.gd-hint *{animation:none!important}}
+</style>
+<g stroke-linecap="round" stroke-linejoin="round" stroke-width="5">
+<path class="rays" d="M48 4v7M20 14l6 6M8 42h9m-3 23 8-5M76 14l-6 6m18 22h-9m3 23-8-5" stroke="#b77519"/>
+<g class="bulb" stroke="#0f4a48">
+<path class="light" fill="#ffda75" d="M38 69c-.5-10-13-11-13-27a23 23 0 1 1 46 0c0 15-12.5 17-13 27z"/>
+<path d="m40 44 8 9 8-9m-8 9v15m-10 9h20m-16 8q6 5 12 0" />
+<path d="M35 38q1.8-7 9-9" stroke="#fff9db" stroke-width="4"/>
+</g></g>
+</svg>

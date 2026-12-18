@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 202" width="500" height="202" role="img" aria-label="유진의 기록. 분리형과 부착형 귓불의 아랫선을 연필로 비교해요." class="gd-observe" fill="none">
+<title>유진의 기록. 분리형과 부착형 귓불의 아랫선을 연필로 비교해요.</title>
+<style>
+.gd-observe .line{stroke-dasharray:1;stroke-dashoffset:0;animation:gd-observe-draw .55s ease-out both}
+.gd-observe .b{animation-delay:.28s}
+.gd-observe .edge{animation-delay:.68s;stroke:#b33b2a;stroke-width:4}
+.gd-observe .caption{animation:gd-mark-caption .21s ease-out 1s both}
+@keyframes gd-observe-draw{0%{stroke-dashoffset:1}100%{stroke-dashoffset:0}}
+@keyframes gd-mark-caption{from{opacity:0}to{opacity:1}}
+.gd-observe *{pointer-events:none}
+[data-motion="off"] .gd-observe *, .gd-observe[data-motion="off"] *{animation:none!important}
+@media (prefers-reduced-motion:reduce){.gd-observe *{animation:none!important}}
+@media print{.gd-observe *{animation:none!important}}
+</style>
+<g stroke="#403934" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<g transform="translate(54 2)">
+<path class="line" pathLength="1" d="M35 63C23 30 61 4 95 11c30 6 35 40 20 70q-5 11-14 20"/>
+<path class="line b" pathLength="1" d="M42 55c2-31 41-41 56-26q9 8 7 25M46 68q14 12 1 23c-10 9-2 15 6 11q13-9 22-8c22-4 31-54 5-58M80 92c11-22-4-36-27-37 5-12 14-17 21-18"/>
+<path class="line" pathLength="1" d="M12 40q14-13 20-27M22 38l13-16M24 48l7-9M118 89l-8 14M119 99l-5 8M63 71l-4 9M68 74l-5 10"/>
+<path class="line b" pathLength="1" d="M54 120Q51 141 17 150"/>
+<path class="line edge" pathLength="1" d="M101 101 C95 116 91 136 71 137 Q50 137 54 113"/>
+<path class="line edge" pathLength="1" d="M151 127q-19-9-46 1m7-8-7 8 10 2"/>
+</g><g transform="translate(304 2)">
+<path class="line" pathLength="1" d="M35 63C23 30 61 4 95 11c30 6 35 40 20 70q-5 11-14 20"/>
+<path class="line b" pathLength="1" d="M42 55c2-31 41-41 56-26q9 8 7 25M46 68q14 12 1 23c-10 9-2 15 6 11q13-9 22-8c22-4 31-54 5-58M80 92c11-22-4-36-27-37 5-12 14-17 21-18"/>
+<path class="line" pathLength="1" d="M12 40q14-13 20-27M22 38l13-16M24 48l7-9M118 89l-8 14M119 99l-5 8M63 71l-4 9M68 74l-5 10"/>
+<path class="line b" pathLength="1" d="M51 126Q47 146 17 150"/>
+<path class="line edge" pathLength="1" d="M101 101 C88 114 65 116 56 121 Q52 123 51 126"/>
+<path class="line edge" pathLength="1" d="M151 127q-18-8-53-5m10-5-10 5 9 5"/>
+</g>
+<path stroke="#958875" stroke-dasharray="2 7" stroke-width="1" d="M250 17v166"/></g>
+<g class="caption" font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-weight="bold" font-size="22" fill="#173f3a" text-anchor="middle"><text x="125" y="185">분리형</text><text x="375" y="185">부착형</text></g>
+</svg>
