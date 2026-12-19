@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-Mh5stczBRiMTGDoPH5UGl9HvkJxdLHYWET1Uj/8R0UQ='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-lCRSiz3GbtEfvx0f4YDQ7inpqCI49Z9FMwD3DiNpuhg='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>유전 탐정 사무소</title>
@@ -202,9 +202,10 @@ body.calm .obs-pic path{animation:none;stroke-dashoffset:0}
 .speech .text b{color:var(--red)}
 .speech .text q{display:block;margin:6px 0;padding:6px 10px;background:var(--memo);border-radius:4px;quotes:none;clear:both}
 .reply-env{position:absolute;top:18px;right:16px;width:72px;height:63px;pointer-events:none}
-.speech.has-env .text::before{content:"";float:right;width:78px;height:60px}
+.speech.has-env .text::before{content:"";float:right;width:78px;height:66px}
 .reply-env img{display:block;width:100%;height:100%}
 .speech .text .nw{white-space:nowrap}
+.gd-skin .speech.has-env .text,.speech.has-env .text{max-height:none;overflow:visible}
 @media (max-width:620px){.reply-env{width:56px;height:49px;top:14px;right:10px}.speech.has-env .text::before{width:60px;height:46px}.speech .wide-only{display:none}}
 .speech .text .from{display:block;text-align:right;font-size:.9em;margin-top:2px}
 @keyframes blink{50%{opacity:0}}
@@ -739,6 +740,8 @@ function pqWhat(ctx){
 }
 
 function genoText(arr){return arr.join(' 또는 ')}
+/* 가계도 안 표기: 좁은 칸에서도 이웃과 붙지 않게 'EE/Ee'로 줄임 (보고서·대사는 '또는' 유지) */
+function pedGeno(arr){return arr.join('/')}
 
 /* =========================================================
    E. 가계도 배치·그리기 (SVG)
@@ -788,7 +791,7 @@ function drawPedigree(ctx,opt={}){
     s+=`<line class="ped-line" x1="${xa+R}" y1="${y}" x2="${xb-R}" y2="${y}"/>`;
     const k=ctx.kids[key];
     if(k&&k.length){
-      const mid=(xa+xb)/2, bar=top(P[a].gen)+SH+78, cx=k.map(X);
+      const mid=(xa+xb)/2, bar=top(P[a].gen)+SH+(opt.ctxs?106:78), cx=k.map(X);
       const l=Math.min(mid,...cx), r=Math.max(mid,...cx);
       s+=`<line class="ped-line" x1="${mid}" y1="${y}" x2="${mid}" y2="${bar}"/>`;
       if(r-l>1) s+=`<line class="ped-line" x1="${l}" y1="${bar}" x2="${r}" y2="${bar}"/>`;
@@ -808,7 +811,7 @@ function drawPedigree(ctx,opt={}){
     }
     const phen=ctx.rules.phenoName(p.pheno);
     const cls=['person',sel.has(i)?'sel':'',opt.active===i?'active':''].join(' ');
-    s+=`<g class="${cls}" data-id="${i}" data-key="p-${i}" tabindex="0" role="button" aria-pressed="${sel.has(i)}" aria-label="${p.who}, ${p.sex==='M'?'남자':'여자'}${ctx.c.noTrait?'':', '+phen}${geno[i]?', 유전자형 '+geno[i]:''}">`;
+    s+=`<g class="${cls}" data-id="${i}" data-key="p-${i}" tabindex="0" role="button" aria-pressed="${sel.has(i)}" aria-label="${p.who}, ${p.sex==='M'?'남자':'여자'}${ctx.c.noTrait?'':', '+phen}${geno[i]?', 유전자형 '+geno[i].replace(/\//g,' 또는 '):''}">`;
     s+=`<rect x="${cx-62}" y="${t-12}" width="124" height="${SH+70}" fill="transparent"/>`;
     if(halo.has(i)) s+=p.sex==='M'?`<rect class="halo" x="${cx-R-12}" y="${t-12}" width="${SH+24}" height="${SH+24}" rx="8"/>`:`<circle class="halo" cx="${cx}" cy="${t+R}" r="${R+13}"/>`;
     const shp=(f,cls)=>p.sex==='M'?`<rect class="${cls}" x="${cx-R}" y="${t}" width="${SH}" height="${SH}" fill="${f}"/>`:`<circle class="${cls}" cx="${cx}" cy="${t+R}" r="${R}" fill="${f}"/>`;
@@ -1524,7 +1527,7 @@ function newCaseState(ctx){
           fin:{sel:[]}, obs:c.observe?{seen:[],cur:null,done:false,fresh:false}:null,
           line:{mood:'think',text:(c.observe&&c.observe.intro)||c.intro||`사건 ${c.id} 「${c.title}」 의뢰가 들어왔어요! 먼저 어떤 형질이 <b>열성</b>인지 밝혀야 해요. 근거가 될 <b>부모 두 명과 자녀 한 명</b>을 가계도에서 골라 볼까요?`}};
 }
-function markWrong(st,step){if(st.first[step-1]===null) st.first[step-1]=false;st.retryFace=st.recovering?'still':'motion';st.recovering=true}
+function markWrong(st,step){st.first[step-1]=false;st.retryFace=st.recovering?'still':'motion';st.recovering=true}
 function markRight(st,step){if(st.first[step-1]===null) st.first[step-1]=true}
 
 /* ---------- 풀던 사건 이어 하기: 화면이 바뀔 때마다 기기에 저장 ---------- */
@@ -1537,7 +1540,7 @@ function saveProgress(){
   const untouched=st.step===1&&!st.s1.sel.length&&!st.s1.trio&&!st.hintsUsed&&!(st.obs&&st.obs.seen.length)&&!st.part;
   if(untouched){if(P[id]){delete P[id];Store.save()}return}
   P[id]=cleanProgress({step:st.step,part:st.part||0,s1:st.s1,sentences:st.sentences||[],geno:st.geno,active:st.active,s2done:st.s2done,
-    first:st.first,hintLevel:st.hintLevel,hintsUsed:st.hintsUsed,fin:st.fin,obs:st.obs,elapsed:Date.now()-st.start,saved:Date.now()});
+    first:st.first,hintLevel:st.hintLevel,hintsUsed:st.hintsUsed,fin:st.fin,obs:st.obs,pun:st.pun,puns:st.puns,punK:st.punK,elapsed:Date.now()-st.start,saved:Date.now()});
   Store.save();
 }
 function restoreProgress(){
@@ -1558,6 +1561,10 @@ function restoreProgress(){
   const where=st.step===1?'① 단계':st.step===2?'② 유전자형 추론':'③ 마지막 질문';
   if(st.step===2&&!st.active&&!st.s2done) st.active=nextSuggested(view.ctx,st);
   if(st.step===3&&view.ctxs) comboToStep3();
+  if(st.step===3){
+    if(view.ctxs&&p.puns&&p.puns.length===view.ctxs.length){st.puns=p.puns;st.punK=p.punK;st.pun=st.puns[st.punK];view.ctx=view.ctxs[st.punK]}
+    else if(!view.ctxs&&p.pun) st.pun=p.pun;
+  }
   const ap=st.step===2&&st.active&&view.ctx.P[st.active];
   say(`다시 왔군요! 지난번에 멈춘 <b>${where}</b>부터 이어서 수사해요.${ap?` ${ap.who}, ${josa(view.ctx.rules.phenoName(ap.pheno),'이에요','예요')}. 유전자형은?`:''}${st.step===3?'<br>'+(view.ctxs?comboStep3Line():view.ctx.c.final?finalLine(view.ctx):step3Line(view.ctx)):''}`,'happy',null);
 }
@@ -1586,10 +1593,10 @@ function renderCase(){
   if(view.ctxs){
     const upto=st.step===3||st.step==='done'?view.ctxs.length:st.part;
     ctx.ids.forEach(i=>{const parts=[];view.ctxs.forEach((cx,k)=>{
-      if(k<upto) parts.push(genoText(cx.inf.answer[i]));
-      else if(k===st.part&&st.geno[i]&&st.geno[i].done) parts.push(genoText(cx.inf.answer[i]));});
+      if(k<upto) parts.push(pedGeno(cx.inf.answer[i]));
+      else if(k===st.part&&st.geno[i]&&st.geno[i].done) parts.push(pedGeno(cx.inf.answer[i]));});
       if(parts.length) geno[i]=parts.join(' / ');});
-  }else Object.entries(st.geno).forEach(([i,g])=>{if(g.done) geno[i]=genoText(ctx.inf.answer[i])});
+  }else Object.entries(st.geno).forEach(([i,g])=>{if(g.done) geno[i]=pedGeno(ctx.inf.answer[i])});
   const selected=new Set(st.step===1&&st.s1.phase==='select'?st.s1.sel:st.step===3&&c.final&&c.final.type==='pick'?st.fin.sel:[]);
   const halo=new Set(st.s1.trio&&st.step===1?(st.s1.trio.clue?[st.s1.trio.clue,c.clue.target]:[...st.s1.trio.parents,st.s1.trio.child]):[]);
   if(c.clue&&st.step===1&&st.s1.phase!=='done') halo.add(c.clue.target);
@@ -1713,6 +1720,7 @@ function swatch(hatched){
 }
 function hintBtn(ctx,st){
   const list=hintList(ctx,st), lv=st.hintLevel[st.step];
+  if(list.length&&lv>=list.length) return `<button class="btn sub" data-act="hint" data-key="hint"><img src="images/motion/hint.svg" alt="">마지막 단서 다시 보기</button>`;
   return `<button class="btn sub" data-act="hint" data-key="hint" ${lv>=list.length?'disabled':''}><img src="images/motion/hint.svg" alt="">단서 요청 ${lv}/${list.length}</button>`;
 }
 
@@ -2211,12 +2219,13 @@ function act(name,val){
     case 'obs-ans': obsAnswer(val);break;
     case 'hint':{
       const list=hintList(ctx,st), lv=st.hintLevel[st.step];
-      if(lv<list.length){
-        const h=typeof list[lv]==='string'?{t:list[lv]}:list[lv];
-        st.hintLevel[st.step]++;st.hintsUsed++;
+      if(list.length){
+        const again=lv>=list.length, k=again?list.length-1:lv;
+        const h=typeof list[k]==='string'?{t:list[k]}:list[k];
+        if(!again){st.hintLevel[st.step]++;st.hintsUsed++}
         st.focus={area:h.area||[],mark:h.mark||[]};
         if(h.punnett&&!st.pun.open){st.pun.open=true;scrollPunnett()}
-        say(`<b>힌트 ${lv+1} · ${HINT_NAMES[lv]}</b><br>${h.t}`,'hint','hint');
+        say(`<b>힌트 ${k+1} · ${HINT_NAMES[k]}</b>${again?' (다시 보기)':''}<br>${h.t}`,'hint','hint');
       }
       break;}
     case 'pun-toggle': st.pun.open=!st.pun.open;if(st.pun.open){scrollPunnett();say(punIntroLine(ctx),'hint')}break;
@@ -2233,7 +2242,9 @@ function act(name,val){
 function rerender(){
   if(location.hash.startsWith('#/case/')) saveProgress();
   const key=document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.key;
+  const wraps=[...document.querySelectorAll('.pedigree-wrap')].map(w=>w.scrollLeft);
   route();
+  document.querySelectorAll('.pedigree-wrap').forEach((w,k)=>{if(wraps[k]) w.scrollLeft=wraps[k]});
   if(key){const el=document.querySelector(`[data-key="${CSS.escape(key)}"]`);if(el) el.focus({preventScroll:true})}
 }
 
@@ -2369,7 +2380,7 @@ function renderDev(){
   h+='<h2>가계도 배치 견본</h2>';
   LAYOUT_SAMPLES.forEach(c=>{
     const ctx=prepare(c), rows=verifyCase(c).filter(r=>!r.ok);
-    const geno={};ctx.ids.forEach(i=>geno[i]=genoText(ctx.inf.answer[i]));
+    const geno={};ctx.ids.forEach(i=>geno[i]=pedGeno(ctx.inf.answer[i]));
     h+=`<div class="sample"><h3>${c.id} · ${c.title}</h3><div class="pedigree-wrap">${drawPedigree(ctx,{geno})}</div>
       <p class="muted">${rows.length?'데이터 점검 실패: '+rows.map(r=>r.name+' — '+r.detail).join(' / '):'데이터 점검 통과'}</p></div>`;
   });
@@ -2445,6 +2456,10 @@ function cleanProgress(p){
     else if(ids(t.parents).length===2&&typeof t.child==='string'&&PID.test(t.child)) q.s1.trio={parents:ids(t.parents),child:t.child};}
   if(obj(p.geno)) for(const [i,g] of Object.entries(p.geno)) if(PID.test(i)&&obj(g)) q.geno[i]={done:!!g.done,wrong:Math.min(num(g.wrong),99)};
   if(obj(p.hintLevel)) for(const k of [1,2,3]) q.hintLevel[k]=Math.min(num(p.hintLevel[k]),3);
+  const g=v=>typeof v==='string'&&/^[A-Za-z′]{1,4}$/.test(v)?v:null, two=a=>[0,1].map(k=>Array.isArray(a)?g(a[k]):null);
+  const pun=v=>obj(v)?{open:!!v.open,gx:two(v.gx),gy:two(v.gy),cells:[0,1].map(r=>two(Array.isArray(v.cells)?v.cells[r]:null)),ok:!!v.ok,bad:[]}:null;
+  q.pun=pun(p.pun);
+  if(Array.isArray(p.puns)){q.puns=p.puns.slice(0,3).map(pun);if(q.puns.some(x=>!x)) q.puns=null;q.punK=Math.min(num(p.punK),q.puns?q.puns.length-1:0)}
   return q;
 }
 Store.load();
