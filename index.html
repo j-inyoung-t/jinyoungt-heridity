@@ -2,12 +2,12 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-Llz49SF9vFQcgDbYtnBLJfoyNnCOvQPZ5dLThMYNfyM='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-Mh5stczBRiMTGDoPH5UGl9HvkJxdLHYWET1Uj/8R0UQ='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>유전 탐정 사무소</title>
 <meta name="description" content="가계도 속 단서로 의뢰인의 사건을 해결하라. 중학교 3학년 과학 '사람의 유전' 가계도 분석 탐정 게임.">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.svg" type="image/svg+xml" id="favSvg">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#0f4a48">
@@ -57,6 +57,10 @@ button:disabled{cursor:not-allowed}
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px;color:#fff;background:linear-gradient(180deg,rgba(6,30,29,.85),rgba(6,30,29,0))}
 .brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-family:var(--title-font);font-weight:800;font-size:22px;letter-spacing:.02em;text-shadow:0 2px 6px rgba(0,0,0,.5)}
 .brand svg,.nb-btn svg{width:24px;height:24px}
+.brand-badge{width:36px;height:36px;margin:-4px 0;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45))}
+@media (max-width:620px){.brand-badge{width:30px;height:30px}}
+@media (max-width:400px){.gd-skin .top-nav{gap:5px}.gd-skin .top-nav .nb-btn{padding:6px 9px;min-height:40px}.gd-skin .brand{font-size:17px;gap:4px}.brand-badge{width:26px;height:26px}}
+@media (max-width:345px){.gd-skin .brand .brand-txt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
 .nb-btn{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px;border-radius:22px;border:1.5px solid rgba(255,255,255,.5);background:rgba(0,0,0,.25);color:#fff;font-size:16px;backdrop-filter:blur(4px)}
 
 /* =========================================================
@@ -426,8 +430,8 @@ body.calm *,body.calm *::before,body.calm *::after{animation:none!important;tran
 <body class="gd-skin">
 <header class="topbar">
   <a class="brand" href="#/">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg>
-    유전 탐정 사무소
+    <img class="brand-badge" id="brandBadge" src="icons/rank-1.svg" alt="" width="36" height="36">
+    <span class="brand-txt">유전 탐정 사무소</span>
   </a>
   <nav class="top-nav">
   <button class="nb-btn bgm-btn" id="bgmBtn" type="button" aria-pressed="false" title="배경 음악 켜기/끄기">
@@ -3050,7 +3054,14 @@ applySettings();
 /* =========================================================
    J. 화면 전환
    ========================================================= */
+/* 상단 로고·파비콘: 지금 등급 배지 */
+function syncRankIcon(){
+  const r=rankOf(), src='icons/rank-'+(RANKS.indexOf(r)+1)+'.svg', b=document.getElementById('brandBadge'), f=document.getElementById('favSvg');
+  if(b&&b.getAttribute('src')!==src){b.src=src;b.title=r+' 배지'}
+  if(f&&f.getAttribute('href')!==src) f.href=src;
+}
 function route(){
+  syncRankIcon();
   const h=location.hash;
   document.body.dataset.page=(h.match(/^#\/(\w+)/)||[])[1]||'home';
   if(h==='#/dev'){document.getElementById('dock').hidden=true;return renderDev()}
