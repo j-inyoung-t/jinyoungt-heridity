@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-c3Ix2ZxeP1WK2pOEIZgDDJjex19+UXyf0S6fMm85uVY='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-Llz49SF9vFQcgDbYtnBLJfoyNnCOvQPZ5dLThMYNfyM='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>유전 탐정 사무소</title>
@@ -2270,7 +2270,7 @@ function verifyCase(c){
     try{const f=comboAnswer(prepareCombo(c)), s2=f?fracStr(f):'없음';
       rows.push({name:'종합 확률 정답 = 형질별 확률의 곱',ok:s2===c.probability.answer,detail:`데이터 ${c.probability.answer} / 엔진 ${s2}`});
       rows.push({name:'종합 정답이 선택지에 있음',ok:c.probability.choices.includes(s2),detail:c.probability.choices.join(', ')});
-      rows.push({name:'종합 ③ 힌트 3개',ok:(c.hints3||[]).length===3});
+      rows.push({name:'종합 ③ 힌트 3개',ok:(c.hints3||[]).length===3,detail:''});
     }catch(e){rows.push({name:'종합 확률 계산',ok:false,detail:e.message})}
     return rows;
   }
