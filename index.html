@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-0K8nOSKnZeTaoIxvMrwWfJko8kTyFcfsHW8P5WEY3Qw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-hBBwk8Uy9sJdp/wYsXkAke7fm2ggc0IFwNA4O5DIDzk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>유전 탐정 사무소</title>
@@ -860,7 +860,7 @@ const CASES=[
     id:'1-4', book:1, title:'쓴맛을 모르는 집안', type:'autosomal', sketch:'clue-ptc',
     trait:{name:'PTC 미맹',dominant:'정상',recessive:'미맹',letters:['T','t']},
     shaded:'recessive',
-    story:'저희 집안은 PTC 쓴맛을 못 느끼는 사람이 훨씬 많아요. 많으니까 미맹이 우성 아닐까요? 저(Ⅱ-2)는 쓴맛을 느끼는데, 미맹인 아내(Ⅱ-3)와 사이에서 아이가 또 태어나면 미맹일 확률이 얼마인지도 알려 주세요.',
+    story:'저희 집안은 PTC 쓴맛을 못 느끼는 사람이 훨씬 많아요. 그래서 친척들은 다들 "우리 집은 미맹이 대세니 미맹이 우성"이라고 해요. 저(Ⅱ-2)는 쓴맛을 느끼는데, 정말 그런 건지 탐정님이 판정해 주세요.',
     intro:'사건 1-4 「쓴맛을 모르는 집안」. 10명이나 되는 큰 가족이에요. 의뢰인은 <b>많으면 우성</b>이라고 생각하네요. 숫자에 속지 말고, 근거가 될 <b>부모 두 명과 자녀 한 명</b>을 찾아봐요!',
     people:[
       {id:'I-1', sex:'M',genotype:'Tt'},
@@ -876,6 +876,7 @@ const CASES=[
     ],
     couples:[['I-1','I-2'],['I-3','I-4'],['II-2','II-3']],
     evidence:[{parents:['I-1','I-2'],child:'II-1'}],
+    final:{"type":"choice","title":"의뢰인 주장 반박","answer":2,"question":"의뢰인의 주장 “미맹인 사람이 많으니 미맹이 우성”에 대한 올바른 판정은?","options":[{"t":"맞는 주장임. 10명 중 6명이 미맹이므로 미맹이 우성임.","no":"사람 수로는 우열을 정할 수 없어요. 우성 형질이 드물 수도, 열성 형질이 흔할 수도 있어요."},{"t":"판단할 수 없음. 미맹인 사람과 정상인 사람이 섞여 있어 근거 가족이 없음.","no":"근거 가족은 있어요! ①단계에서 지목한 세 사람을 떠올려 봐요."},{"t":"틀린 주장임. 정상인 Ⅰ-1·Ⅰ-2에게서 미맹인 Ⅱ-1이 태어났으므로 미맹은 열성임. 미맹이 많은 것은 미맹(tt)인 Ⅰ-3·Ⅰ-4 집안과 결혼으로 이어졌기 때문임."},{"t":"틀린 주장임. 미맹인 Ⅰ-3·Ⅰ-4에게서 미맹 자녀만 태어났으므로 미맹은 열성임.","no":"결론은 맞지만 근거가 틀렸어요. 같은 형질의 부모에게서 같은 형질의 자녀만 나오면 우열을 알 수 없어요."}],"why":"형질이 같은 부모에게서 다른 형질의 자녀가 나와야 우열을 판단할 수 있음. 미맹이 많은 것은 tt끼리 결혼한 Ⅰ-3·Ⅰ-4 집안의 자손이 섞였기 때문이며, 사람 수는 우열과 관계없음.","hints":[{"t":"①단계에서 찾은 근거 가족을 떠올려 봐요.","mark":["I-1","I-2","II-1"]},{"t":"Ⅰ-3·Ⅰ-4 집안은 모두 미맹이에요. 같은 형질끼리만 있는 가족으로는 우열을 가릴 수 없어요.","mark":["I-3","I-4","II-3","II-4"]},{"t":"결론(미맹은 열성), 근거(Ⅰ-1·Ⅰ-2 → Ⅱ-1), 미맹이 많은 이유까지 모두 맞는 보기를 골라요."}]},
     probability:{couple:['II-2','II-3'],target:'R',
       question:'Ⅱ-2와 Ⅱ-3 부부에게 셋째 아이가 태어난다면, 이 아이가 미맹일 확률은?',
       choices:['0','1/4','1/2','3/4','1'],answer:'1/2'},
@@ -923,7 +924,7 @@ const CASES=[
   },
   {
     id:'2-2', book:2, title:'아무도 안 닮은 혈액형', type:'abo', photo:'blood', trait:{name:'ABO식 혈액형'},
-    story:'남편은 AB형, 저는 O형인데 아이들 셋이 A형, B형뿐이에요. 엄마 아빠와 혈액형이 같은 아이가 한 명도 없다니 이상해요! 넷째는 저처럼 O형일 수 있을까요?',
+    story:'남편은 AB형, 저는 O형인데 아이들 셋이 A형, B형뿐이에요. 엄마 아빠와 혈액형이 같은 아이가 한 명도 없다니 이상해요! 우리 부부에게서는 대체 어떤 혈액형의 아이가 태어날 수 있는 건가요?',
     intro:'사건 2-2 「아무도 안 닮은 혈액형」. 이번 ①은 노란 동그라미 <b>Ⅱ-1(A형)</b>이 AA인지 AO인지 확정해 줄 <b>결정적 단서</b>를 찾는 거예요!',
     clue:{target:'II-1'},
     people:[
@@ -934,6 +935,7 @@ const CASES=[
       {id:'II-3',name:'채원',sex:'F',genotype:'AO',parents:['I-1','I-2']},
     ],
     couples:[['I-1','I-2']],
+    final:{"type":"choice","title":"가능한 혈액형 판정","answer":0,"question":"현수(AB형)·지은(O형) 부부에게서 태어날 수 있는 아이의 혈액형을 <b>빠짐없이</b> 고른 것은?","options":[{"t":"A형, B형"},{"t":"A형, B형, AB형, O형 모두","no":"AB × OO의 네 칸을 떠올려 봐요. AB나 OO인 칸이 있나요?"},{"t":"A형, B형, O형","no":"지은이는 O만 주지만 현수는 A 아니면 B를 줘요. OO가 되려면 두 사람 모두 O를 줘야 해요."},{"t":"A형, B형, AB형","no":"AB형이 되려면 A와 B를 하나씩 받아야 해요. 지은이(OO)는 A도 B도 줄 수 없어요."}],"why":"현수(AB)는 A 또는 B를, 지은(OO)은 O만 줌. 자녀는 AO(A형)나 BO(B형)만 가능하며, 부모와 같은 AB형·O형은 태어날 수 없음.","hints":[{"t":"현수와 지은의 유전자형부터 떠올려 봐요.","mark":["I-1","I-2"]},{"t":"지은이(OO)는 아이에게 무엇을 줄 수 있나요? 현수(AB)는요?","mark":["I-1","I-2"]},{"t":"(A 또는 B) + O 조합만 나와요. AO와 BO, 곧 A형과 B형뿐이에요.","mark":["II-1","II-2","II-3"]}]},
     probability:{couple:['I-1','I-2'],target:'O',
       question:'현수·지은 부부에게 넷째 아이가 태어난다면, 이 아이가 O형일 확률은?',
       choices:['0','1/4','1/2','3/4','1'],answer:'0'},
@@ -951,7 +953,7 @@ const CASES=[
   },
   {
     id:'2-3', book:2, title:'할아버지의 O형', type:'abo', photo:'blood', trait:{name:'ABO식 혈액형'},
-    story:'저(Ⅱ-3)는 B형, 남편(Ⅱ-2)은 A형이에요. 아이들은 AB형, A형, AB형이고요. 그런데 남편의 아버지(Ⅰ-1)가 O형이시래요. 우리 아이 중에 O형이 나올 수도 있을까요?',
+    story:'저(Ⅱ-3)는 B형, 남편(Ⅱ-2)은 A형이에요. 아이들은 AB형, A형, AB형이고요. 그런데 남편의 아버지(Ⅰ-1)가 O형이시래요. 우리 집에서 O를 몰래 숨기고 있는 사람은 누구누구일까요?',
     intro:'사건 2-3 「할아버지의 O형」. 3세대 가계도예요. 노란 동그라미 <b>Ⅱ-2(A형)</b>가 O를 숨기고 있는지, 확정해 줄 <b>결정적 단서</b>를 찾아봐요!',
     clue:{target:'II-2'},
     people:[
@@ -965,6 +967,7 @@ const CASES=[
       {id:'III-3',sex:'F',genotype:'AB',parents:['II-2','II-3']},
     ],
     couples:[['I-1','I-2'],['II-2','II-3']],
+    final:{"type":"pick","rule":"carrier","title":"숨은 O 지목","expect":["I-2","II-2","II-3","III-2"],"question":"O형은 아니지만 <b>O 유전자를 반드시</b> 숨기고 있는 사람을 모두 지목할 것.","why":"O형이 아니면서 유전자형이 AO·BO로 확정된 사람만 O를 숨기고 있음. O형(OO)은 O가 겉으로 드러난 사람이고, AB형에게는 O가 없음.","hints":[{"t":"②단계에서 밝힌 유전자형을 떠올려 봐요. <b>AO</b>나 <b>BO</b>인 사람이 답이에요."},{"t":"O형인 Ⅰ-1·Ⅱ-1은 O가 겉으로 드러난 사람이라 빼요. AB형인 Ⅲ-1·Ⅲ-3에게는 O가 없어요.","mark":["I-1","II-1","III-1","III-3"]},{"t":"Ⅰ-2는 Ⅱ-1에게, Ⅱ-3은 Ⅲ-2에게 O를 줬어요. Ⅱ-2는 아버지에게서, Ⅲ-2는 어머니에게서 O를 받았고요.","mark":["I-2","II-2","II-3","III-2"]}]},
     probability:{couple:['II-2','II-3'],target:'O',
       question:'Ⅱ-2와 Ⅱ-3 부부에게 넷째 아이가 태어난다면, 이 아이가 O형일 확률은?',
       choices:['0','1/4','1/2','3/4','1'],answer:'1/4'},
@@ -1016,7 +1019,7 @@ const CASES=[
   /* ---------- 사건부 3: 적록 색맹 (X 염색체, X′ = 색맹 유전자) ---------- */
   {
     id:'3-1', book:3, title:'아빠를 안 닮은 색맹', type:'colorblind', photo:'ishiCompare', trait:{name:'적록 색맹'},
-    story:'남편도 저도 색맹이 아닌데, 아들 윤호가 적록 색맹이래요. 남편은 "나는 정상인데 왜?" 하고, 저도 정상이에요. 도대체 누구에게서 온 걸까요? 아들을 또 낳는다면 그 아이가 색맹일 확률도 궁금해요.',
+    story:'남편도 저도 색맹이 아닌데, 아들 윤호가 적록 색맹이래요. 남편은 "나는 정상인데 왜?" 하고, 저도 정상이에요. 도대체 누구에게서 온 걸까요? 범인을 찾아 주세요.',
     intro:'사건부 3은 <b>적록 색맹</b>! 색맹 유전자(X′)는 <b>X 염색체</b>에 있어요. 남자는 X가 하나(XY), 여자는 둘(XX)이죠. 먼저 색맹이 열성인지 확인할 <b>부모 두 명과 자녀 한 명</b>을 골라 봐요.',
     people:[
       {id:'I-1', name:'성민',sex:'M',genotype:'XY'},
@@ -1026,6 +1029,7 @@ const CASES=[
     ],
     couples:[['I-1','I-2']],
     evidence:[{parents:['I-1','I-2'],child:'II-1'}],
+    final:{"type":"choice","title":"유전자 출처 추적","answer":3,"question":"윤호(Ⅱ-1)의 색맹 유전자(X′)는 누구에게서 왔는가?","options":[{"t":"아버지 성민. 아들은 아버지를 닮으므로.","no":"아들은 아버지에게서 <b>Y</b>를 받아요. 아들의 X는 반드시 어머니에게서 와요."},{"t":"알 수 없음. 부모 둘 다 정상이라 X′를 줄 수 없음.","no":"정상이어도 X′를 숨길 수 있어요. 여자는 X가 두 개라 XX′면 겉으로는 정상이에요."},{"t":"아버지와 어머니에게서 하나씩.","no":"남자는 X가 하나뿐이에요. X′를 두 개 받을 자리가 없어요."},{"t":"어머니 혜진. 아들의 X는 어머니에게서 오며, 혜진은 X′를 숨긴 보인자(XX′)임."}],"why":"아들은 아버지에게서 Y를, 어머니에게서 X를 받음. 정상인 혜진이 윤호에게 X′를 주었으므로 혜진은 보인자(XX′)임. 아버지가 정상인지와는 관계없음.","hints":[{"t":"아버지는 아들에게 <b>X</b>와 <b>Y</b> 중 무엇을 줄까요?","mark":["I-1","II-1"]},{"t":"아들의 X는 반드시 어머니에게서 와요.","mark":["I-2","II-1"]},{"t":"혜진은 정상이지만 X′를 하나 숨긴 보인자(XX′)예요. 근거까지 맞는 보기를 골라요.","mark":["I-2"]}]},
     probability:{couple:['I-1','I-2'],target:'C',given:'M',
       question:'성민·혜진 부부에게 아들이 또 태어난다면, 그 아들이 색맹일 확률은?',
       choices:['0','1/4','1/2','3/4','1'],answer:'1/2'},
@@ -1103,7 +1107,7 @@ const CASES=[
   },
   {
     id:'3-4', book:3, title:'색맹인 딸', type:'colorblind', photo:'ishi74', trait:{name:'적록 색맹'},
-    story:'우리 딸(Ⅲ-1)이 적록 색맹이래요. 색맹은 남자에게만 나타나는 줄 알았는데, 딸도 색맹일 수 있나요? 남편(Ⅱ-2)은 색맹이고 저(Ⅱ-3)는 정상이에요. 딸을 또 낳는다면 그 딸이 색맹일 확률도 알고 싶어요.',
+    story:'우리 딸(Ⅲ-1)이 적록 색맹이래요. 색맹은 남자에게만 나타나는 줄 알았는데, 딸도 색맹일 수 있나요? 남편(Ⅱ-2)은 색맹이고 저(Ⅱ-3)는 정상이에요. 어떻게 된 일인지 밝혀 주세요.',
     intro:'사건 3-4 「색맹인 딸」. 여자가 색맹이 되려면 X′가 두 개 필요해요. 먼저 색맹이 열성인지 확인할 <b>부모 두 명과 자녀 한 명</b>을 골라 봐요!',
     people:[
       {id:'I-1', sex:'M',genotype:'XY'},
@@ -1118,6 +1122,7 @@ const CASES=[
     ],
     couples:[['I-1','I-2'],['II-2','II-3']],
     evidence:[{parents:['I-1','I-2'],child:'II-2'}],
+    final:{"type":"choice","title":"색맹 딸의 조건","answer":2,"question":"의뢰인의 질문 “딸도 색맹일 수 있나요?”에 대한 올바른 답은?","options":[{"t":"불가능. 적록 색맹은 남자에게만 나타남.","no":"Ⅲ-1이 바로 색맹인 딸이에요! 여자도 X′가 두 개면 색맹이에요."},{"t":"가능. 아버지가 색맹이면 딸은 반드시 색맹임.","no":"아버지에게서 X′ 하나만 받으면 보인자(XX′)일 뿐이에요. Ⅲ-3을 봐요."},{"t":"가능. 아버지가 색맹(X′Y)이고 어머니도 X′를 가지고 있으면, 딸이 X′를 두 개 받아 색맹(X′X′)이 될 수 있음."},{"t":"가능. 어머니가 보인자이면 아버지와 관계없이 딸이 색맹일 수 있음.","no":"아버지가 정상(XY)이면 딸은 아버지에게서 X를 받아요. 그러면 색맹이 될 수 없어요."}],"why":"딸은 아버지와 어머니에게서 X를 하나씩 받음. 색맹인 딸(X′X′)이 되려면 아버지가 색맹(X′Y)이고 어머니도 X′를 가져야 함. 그래서 색맹은 남자에게 더 흔하지만 여자에게도 나타날 수 있음.","hints":[{"t":"Ⅲ-1의 유전자형부터 봐요. 색맹인 딸은 X′가 몇 개일까요?","mark":["III-1"]},{"t":"딸은 아버지에게서 X 하나, 어머니에게서 X 하나를 받아요.","mark":["II-2","II-3","III-1"]},{"t":"아버지 Ⅱ-2는 X′Y, 어머니 Ⅱ-3은 XX′예요. Ⅲ-3은 왜 색맹이 아니라 보인자일까요?","mark":["II-2","II-3","III-3"]}]},
     probability:{couple:['II-2','II-3'],target:'C',given:'F',
       question:'Ⅱ-2와 Ⅱ-3 부부에게 딸이 또 태어난다면, 그 딸이 색맹일 확률은?',
       choices:['0','1/4','1/2','3/4','1'],answer:'1/2'},
@@ -1825,7 +1830,7 @@ function rankUpHtml(st){
    final.type 'pick'  : 가계도에서 해당하는 사람을 모두 지목
                         rule 'carrier' = 겉으로는 우성(정상)이지만 열성 유전자를 반드시 가진 사람 → 엔진이 계산 */
 function hintList(ctx,st){return (st.step===3&&ctx.c.final&&ctx.c.final.hints)||ctx.c.hints['step'+st.step]||[]}
-function hasRecAllele(R,g){return R.type==='colorblind'?g.includes('′'):/[a-z]/.test(g)}
+function hasRecAllele(R,g){return R.type==='colorblind'?g.includes('′'):R.type==='abo'?g.includes('O'):/[a-z]/.test(g)}
 function finalPickAnswer(ctx){
   const R=ctx.rules;
   return ctx.ids.filter(i=>{const a=ctx.inf.answer[i];return a.length===1&&ctx.P[i].pheno!==R.firstKey&&hasRecAllele(R,a[0])});
@@ -1861,9 +1866,9 @@ function finPick(){
   markWrong(st,3);
   if(extra.length){const i=extra[0], a=ctx.inf.answer[i];
     let why;
-    if(P[i].pheno===R.firstKey) why=`${josa(L(i),'은','는')} ${josa(R.phenoName(P[i].pheno),'이라','라')} 열성 형질이 겉으로 드러나 있어요. 숨기고 있는 사람이 아니에요.`;
+    if(P[i].pheno===R.firstKey) why=`${josa(L(i),'은','는')} ${josa(R.phenoName(P[i].pheno),'이라','라')} ${R.type==='abo'?'O가':'열성 형질이'} 겉으로 드러나 있어요. 숨기고 있는 사람이 아니에요.`;
     else if(a.length>1) why=`${josa(L(i),'은','는')} ${a.join('인지 ')}인지 확정할 수 없어요. <b>반드시</b> 가졌다고 말할 수는 없어요.`;
-    else why=`${josa(L(i),'은','는')} ${josa(a[0],'이라','라')} 열성 유전자가 없어요.`;
+    else why=`${josa(L(i),'은','는')} ${josa(a[0],'이라','라')} ${R.type==='abo'?'O 유전자':'열성 유전자'}가 없어요.`;
     say(why+(miss.length?` 그리고 아직 빠진 사람도 있어요.`:''));return}
   say(`지목한 사람은 모두 맞아요! 그런데 ${miss.length}명이 더 있어요. ②단계에서 밝힌 유전자형을 다시 훑어봐요.`);
 }
