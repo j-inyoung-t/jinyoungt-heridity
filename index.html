@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-Ycbrmd2iCn5lV0bNawASUavskcxrmHr2Cxn6bHG6qMI='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-c3Ix2ZxeP1WK2pOEIZgDDJjex19+UXyf0S6fMm85uVY='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>유전 탐정 사무소</title>
@@ -313,6 +313,7 @@ button.pc:hover{background:#fff3cf}
 .bgm-btn{padding:6px 12px}.bgm-btn svg{width:20px;height:20px}
 .bgm-btn[aria-pressed="true"]{background:rgba(196,154,72,.45);border-color:#e8c77a}
 .bgm-btn[aria-pressed="true"] .bgm-x{display:none}
+.bgm-btn[aria-pressed="false"] .sfx-wave{display:none}
 .office{min-height:calc(100vh - 130px);display:flex;flex-direction:column;justify-content:center;gap:14px;padding:10px 6px 30px;color:#f4e6c9}
 .office-kicker{margin:0;font-size:16px;letter-spacing:.12em;color:var(--gold)}
 .office-title{margin:0;font-family:var(--title-font);font-weight:800;font-size:clamp(52px,8vw,100px);line-height:1.02;color:#fbf1dc;text-shadow:0 4px 18px rgba(0,0,0,.55);letter-spacing:-.01em}
@@ -432,6 +433,10 @@ body.calm *,body.calm *::before,body.calm *::after{animation:none!important;tran
   <button class="nb-btn bgm-btn" id="bgmBtn" type="button" aria-pressed="false" title="배경 음악 켜기/끄기">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path class="bgm-x" d="M3 3l18 18"/></svg>
     <span class="sr-only">배경 음악</span>
+  </button>
+  <button class="nb-btn bgm-btn" id="sfxBtn" type="button" aria-pressed="true" title="효과음 켜기/끄기">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="sfx-wave" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="bgm-x" d="M3 3l18 18"/></svg>
+    <span class="sr-only">효과음</span>
   </button>
   <button class="nb-btn" type="button" data-nav="#/cases">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h7l2 2h9v11H3z"/></svg>
@@ -1478,10 +1483,10 @@ function showReplyEnv(key){
   if(!key){box.hidden=true;box.innerHTML='';return}
   box.hidden=false;
   const still='<img src="images/client-reply.webp" alt="">';
-  if(calmNow()||ReplyEnv.key===key||!('IntersectionObserver' in window)){box.innerHTML=still;ReplyEnv.key=key;return}
+  if(calmNow()||ReplyEnv.key===key||!('IntersectionObserver' in window)){if(ReplyEnv.key!==key) SFX.play('reply',900);box.innerHTML=still;ReplyEnv.key=key;return}
   box.innerHTML='';
   ReplyEnv.io=new IntersectionObserver(es=>{if(!es.some(e=>e.isIntersecting)) return;
-    ReplyEnv.io.disconnect();ReplyEnv.io=null;ReplyEnv.key=key;
+    ReplyEnv.io.disconnect();ReplyEnv.io=null;ReplyEnv.key=key;SFX.play('reply',600);
     const im=new Image();im.alt='';im.onerror=()=>{box.innerHTML=still};im.src='images/motion/client-reply.webp';box.replaceChildren(im)},{threshold:.5});
   ReplyEnv.io.observe(box);
 }
@@ -1489,9 +1494,10 @@ document.getElementById('speech').addEventListener('click',()=>{if(Speech.timer&
 /* 표정: 오답 직후 갸웃(retry), 단서를 찾거나 오답을 고치면 윙크(found), 사건 종결·수료는 도장(happy).
    모션 그림은 처음 한 번만, 움직임 줄이기에서는 정지 그림. */
 function calmNow(){return settings().calm||matchMedia('(prefers-reduced-motion: reduce)').matches}
-function say(text,mood){
+function say(text,mood,sfx){
   const st=view.st, r=st.retryFace;st.retryFace=false;
   let m=mood||(r?'retry':'think');
+  SFX.play(sfx!==undefined?sfx:m==='retry'?'wrong':m==='found'?'right':m==='happy'?'solve':null);
   if(m==='retry'&&r==='motion'&&!calmNow()) m='retryM';
   if(m==='found'||m==='happy') st.recovering=false;
   if(m==='found'&&!calmNow()) m='foundM';
@@ -1549,7 +1555,7 @@ function restoreProgress(){
   if(st.step===2&&!st.active&&!st.s2done) st.active=nextSuggested(view.ctx,st);
   if(st.step===3&&view.ctxs) comboToStep3();
   const ap=st.step===2&&st.active&&view.ctx.P[st.active];
-  say(`다시 왔군요! 지난번에 멈춘 <b>${where}</b>부터 이어서 수사해요.${ap?` ${ap.who}, ${josa(view.ctx.rules.phenoName(ap.pheno),'이에요','예요')}. 유전자형은?`:''}${st.step===3?'<br>'+(view.ctxs?comboStep3Line():view.ctx.c.final?finalLine(view.ctx):step3Line(view.ctx)):''}`,'happy');
+  say(`다시 왔군요! 지난번에 멈춘 <b>${where}</b>부터 이어서 수사해요.${ap?` ${ap.who}, ${josa(view.ctx.rules.phenoName(ap.pheno),'이에요','예요')}. 유전자형은?`:''}${st.step===3?'<br>'+(view.ctxs?comboStep3Line():view.ctx.c.final?finalLine(view.ctx):step3Line(view.ctx)):''}`,'happy',null);
 }
 function openCase(id){
   const c=CASE_BY_ID[id];
@@ -1643,11 +1649,11 @@ function obsPhoto(k){
   if(st.obs.cur===null){say('사진을 다시 눌러 봐요. 귓불 아래쪽을 잘 봐야 해요.');return}
   if(!st.obs.seen.includes(k)) st.obs.seen.push(k);
   const left=o.photos.length-st.obs.seen.length;
-  say(o.photos[k].find+(left?` 남은 사진 ${left}장!`:` 세 장 모두 봤어요. 그럼 <b>${o.photos[o.target].who}</b>의 귓불은 어느 쪽일까요?`),left?'think':'hint');
+  say(o.photos[k].find+(left?` 남은 사진 ${left}장!`:` 세 장 모두 봤어요. 그럼 <b>${o.photos[o.target].who}</b>의 귓불은 어느 쪽일까요?`),left?'think':'hint','page');
 }
 function obsAnswer(k){
   const {ctx,st}=view, o=ctx.c.observe, R=ctx.rules;
-  if(k!==o.answer){say(o.no,'think');return}
+  if(k!==o.answer){say(o.no,'think','wrong');return}
   st.obs.done=true;st.obs.fresh=true;
   say(o.ok,'found');
 }
@@ -1897,7 +1903,7 @@ function answerGeno(val){
     const head=correct==='?'
       ?`맞아요, ${josa(L(a),'은','는')} ${ans.join('인지 ')}인지 가려 줄 단서가 없으니 <b>확정할 수 없어요</b>.`
       :`정답! ${josa(L(a),'은','는')} <b class="geno-text">${josa(ans[0],'이에요','예요')}</b>.`;
-    say(`${head} 다음은 ${P[nxt].who}, ${josa(R.phenoName(P[nxt].pheno),'이에요','예요')}. 유전자형은?`,st.recovering?'found':'think');
+    say(`${head} 다음은 ${P[nxt].who}, ${josa(R.phenoName(P[nxt].pheno),'이에요','예요')}. 유전자형은?`,st.recovering?'found':'think','right');
     return;
   }
   rec.wrong++;markWrong(st,2);
@@ -1982,6 +1988,7 @@ function finishCase(ctx,st,text){
   const before=rankOf();saveSolved(ctx,st);const after=rankOf();
   st.rankUp=before!==after?after:null;
   say(text+(st.rankUp?`<br>🎖 <b>승급!</b> 오늘부터 <b>${st.rankUp}</b>이에요!`:''),'happy');
+  if(st.rankUp) SFX.play('rank',1100);
   if(ctx.c.final&&CLIENT_REPLY[ctx.c.id]) st.line.reply=st.stampKey;
 }
 function rankUpHtml(st){
@@ -2061,10 +2068,10 @@ function punCheck(){
   const {ctx,st}=view, p=st.pun, R=ctx.rules, [fa,mo]=pqParties(ctx);
   const same=(a,b)=>[...a].sort().join()===[...b].sort().join();
   if(p.gx.includes(null)||p.gy.includes(null)||p.cells.flat().includes(null)){say('아직 빈칸이 있어요. 생식세포 네 칸과 자녀 네 칸을 모두 채워 봐요.');return}
-  if(!same(p.gx,R.gametes(fa.g))){p.bad=['gx'];say(`위쪽, 아버지 ${fa.label}(${fa.g})의 생식세포를 다시 봐요. 두 개가 생식세포에 <b>하나씩</b> 나뉘어 들어가요.`);return}
-  if(!same(p.gy,R.gametes(mo.g))){p.bad=['gy'];say(`왼쪽, 어머니 ${mo.label}(${mo.g})의 생식세포를 다시 봐요. 두 개가 생식세포에 <b>하나씩</b> 나뉘어 들어가요.`);return}
+  if(!same(p.gx,R.gametes(fa.g))){p.bad=['gx'];say(`위쪽, 아버지 ${fa.label}(${fa.g})의 생식세포를 다시 봐요. 두 개가 생식세포에 <b>하나씩</b> 나뉘어 들어가요.`,undefined,'wrong');return}
+  if(!same(p.gy,R.gametes(mo.g))){p.bad=['gy'];say(`왼쪽, 어머니 ${mo.label}(${mo.g})의 생식세포를 다시 봐요. 두 개가 생식세포에 <b>하나씩</b> 나뉘어 들어가요.`,undefined,'wrong');return}
   const bad=[];[0,1].forEach(r=>[0,1].forEach(c=>{if(p.cells[r][c]!==R.combine(p.gy[r],p.gx[c])) bad.push(r+':'+c)}));
-  if(bad.length){p.bad=bad;say('빨간 칸을 다시 봐요. 그 칸의 <b>왼쪽(어머니)에서 하나, 위(아버지)에서 하나</b>를 합치면 돼요.');return}
+  if(bad.length){p.bad=bad;say('빨간 칸을 다시 봐요. 그 칸의 <b>왼쪽(어머니)에서 하나, 위(아버지)에서 하나</b>를 합치면 돼요.',undefined,'wrong');return}
   p.ok=true;
   const {n,d}=punCount(ctx,p.cells), w=pqWhat(ctx);
   say(`퍼넷 사각형 완성! 노랗게 칠한 ${w.hit} 칸은 <b>${d===4?'4칸':w.denom+' '+d+'칸'} 중 ${n}칸</b>이에요. ${view.ctxs?'다른 형질도 계산해서 두 확률을 곱해 봐요.':'그럼 확률은 얼마일까요?'}`,'found');
@@ -2141,7 +2148,7 @@ function renderTraining(){
 }
 function trainJudge(ok,picked){
   const {ctx,st}=view, c=ctx.c, q=c.questions[st.qi];
-  if(!ok){if(st.first[st.qi]===null) st.first[st.qi]=false;st.mark=[];say('음… '+q.no);return}
+  if(!ok){if(st.first[st.qi]===null) st.first[st.qi]=false;st.mark=[];say('음… '+q.no,undefined,'wrong');return}
   if(st.first[st.qi]===null) st.first[st.qi]=true;
   st.mark=picked?[picked]:[];
   st.qi++;
@@ -2205,7 +2212,7 @@ function act(name,val){
         st.hintLevel[st.step]++;st.hintsUsed++;
         st.focus={area:h.area||[],mark:h.mark||[]};
         if(h.punnett&&!st.pun.open){st.pun.open=true;scrollPunnett()}
-        say(`<b>힌트 ${lv+1} · ${HINT_NAMES[lv]}</b><br>${h.t}`,'hint');
+        say(`<b>힌트 ${lv+1} · ${HINT_NAMES[lv]}</b><br>${h.t}`,'hint','hint');
       }
       break;}
     case 'pun-toggle': st.pun.open=!st.pun.open;if(st.pun.open){scrollPunnett();say(punIntroLine(ctx),'hint')}break;
@@ -2249,7 +2256,7 @@ new ResizeObserver(()=>{const d=document.getElementById('dock');document.documen
 /* 탐정 수첩 */
 const nbModal=document.getElementById('nbModal');
 function closeNotebook(){if(!nbModal.hidden){nbModal.hidden=true;document.getElementById('nbBtn').focus()}}
-document.getElementById('nbBtn').onclick=()=>{nbModal.hidden=false;document.getElementById('nbClose').focus()};
+document.getElementById('nbBtn').onclick=()=>{SFX.play('page');nbModal.hidden=false;document.getElementById('nbClose').focus()};
 document.getElementById('nbClose').onclick=closeNotebook;
 nbModal.addEventListener('click',e=>{if(e.target===nbModal) closeNotebook()});
 
@@ -2402,7 +2409,7 @@ function cleanStore(d){
   const o={version:1,detectiveName:typeof d.detectiveName==='string'?d.detectiveName.slice(0,12):'',cases:{},
     practice:{solved:0,bestStreak:0,streak:0},wrongNote:[],progress:{}};
   if(obj(d.practice)) for(const k of ['solved','bestStreak','streak']) o.practice[k]=num(d.practice[k]);
-  if(obj(d.settings)){o.settings={};for(const k of ['typing','calm','bgm']) if(typeof d.settings[k]==='boolean') o.settings[k]=d.settings[k]}
+  if(obj(d.settings)){o.settings={};for(const k of ['typing','calm','bgm','sfx']) if(typeof d.settings[k]==='boolean') o.settings[k]=d.settings[k]}
   if(obj(d.cases)) for(const [id,r] of Object.entries(d.cases)){
     if(!ID.test(id)||!obj(r)||r.status!=='solved') continue;
     o.cases[id]={status:'solved',firstTry:Array.isArray(r.firstTry)?r.firstTry.slice(0,10).map(Boolean):[],
@@ -2939,6 +2946,7 @@ function renderSettings(){
     <h1 class="page-title">사무소 설정</h1>
     <div class="set-list">
       <label class="set-row"><span><b>배경 음악</b><small>사무소 배경 음악 재생. 화면 위쪽 ♪ 버튼으로도 켜고 끌 수 있음.</small></span><input type="checkbox" data-set="bgm" ${S.bgm?'checked':''}></label>
+      <label class="set-row"><span><b>효과음</b><small>정답·오답·힌트·사건 해결 도장 등 짧은 소리. 화면 위쪽 스피커 버튼으로도 켜고 끌 수 있음.</small></span><input type="checkbox" data-set="sfx" ${S.sfx?'checked':''}></label>
       <label class="set-row"><span><b>글자 다다닥 연출</b><small>유진의 대사를 한 글자씩 표시. 끄면 한 번에 표시.</small></span><input type="checkbox" data-set="typing" ${S.typing?'checked':''}></label>
       <label class="set-row"><span><b>움직임 줄이기</b><small>반짝이는 동그라미, 캐릭터 움직임 등 애니메이션 정지.</small></span><input type="checkbox" data-set="calm" ${S.calm?'checked':''}></label>
       <div class="set-row"><span><b>탐정 이름</b><small>인증 카드에 기재되는 이름.</small></span><span class="set-name"><input id="setName" class="name-in" maxlength="12" value="${esc(Store.data.detectiveName||'')}"><button class="btn sub small" data-act="o-rename">바꾸기</button></span></div>
@@ -2957,8 +2965,61 @@ function renderSettings(){
   showDock(`<button class="btn" data-nav="#/home">🏠 사무실로</button>`);
   officeSay(resetArmed?'잠깐! 정말 모든 기록을 지울까요? 지우면 <b>되돌릴 수 없어요</b>.':'사무소 설정이에요. 공용 태블릿이라면 수업이 끝나고 <b>기록 초기화</b>를 해 두면 좋아요.',resetArmed?'think':'hint');
 }
-function settings(){return {typing:true,calm:false,bgm:true,...(Store.data.settings||{})}}
-function applySettings(){document.body.classList.toggle('calm',settings().calm);BGM.sync()}
+function settings(){return {typing:true,calm:false,bgm:true,sfx:true,...(Store.data.settings||{})}}
+function applySettings(){document.body.classList.toggle('calm',settings().calm);BGM.sync();SFX.sync()}
+/* 효과음: 파일 없이 Web Audio로 짧은 소리를 합성. 설정 sfx가 꺼져 있으면 아무것도 하지 않음.
+   tap 버튼·인물 누름 / right 정답·단서 발견 / wrong 오답 / hint 힌트 / page 수첩·종이
+   solve 해결 도장 / rank 승급 / reply 의뢰인 답장 */
+const SFX={ac:null,master:null,
+  ctx(){
+    if(!this.ac){const C=window.AudioContext||window.webkitAudioContext;if(!C) return null;
+      try{this.ac=new C();this.master=this.ac.createGain();this.master.gain.value=.55;this.master.connect(this.ac.destination)}catch(e){return null}}
+    if(this.ac.state==='suspended') this.ac.resume();
+    return this.ac;
+  },
+  tone(a,{f,f2,t=0,d=.12,type='sine',v=.15}){
+    const o=a.createOscillator(),g=a.createGain(),s=a.currentTime+t+.01;
+    o.type=type;o.frequency.setValueAtTime(f,s);if(f2) o.frequency.exponentialRampToValueAtTime(f2,s+d);
+    g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(v,s+.012);g.gain.exponentialRampToValueAtTime(.0001,s+d);
+    o.connect(g);g.connect(this.master);o.start(s);o.stop(s+d+.05);
+  },
+  noise(a,{t=0,d=.15,v=.15,fq=1500,q=.7}){
+    const n=Math.round(a.sampleRate*d),b=a.createBuffer(1,n,a.sampleRate),ch=b.getChannelData(0);
+    for(let i=0;i<n;i++) ch[i]=(Math.random()*2-1)*(1-i/n);
+    const src=a.createBufferSource(),fl=a.createBiquadFilter(),g=a.createGain(),s=a.currentTime+t+.01;
+    src.buffer=b;fl.type='bandpass';fl.frequency.value=fq;fl.Q.value=q;g.gain.value=v;
+    src.connect(fl);fl.connect(g);g.connect(this.master);src.start(s);
+  },
+  kinds:{
+    tap(a){this.tone(a,{f:1000,f2:700,d:.045,type:'triangle',v:.05})},
+    right(a){this.tone(a,{f:660,d:.13,type:'triangle',v:.14});this.tone(a,{f:988,t:.09,d:.26,type:'triangle',v:.14})},
+    wrong(a){this.tone(a,{f:330,f2:250,d:.2,v:.16});this.tone(a,{f:250,f2:185,t:.13,d:.26,v:.13})},
+    hint(a){[1175,1568,2093].forEach((f,i)=>this.tone(a,{f,t:i*.06,d:.32,v:.06}))},
+    page(a){this.noise(a,{d:.22,v:.22,fq:2600,q:.5})},
+    solve(a){this.noise(a,{d:.09,v:.5,fq:220,q:.9});this.tone(a,{f:140,f2:55,d:.2,v:.32});
+      [523,659,784,1047].forEach((f,i)=>this.tone(a,{f,t:.25+i*.1,d:i===3?.55:.17,type:'triangle',v:.12}))},
+    rank(a){[784,988,1175,1568].forEach((f,i)=>this.tone(a,{f,t:i*.09,d:i===3?.6:.2,type:'square',v:.045}));this.tone(a,{f:392,t:.27,d:.6,type:'triangle',v:.08})},
+    reply(a){this.noise(a,{d:.25,v:.18,fq:2400,q:.5});this.tone(a,{f:1319,t:.18,d:.3,v:.07});this.tone(a,{f:1760,t:.26,d:.4,v:.06})},
+  },
+  play(k,delay){
+    if(!k||!settings().sfx) return;
+    const a=this.ctx(), fn=this.kinds[k];if(!a||!fn) return;
+    if(delay){setTimeout(()=>{if(settings().sfx) fn.call(this,a)},delay);return}
+    fn.call(this,a);
+  },
+  sync(){const b=document.getElementById('sfxBtn');if(b) b.setAttribute('aria-pressed',settings().sfx?'true':'false')},
+};
+document.addEventListener('click',e=>{
+  if(!e.target.closest) return;
+  if(e.target.closest('#sfxBtn')){
+    const on=!settings().sfx;Store.data.settings={...settings(),sfx:on};Store.save();SFX.sync();
+    const cb=document.querySelector('input[data-set="sfx"]');if(cb) cb.checked=on;
+    if(on) SFX.play('right');
+    return;
+  }
+  const t=e.target.closest('button,.person,a[href],summary');
+  if(t&&!t.disabled&&!t.closest('#bgmBtn')&&!t.closest('#nbBtn')) SFX.play('tap');
+},true);
 /* 배경 음악: 브라우저가 소리 자동 재생을 막으므로 첫 터치·클릭 때 시작 */
 const BGM={a:null,
   el(){if(!this.a){this.a=new Audio('bgm.mp3');this.a.loop=true;this.a.volume=.3;this.a.preload='none'}return this.a},
@@ -2982,6 +3043,7 @@ document.addEventListener('change',e=>{
   const k=e.target.dataset&&e.target.dataset.set;if(!k) return;
   Store.data.settings={...settings(),[k]:e.target.checked};Store.save();applySettings();
   if(k==='bgm'&&e.target.checked) BGM.play();
+  if(k==='sfx'&&e.target.checked) SFX.play('right');
 });
 applySettings();
 
