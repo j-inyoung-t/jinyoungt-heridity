@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-iNd9Em6ZB9iHDnQkVr3n1H8ta1tpPyX/GNloq7Sk8FM='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-Ycbrmd2iCn5lV0bNawASUavskcxrmHr2Cxn6bHG6qMI='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>유전 탐정 사무소</title>
@@ -196,7 +196,13 @@ body.calm .obs-pic path{animation:none;stroke-dashoffset:0}
 .speech .name{position:absolute;top:-16px;left:14px;background:var(--teal);color:#fff;font-family:var(--title-font);font-weight:800;font-size:15px;padding:2px 14px;border-radius:14px;letter-spacing:.06em}
 .speech .text{font-size:17px;line-height:1.65}
 .speech .text b{color:var(--red)}
-.speech .text q{display:block;margin:6px 0;padding:6px 10px;background:var(--memo);border-radius:4px;quotes:none}
+.speech .text q{display:block;margin:6px 0;padding:6px 10px;background:var(--memo);border-radius:4px;quotes:none;clear:both}
+.reply-env{position:absolute;top:18px;right:16px;width:72px;height:63px;pointer-events:none}
+.speech.has-env .text::before{content:"";float:right;width:78px;height:60px}
+.reply-env img{display:block;width:100%;height:100%}
+.speech .text .nw{white-space:nowrap}
+@media (max-width:620px){.reply-env{width:56px;height:49px;top:14px;right:10px}.speech.has-env .text::before{width:60px;height:46px}.speech .wide-only{display:none}}
+.speech .text .from{display:block;text-align:right;font-size:.9em;margin-top:2px}
 @keyframes blink{50%{opacity:0}}
 .caret{display:inline-block;width:2px;height:1.05em;background:var(--teal);vertical-align:-2px;margin-left:2px;animation:blink .7s steps(2) infinite}
 .actions{grid-column:1/-1;pointer-events:auto;position:relative;z-index:1;background:rgba(15,74,72,.95);border-radius:14px;padding:10px;box-shadow:0 10px 30px rgba(0,0,0,.5);color:#fff;display:flex;flex-direction:column;gap:8px}
@@ -445,6 +451,7 @@ body.calm *,body.calm *::before,body.calm *::after{animation:none!important;tran
     <div class="hero" id="hero"></div>
     <div class="speech" id="speech" title="눌러서 대사 바로 보기">
       <span class="name">탐정 유진</span>
+      <div class="reply-env" id="replyEnv" hidden></div>
       <div class="text" id="speechText" aria-hidden="true"></div>
     </div>
     <div class="actions" id="actions"></div>
@@ -1449,6 +1456,7 @@ function playLine(line){
   const mood=MOODS[line.mood]||MOODS.think;
   if(hero.dataset.mood!==mood){hero.dataset.mood=mood;hero.innerHTML=img(mood,'','')}
   document.getElementById('speechLive').innerHTML=line.text;
+  showReplyEnv(line.reply);
   clearInterval(Speech.timer);
   Speech.finish=()=>{clearInterval(Speech.timer);Speech.timer=null;el.innerHTML=line.text};
   if(matchMedia('(prefers-reduced-motion: reduce)').matches||(Store.data.settings&&Store.data.settings.typing===false)){Speech.finish();return}
@@ -1459,6 +1467,23 @@ function playLine(line){
     if(i>=toks.length){Speech.finish();return}
     el.innerHTML=out+'<span class="caret"></span>';
   },32);
+}
+/* 의뢰인 답장 봉투: 답장이 있는 사건 종결 대사에서만. 같은 종결(stampKey)에서는 한 번만 열리고,
+   말풍선이 화면에 보일 때 재생함. 움직임 줄이기에서는 처음부터 열린 정지 그림. */
+const ReplyEnv={key:null,io:null};
+function showReplyEnv(key){
+  const box=document.getElementById('replyEnv');
+  if(ReplyEnv.io){ReplyEnv.io.disconnect();ReplyEnv.io=null}
+  box.parentNode.classList.toggle('has-env',!!key);
+  if(!key){box.hidden=true;box.innerHTML='';return}
+  box.hidden=false;
+  const still='<img src="images/client-reply.webp" alt="">';
+  if(calmNow()||ReplyEnv.key===key||!('IntersectionObserver' in window)){box.innerHTML=still;ReplyEnv.key=key;return}
+  box.innerHTML='';
+  ReplyEnv.io=new IntersectionObserver(es=>{if(!es.some(e=>e.isIntersecting)) return;
+    ReplyEnv.io.disconnect();ReplyEnv.io=null;ReplyEnv.key=key;
+    const im=new Image();im.alt='';im.onerror=()=>{box.innerHTML=still};im.src='images/motion/client-reply.webp';box.replaceChildren(im)},{threshold:.5});
+  ReplyEnv.io.observe(box);
 }
 document.getElementById('speech').addEventListener('click',()=>{if(Speech.timer&&Speech.finish) Speech.finish()});
 /* 표정: 오답 직후 갸웃(retry), 단서를 찾거나 오답을 고치면 윙크(found), 사건 종결·수료는 도장(happy).
@@ -1857,7 +1882,7 @@ const CLIENT_REPLY={
 const CLOSE='<b>사건 종결!</b> 수사 보고서에 근거를 남겼어요.';
 function finalDoneLine(ctx,lead){
   const r=CLIENT_REPLY[ctx.c.id];
-  return r?`${lead} 의뢰인에게 답장이 왔어요! <q>${r.t} — ${r.from}</q> ${CLOSE}`:`${lead} <q>${ctx.c.final.why}</q> ${CLOSE}`;
+  return r?`${lead} <b class="nw">사건 종결!</b><br><span class="wide-only">의뢰인에게서 </span>답장이 왔어요!<q>${r.t}<span class="from">— ${r.from}</span></q>수사 보고서에 근거를 남겼어요.`:`${lead} <q>${ctx.c.final.why}</q> ${CLOSE}`;
 }
 function answerGeno(val){
   const {ctx,st}=view, a=st.active, P=ctx.P, R=ctx.rules, ans=ctx.inf.answer[a];
@@ -1957,6 +1982,7 @@ function finishCase(ctx,st,text){
   const before=rankOf();saveSolved(ctx,st);const after=rankOf();
   st.rankUp=before!==after?after:null;
   say(text+(st.rankUp?`<br>🎖 <b>승급!</b> 오늘부터 <b>${st.rankUp}</b>이에요!`:''),'happy');
+  if(ctx.c.final&&CLIENT_REPLY[ctx.c.id]) st.line.reply=st.stampKey;
 }
 function rankUpHtml(st){
   return st.rankUp?`<div class="rank-up"><img src="${rankBadge(st.rankUp)}" alt="${st.rankUp} 배지"><div>🎖 승급<br><b>${st.rankUp}</b></div></div>`:'';
