@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-hBBwk8Uy9sJdp/wYsXkAke7fm2ggc0IFwNA4O5DIDzk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-Wlp1poTCJtBFKx2wYheliAohh2FFHxKywHY6VcTh9/k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>유전 탐정 사무소</title>
@@ -101,6 +101,8 @@ main{width:100%;max-width:1060px;margin:0 auto;padding:6px 14px calc(var(--dock-
 /* 가계도 */
 .pedigree-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;padding:6px 0 0}
 .pedigree-wrap svg{display:block;width:100%;height:auto;margin:0 auto}
+.scroll-hint{margin:6px 0 0;text-align:center;font-size:14px;color:#7a5a2e}
+.paper:has(> .stamp-img)>.scroll-hint{display:none}
 .legend{display:flex;flex-wrap:wrap;gap:6px 26px;justify-content:center;font-weight:700;font-size:16px;border-top:1.5px solid #ddd3c2;padding-top:8px;margin-top:4px}
 .legend span{display:inline-flex;align-items:center;gap:8px}
 .legend svg{width:28px;height:28px}
@@ -602,7 +604,7 @@ function findEvidence(ctx){
 /* 종합 사건(두 형질): 형질별로 보통 사건처럼 나눈다. people[].g = [형질1 유전자형, 형질2 유전자형] */
 function comboPart(c,k){
   const p=c.parts[k];
-  return {...p, id:c.id, book:c.book, title:c.title, story:c.story, photo:c.photo, sketch:c.sketch, comboOf:c, part:k,
+  return {...p, id:c.id, book:c.book, title:c.title, story:c.story, photo:p.photo||(p.sketch?null:c.photo), sketch:p.sketch||(p.photo?null:c.sketch), comboOf:c, part:k,
     people:c.people.map(q=>({id:q.id,name:q.name,sex:q.sex,parents:q.parents,genotype:q.g[k]})), couples:c.couples,
     hints:{...p.hints, step3:c.hints3}};
 }
@@ -754,6 +756,11 @@ const PHOTOS={
   blood:{src:'images/photos/blood-typing.jpg',cap:'혈액형 판정 판: 시약 칸에서 혈액이 엉기는지(응집) 보고 혈액형을 판정함',credit:'Bondarev.gal',lic:'CC0',page:'Blood_Types.jpg'},
   ishiCompare:{src:'images/photos/ishihara-compare.jpg',cap:'색각 검사표: 왼쪽 위는 정상인 사람이 보는 모습, 오른쪽 위와 왼쪽 아래는 적록 색맹인 사람이 보는 모습을 재현한 것',credit:'Eddau (Sakurambo의 그림을 Vischeck로 변환)',lic:'CC BY-SA 3.0',page:'Ishihara_compare_1.jpg'},
   ishi74:{src:'images/photos/ishihara-74.png',cap:'색각 검사표: 정상인 사람에게는 74로 보임',credit:'Shinobu Ishihara',lic:'퍼블릭 도메인',page:'Ishihara_9.svg'},
+};
+/* 수첩 스케치: 실제 사진 대신 쓰는 그림 */
+const SKETCHES={
+  'clue-ptc':{sum:'PTC 시험지',cap:'PTC 시험지. 쓴맛을 느끼는지 알아보는 종이.'},
+  'observe-still':{svg:true,sum:'귓불 비교',cap:'귓불 비교 스케치. 귓불 아래가 볼과 떨어져 있으면 분리형, 붙어 있으면 부착형.'},
 };
 const CASES=[
   {
@@ -1153,7 +1160,7 @@ const CASES=[
     ],
     couples:[['I-1','I-2']],
     parts:[
-      {type:'autosomal', trait:{name:'귓불',dominant:'분리형',recessive:'부착형',letters:['E','e']}, shaded:'recessive',
+      {type:'autosomal', trait:{name:'귓불',dominant:'분리형',recessive:'부착형',letters:['E','e']}, shaded:'recessive', sketch:'observe-still',
        evidence:[{parents:['I-1','I-2'],child:'II-1'}],
        probability:{couple:['I-1','I-2'],target:'D',choices:['0','1/4','1/2','3/4','1'],answer:'3/4'},
        hints:{step1:['부모는 같은 형질인데 자녀에게 다른 형질이 나타난 가족을 찾아요.',
@@ -1194,7 +1201,7 @@ const CASES=[
     ],
     couples:[['I-1','I-2'],['II-2','II-3']],
     parts:[
-      {type:'abo', trait:{name:'ABO식 혈액형'}, clue:{target:'II-3'},
+      {type:'abo', trait:{name:'ABO식 혈액형'}, clue:{target:'II-3'}, photo:'blood',
        probability:{couple:['II-2','II-3'],target:'A',choices:['0','1/4','1/2','3/4','1'],answer:'1/4'},
        hints:{step1:['B형인 Ⅱ-3이 O를 숨기고 있다는 증거를 찾아요. Ⅱ-3의 부모는 가계도에 없어요.',
                      {t:'Ⅱ-3의 자녀들을 봐요.', area:['II-2','II-3','III-1','III-2','III-3']},
@@ -1237,7 +1244,7 @@ const CASES=[
     ],
     couples:[['I-1','I-2'],['I-3','I-4'],['II-2','II-3']],
     parts:[
-      {type:'autosomal', trait:{name:'PTC 미맹',dominant:'정상',recessive:'미맹',letters:['T','t']}, shaded:'recessive',
+      {type:'autosomal', trait:{name:'PTC 미맹',dominant:'정상',recessive:'미맹',letters:['T','t']}, shaded:'recessive', sketch:'clue-ptc',
        evidence:[{parents:['I-1','I-2'],child:'II-1'},{parents:['II-2','II-3'],child:'III-1'}],
        probability:{couple:['II-2','II-3'],target:'R',choices:['0','1/4','1/2','3/4','1'],answer:'1/4'},
        hints:{step1:['정상인 부모에게서 미맹 자녀가 나온 가족을 찾아요. 가계도에서 <b>왼쪽 반 빗금</b>이 미맹이에요.',
@@ -1246,7 +1253,7 @@ const CASES=[
               step2:['미맹(tt)인 사람부터 정해요.',
                      {t:'Ⅰ-3(tt)의 딸 Ⅱ-3은 정상이에요. 아버지에게서 무엇을 받았을까요? Ⅰ-4는 딸 Ⅱ-4에게 무엇을 줬을까요?', area:['I-3','I-4','II-3','II-4'], mark:['II-3','I-4']},
                      {t:'Ⅰ-1, Ⅰ-2, Ⅰ-4, Ⅱ-2, Ⅱ-3은 Tt예요. Ⅲ-2는 TT인지 Tt인지 알 수 없어요.', mark:['III-2']}]}},
-      {type:'colorblind', trait:{name:'적록 색맹'},
+      {type:'colorblind', trait:{name:'적록 색맹'}, photo:'ishiCompare',
        intro:'미맹 수사 끝! 이제 <b>색맹</b>이에요. 가계도에서 <b>오른쪽 반 점무늬</b>가 색맹이에요. 근거가 될 <b>부모 두 명과 자녀 한 명</b>을 골라 봐요.',
        evidence:[{parents:['I-1','I-2'],child:'II-1'},{parents:['II-2','II-3'],child:'III-2'}],
        probability:{couple:['II-2','II-3'],target:'C',with:'M',choices:['0','1/4','1/2','3/4','1'],answer:'1/4'},
@@ -1361,9 +1368,9 @@ const LAYOUT_SAMPLES=[
 /* =========================================================
    G. 주인공 대사 (글자가 한 자씩 찍히는 효과)
    ========================================================= */
-const MOODS={think:'detective-thinking',hint:'detective-hint',happy:'detective-solved',welcome:'detective-welcome'};
+const MOODS={think:'detective-thinking',hint:'detective-hint',happy:'detective-solved',welcome:'detective-welcome',found:'yujin-found',retry:'yujin-retry',foundM:'motion/yujin-found',retryM:'motion/yujin-retry'};
 /* 표정이 바뀔 때 깜빡이지 않도록 미리 불러 둔다 */
-const PRELOAD=['images/detective-thinking.webp','images/detective-hint.webp','images/detective-solved.webp',
+const PRELOAD=['images/detective-thinking.webp','images/detective-hint.webp','images/detective-solved.webp','images/yujin-found.webp','images/yujin-retry.webp','images/motion/yujin-found.webp','images/motion/yujin-retry.webp',
   'images/motion/stamp.svg','images/motion/stamp-star.svg','images/motion/select.svg','images/motion/hint.svg'];
 PRELOAD.forEach(u=>{const i=new Image();i.src=u});
 const Speech={cur:null,timer:null,finish:null};
@@ -1387,7 +1394,17 @@ function playLine(line){
   },32);
 }
 document.getElementById('speech').addEventListener('click',()=>{if(Speech.timer&&Speech.finish) Speech.finish()});
-function say(text,mood){view.st.line={text,mood:mood||'think'}}
+/* 표정: 오답 직후 갸웃(retry), 단서를 찾거나 오답을 고치면 윙크(found), 사건 종결·수료는 도장(happy).
+   모션 그림은 처음 한 번만, 움직임 줄이기에서는 정지 그림. */
+function calmNow(){return settings().calm||matchMedia('(prefers-reduced-motion: reduce)').matches}
+function say(text,mood){
+  const st=view.st, r=st.retryFace;st.retryFace=false;
+  let m=mood||(r?'retry':'think');
+  if(m==='retry'&&r==='motion'&&!calmNow()) m='retryM';
+  if(m==='found'||m==='happy') st.recovering=false;
+  if(m==='found'&&!calmNow()) m='foundM';
+  st.line={text,mood:m};
+}
 
 /* =========================================================
    H. 사건 풀이 상태와 화면
@@ -1405,7 +1422,7 @@ function newCaseState(ctx){
           fin:{sel:[]}, obs:c.observe?{seen:[],cur:null,done:false,fresh:false}:null,
           line:{mood:'think',text:(c.observe&&c.observe.intro)||c.intro||`사건 ${c.id} 「${c.title}」 의뢰가 들어왔어요! 먼저 어떤 형질이 <b>열성</b>인지 밝혀야 해요. 근거가 될 <b>부모 두 명과 자녀 한 명</b>을 가계도에서 골라 볼까요?`}};
 }
-function markWrong(st,step){if(st.first[step-1]===null) st.first[step-1]=false}
+function markWrong(st,step){if(st.first[step-1]===null) st.first[step-1]=false;st.retryFace=st.recovering?'still':'motion';st.recovering=true}
 function markRight(st,step){if(st.first[step-1]===null) st.first[step-1]=true}
 
 /* ---------- 풀던 사건 이어 하기: 화면이 바뀔 때마다 기기에 저장 ---------- */
@@ -1490,7 +1507,7 @@ function renderCase(){
         ${c.clueImage&&!c.observe?img(c.clueImage,'','단서 그림'):''}
       </div>
       ${st.obs&&!st.obs.done?observeHtml(c,st):`${observeDoneHtml(c,st)}${evidenceHtml(c)}
-      <div class="pedigree-wrap">${svg}</div>
+      <p class="scroll-hint" hidden>↔ 가계도를 옆으로 밀어 가족을 모두 확인할 것.</p><div class="pedigree-wrap">${svg}</div>
       ${view.ctxs?legendCombo(view.ctxs):legendHtml(ctx)}`}
       ${st.step==='done'?`<img class="stamp-img" src="${st.hintsUsed?'images/motion/stamp.svg':'images/motion/stamp-star.svg'}" alt="해결${st.hintsUsed?'':' (힌트 없이)'}">`:''}
     </div></div>
@@ -1499,8 +1516,13 @@ function renderCase(){
   ${st.step==='done'?reportHtml(ctx,st):''}`;
   document.getElementById('actions').innerHTML=actionsHtml(ctx,st);
   const dock=document.getElementById('dock');dock.hidden=false;
-  playLine(st.line);
+  playLine(st.line);updateScrollHint();
 }
+/* 작은 화면에서 가계도가 옆으로 넘칠 때만 안내 한 줄을 보여 준다 */
+function updateScrollHint(){
+  document.querySelectorAll('.pedigree-wrap').forEach(w=>{const h=w.previousElementSibling;if(h&&h.classList.contains('scroll-hint')) h.hidden=w.scrollWidth<=w.clientWidth+2});
+}
+addEventListener('resize',updateScrollHint);
 
 /* ---------- 동봉 사진 관찰 (가계도를 보기 전에 형질을 직접 관찰) ---------- */
 const OBS_RING='<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M 72 57 C 66 49, 51 53, 47 60 S 48 77, 58 77 S 79 67, 72 57 Q 67 51, 59 51" fill="none" stroke="#b42e26" stroke-width="1.6" stroke-linecap="round"/></svg>';
@@ -1535,15 +1557,17 @@ function obsAnswer(k){
   const {ctx,st}=view, o=ctx.c.observe, R=ctx.rules;
   if(k!==o.answer){say(o.no,'think');return}
   st.obs.done=true;st.obs.fresh=true;
-  say(o.ok,'happy');
+  say(o.ok,'found');
 }
 function evidenceHtml(c){
   const open=''; // 가계도가 먼저 보이도록 모든 화면에서 접어 둠
   if(c.photo){const p=PHOTOS[c.photo];
     return `<details class="evidence"${open}><summary>📎 증거 사진 · ${p.cap.split(':')[0]}</summary>
       <figure><img src="${p.src}" alt="${p.cap}" loading="lazy"><figcaption>${p.cap}<small>사진: ${p.credit} / <a href="https://commons.wikimedia.org/wiki/File:${p.page}" target="_blank" rel="noopener">위키미디어 공용</a>, ${p.lic}</small></figcaption></figure></details>`}
-  if(c.sketch) return `<details class="evidence"${open}><summary>✎ 유진의 수첩 스케치</summary>
-      <figure class="sketch">${img(c.sketch,'','유진이 수첩에 그린 관찰 스케치')}<figcaption>탐정 유진의 관찰 기록. 사진 자료 없음.</figcaption></figure></details>`;
+  if(c.sketch){const k=SKETCHES[c.sketch]||{cap:'탐정 유진의 관찰 기록.'};
+    const pic=k.svg?`<img src="images/motion/${c.sketch}.svg" alt="${k.cap}" loading="lazy">`:img(c.sketch,'',k.cap);
+    return `<details class="evidence"${open}><summary>✎ 유진의 수첩 스케치${k.sum?' · '+k.sum:''}</summary>
+      <figure class="sketch">${pic}<figcaption>${k.cap}</figcaption></figure></details>`}
   return '';
 }
 function legendCombo(ctxs){
@@ -1681,7 +1705,7 @@ function s1Confirm(){
   if(P[ch].pheno===P[p1].pheno){markWrong(st,1);say('가족은 맞아요! 그런데 부모와 자녀의 형질이 모두 같아서 우열을 가릴 수 없어요. <b>부모에게 없던 형질이 자녀에게 나타난</b> 가족을 찾아봐요.');return}
   s.trio=trio;s.phase='which';
   const pp=R.phenoName(P[p1].pheno), cp=R.phenoName(P[ch].pheno);
-  say(`오, 좋은 근거 가족이에요! ${josa(L(p1),'과','와')} ${josa(L(p2),'은','는')} 둘 다 ${pp}인데, 자녀 ${josa(L(ch),'은','는')} ${josa(cp,'이에요','예요')}. 그렇다면… <b>어떤 형질이 열성</b>일까요?`,'hint');
+  say(`오, 좋은 근거 가족이에요! ${josa(L(p1),'과','와')} ${josa(L(p2),'은','는')} 둘 다 ${pp}인데, 자녀 ${josa(L(ch),'은','는')} ${josa(cp,'이에요','예요')}. 그렇다면… <b>어떤 형질이 열성</b>일까요?`,'found');
 }
 function s1Which(k){
   const {ctx,st}=view, s=st.s1, P=ctx.P, t=s.trio, R=ctx.rules;
@@ -1692,7 +1716,7 @@ function s1Which(k){
   const L=i=>P[i].label, pp=R.phenoName(P[t.parents[0]].pheno), cp=R.phenoName(childPh);
   s.sentence=`${josa(L(t.parents[0]),'과','와')} ${josa(L(t.parents[1]),'은','는')} 둘 다 ${pp}인데 자녀 ${josa(L(t.child),'이','가')} ${cp}이므로, ${josa(cp,'이','가')} 열성이다.`;
   s.phase='done';
-  say(`맞아요! 수첩에 이렇게 적어 둘게요.<q>${s.sentence}</q>다음은 가족들의 유전자형을 밝혀 볼 차례예요!`,'happy');
+  say(`맞아요! 수첩에 이렇게 적어 둘게요.<q>${s.sentence}</q>다음은 가족들의 유전자형을 밝혀 볼 차례예요!`,'found');
 }
 
 function clueTap(id){
@@ -1701,7 +1725,7 @@ function clueTap(id){
   const ok=clueRelatives(ctx,T).some(r=>r.id===id);
   if(!ok){markWrong(st,1);say(`${josa(P[id].who,'의','의')} 형질만으로는 ${josa(L(T),'이','가')} ${genoText(R.genotypesFor?R.genotypesFor(P[T].sex).filter(g=>R.phenoOf(g)===P[T].pheno):R.genotypes.filter(g=>R.phenoOf(g)===P[T].pheno))} 중 무엇인지 가릴 수 없어요. ${L(T)}에게서 유전자를 <b>받은</b> 사람이나 ${L(T)}에게 유전자를 <b>준</b> 사람을 봐요.`);return}
   st.s1.trio={clue:id};st.s1.phase='which';
-  say(`바로 그거예요! ${josa(L(id),'은','는')} ${josa(R.phenoName(P[id].pheno),'이에요','예요')}. 이 단서로 보면 ${L(T)}의 유전자형은 무엇일까요?`,'hint');
+  say(`바로 그거예요! ${josa(L(id),'은','는')} ${josa(R.phenoName(P[id].pheno),'이에요','예요')}. 이 단서로 보면 ${L(T)}의 유전자형은 무엇일까요?`,'found');
 }
 function s1Geno(g){
   const {ctx,st}=view, P=ctx.P, R=ctx.rules, T=ctx.c.clue.target, id=st.s1.trio.clue, L=i=>P[i].label, ans=ctx.inf.answer[T][0];
@@ -1710,7 +1734,7 @@ function s1Geno(g){
   const cg=ctx.inf.answer[id];
   st.s1.sentence=`${josa(L(id),'이','가')} ${R.phenoName(P[id].pheno)}${cg.length===1?'('+cg[0]+')':''}이므로, ${L(T)}의 유전자형은 ${josa(ans,'으로','로')} 확정된다.`;
   st.s1.phase='done';
-  say(`정확해요! 수첩에 적어 둘게요.<q>${st.s1.sentence}</q>이제 가족 모두의 유전자형을 밝혀 봐요!`,'happy');
+  say(`정확해요! 수첩에 적어 둘게요.<q>${st.s1.sentence}</q>이제 가족 모두의 유전자형을 밝혀 봐요!`,'found');
 }
 
 /* ---------- ② 유전자형 추론 ---------- */
@@ -1730,12 +1754,12 @@ function answerGeno(val){
   if(val===correct){
     rec.done=true;
     const left=ctx.ids.filter(i=>!(st.geno[i]&&st.geno[i].done));
-    if(!left.length){markRight(st,2);st.s2done=true;st.active=null;say('모든 가족의 유전자형을 밝혔어요! 가계도 아래에 적어 뒀어요. 이제 마지막, <b>확률</b>을 계산해 봐요.','happy');return}
+    if(!left.length){markRight(st,2);st.s2done=true;st.active=null;say('모든 가족의 유전자형을 밝혔어요! 가계도 아래에 적어 뒀어요. 이제 마지막, <b>확률</b>을 계산해 봐요.','found');return}
     const nxt=nextSuggested(ctx,st);st.active=nxt;
     const head=correct==='?'
       ?`맞아요, ${josa(L(a),'은','는')} ${ans.join('인지 ')}인지 가려 줄 단서가 없으니 <b>확정할 수 없어요</b>.`
       :`정답! ${josa(L(a),'은','는')} <b class="geno-text">${josa(ans[0],'이에요','예요')}</b>.`;
-    say(`${head} 다음은 ${P[nxt].who}, ${josa(R.phenoName(P[nxt].pheno),'이에요','예요')}. 유전자형은?`,'happy');
+    say(`${head} 다음은 ${P[nxt].who}, ${josa(R.phenoName(P[nxt].pheno),'이에요','예요')}. 유전자형은?`,st.recovering?'found':'think');
     return;
   }
   rec.wrong++;markWrong(st,2);
@@ -1904,7 +1928,7 @@ function punCheck(){
   if(bad.length){p.bad=bad;say('빨간 칸을 다시 봐요. 그 칸의 <b>왼쪽(어머니)에서 하나, 위(아버지)에서 하나</b>를 합치면 돼요.');return}
   p.ok=true;
   const {n,d}=punCount(ctx,p.cells), w=pqWhat(ctx);
-  say(`퍼넷 사각형 완성! 노랗게 칠한 ${w.hit} 칸은 <b>${d===4?'4칸':w.denom+' '+d+'칸'} 중 ${n}칸</b>이에요. ${view.ctxs?'다른 형질도 계산해서 두 확률을 곱해 봐요.':'그럼 확률은 얼마일까요?'}`,'happy');
+  say(`퍼넷 사각형 완성! 노랗게 칠한 ${w.hit} 칸은 <b>${d===4?'4칸':w.denom+' '+d+'칸'} 중 ${n}칸</b>이에요. ${view.ctxs?'다른 형질도 계산해서 두 확률을 곱해 봐요.':'그럼 확률은 얼마일까요?'}`,'found');
 }
 function punSolved(ctx){
   const R=ctx.rules, [fa,mo]=pqParties(ctx), gx=R.gametes(fa.g), gy=R.gametes(mo.g);
@@ -1955,7 +1979,7 @@ function renderTraining(){
         <div class="train-dots" aria-label="문항 ${done?n:st.qi+1}/${n}">${dots}<span>${done?'교육 완료':'문항 '+(st.qi+1)+'/'+n}</span></div>
       </div>
       <div class="letter memo"><div><div class="who">To. 신입 수습 탐정에게</div><p>${c.story}</p><div class="sign">교육 담당 탐정 유진<span class="seal" aria-hidden="true">교육</span></div></div></div>
-      <div class="pedigree-wrap">${svg}</div>
+      <p class="scroll-hint" hidden>↔ 가계도를 옆으로 밀어 가족을 모두 확인할 것.</p><div class="pedigree-wrap">${svg}</div>
       ${c.noTrait?`<div class="legend"><span><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="3" y="3" width="28" height="28" fill="#fff" stroke="#1d1b18" stroke-width="3"/></svg> 남자</span><span><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="14" fill="#fff" stroke="#1d1b18" stroke-width="3"/></svg> 여자</span></div>`
         :`<div class="legend"><span>${swatch(c.shaded==='dominant')} ${c.trait.dominant}</span><span>${swatch(c.shaded!=='dominant')} ${c.trait.recessive}</span></div>`}
       ${done?`<img class="stamp-img" src="images/motion/stamp-star.svg" alt="수습 교육 수료">`:''}
@@ -1974,7 +1998,7 @@ function renderTraining(){
   }
   document.getElementById('actions').innerHTML=a;
   document.getElementById('dock').hidden=false;
-  playLine(st.line);
+  playLine(st.line);updateScrollHint();
 }
 function trainJudge(ok,picked){
   const {ctx,st}=view, c=ctx.c, q=c.questions[st.qi];
@@ -1989,7 +2013,7 @@ function trainJudge(ok,picked){
     say(`정답! 이걸로 <b>${c.id} 수료</b>예요. 기호를 읽는 눈이 생겼네요!${nxt?` 다음 파일은 <b>${josa(nxt,'</b>이에요','</b>예요')}.`:''}`,'happy');
     return;
   }
-  say('정답! 다음 문항이에요. '+c.questions[st.qi].q,'happy');
+  say('정답! 다음 문항이에요. '+c.questions[st.qi].q,'found');
 }
 function trainTap(id){
   const {ctx,st}=view;if(st.step==='done') return;
