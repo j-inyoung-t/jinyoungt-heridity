@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-Wlp1poTCJtBFKx2wYheliAohh2FFHxKywHY6VcTh9/k='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-iNd9Em6ZB9iHDnQkVr3n1H8ta1tpPyX/GNloq7Sk8FM='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>유전 탐정 사무소</title>
@@ -99,6 +99,8 @@ main{width:100%;max-width:1060px;margin:0 auto;padding:6px 14px calc(var(--dock-
 .letter img{flex:none;width:clamp(70px,11vw,112px);height:auto;transform:rotate(4deg);margin:-4px -4px -4px 0;filter:drop-shadow(2px 3px 3px rgba(0,0,0,.25))}
 
 /* 가계도 */
+html{touch-action:manipulation}
+button,.pc,.person{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .pedigree-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;padding:6px 0 0}
 .pedigree-wrap svg{display:block;width:100%;height:auto;margin:0 auto}
 .scroll-hint{margin:6px 0 0;text-align:center;font-size:14px;color:#7a5a2e}
@@ -114,6 +116,7 @@ main{width:100%;max-width:1060px;margin:0 auto;padding:6px 14px calc(var(--dock-
 .person .halo{fill:#ffe39a}
 .person .pname{font:700 21px var(--body-font);fill:var(--ink);text-anchor:middle}
 .person .pgeno{font:700 21px var(--body-font);fill:var(--teal);text-anchor:middle;letter-spacing:.05em}
+@media (max-width:480px){.person .pname,.person .pgeno{font-size:26px}}
 .person.active .pname{fill:var(--teal)}
 .person.active .shape{stroke:#c98500;stroke-width:8}
 .ped-line{stroke:var(--ink);stroke-width:4;fill:none}
@@ -132,6 +135,24 @@ main{width:100%;max-width:1060px;margin:0 auto;padding:6px 14px calc(var(--dock-
 .choice.long{text-align:left;font-size:16px;line-height:1.5;padding:10px 14px;min-height:0;white-space:normal}
 .pick-sel{font-size:15px;opacity:.95}
 .report .why{display:block;margin-top:4px;color:var(--ink-soft)}
+.report dt{border-top:1px dashed #d9c9a8;padding-top:8px}
+.report dt:first-of-type{border-top:0}
+.report .rep-key{background:#fff6dc;border-left:4px solid #e0b84a;padding:6px 10px;border-radius:4px}
+.rep-tbl{border-collapse:collapse;margin:6px 0;width:100%;max-width:520px;font-size:16px}
+.rep-tbl th,.rep-tbl td{border:1px solid #d9c9a8;padding:5px 9px;text-align:left}
+.rep-tbl th{background:#efe6d3;color:var(--teal);font-weight:700}
+.rep-tbl tr.unsure td{background:#faf6ee;color:var(--ink-soft)}
+.rep-tbl tr.unsure small{color:#a5462b;font-weight:700}
+.rep-tbl tr.sum td,.rep-tbl tr.sum th{background:#fff1c4}
+.rep-q{margin:2px 0 6px;font-weight:700}
+.rep-verdict{margin:4px 0;display:flex;gap:8px;align-items:flex-start}
+.rep-verdict span{flex:none;background:var(--teal);color:#fff;border-radius:4px;padding:1px 8px;font-size:14px;margin-top:2px}
+.rep-sub{margin:8px 0 0;font-weight:700;color:var(--teal);font-size:15px}
+.why-list{margin:2px 0 0;padding-left:20px}
+.why-list li{margin:2px 0}
+.rec-row{display:flex;flex-wrap:wrap;gap:8px}
+.rec-row span{background:#efe6d3;border-radius:6px;padding:4px 10px;font-size:14px;display:flex;flex-direction:column;align-items:center}
+.rec-row b{font-size:18px;color:var(--teal)}
 .rank-up{display:flex;align-items:center;gap:14px;margin-top:14px;padding:10px 14px;background:var(--teal-soft);border-radius:10px}
 .rank-up img{width:84px;height:84px;flex:none}
 .rank-up b{font-family:var(--title-font);font-size:20px;color:var(--teal)}
@@ -225,6 +246,14 @@ footer{position:fixed;right:10px;bottom:2px;color:#e9dcc8;font-size:12px;opacity
 .modal h3{margin:18px 0 4px;font-size:18px}
 .modal ul{margin:4px 0;padding-left:22px}
 .modal .close-row{text-align:right;margin-top:14px}
+.modal ol{margin:4px 0;padding-left:22px}
+.modal li{margin:3px 0}
+.nb-rule{background:#fff6dc;border-left:4px solid #e0b84a;padding:7px 10px;border-radius:4px;margin:4px 0 6px}
+.nb-rule>b:first-child{display:inline-block;background:var(--teal);color:#fff;border-radius:4px;padding:0 7px;margin-right:6px;font-size:14px}
+.nb-tbl{border-collapse:collapse;margin:6px 0;width:100%;font-size:15px}
+.nb-tbl th,.nb-tbl td{border:1px solid #d9c9a8;padding:4px 8px;text-align:center}
+.nb-tbl th{background:#efe6d3;color:var(--teal)}
+.nb-note{background:#f4efe3;border-radius:6px;padding:7px 10px;margin:6px 0;font-size:15px}
 .modal .btn{flex:none;background:var(--teal);color:#fff;border-color:var(--teal)}
 .act-note{margin:2px 0 8px;font-size:15px;line-height:1.5}
 .train-dots{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--ink-soft)}
@@ -427,25 +456,63 @@ body.calm *,body.calm *::before,body.calm *::after{animation:none!important;tran
 <div class="modal-back" id="nbModal" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="nbTitle">
     <h2 id="nbTitle">탐정 수첩</h2>
-    <h3>가계도 기호</h3>
+    <h3>1. 가계도 기호 읽기</h3>
     <ul>
-      <li>□ 남자, ○ 여자. 무늬 있는 도형 = 그 형질이 나타난 사람(범례 확인).</li>
-      <li>부부는 가로선, 자녀는 부부선에서 내려오는 세로선으로 연결.</li>
-      <li>Ⅰ·Ⅱ·Ⅲ은 세대. Ⅱ-3 = Ⅱ세대 왼쪽에서 세 번째 인물.</li>
+      <li><b>□ 남자, ○ 여자.</b> 무늬 있는 도형 = 그 형질이 나타난 사람(범례 확인).</li>
+      <li><b>가로선</b> = 부부, 부부선에서 내려오는 <b>세로선</b> = 자녀.</li>
+      <li><b>Ⅰ·Ⅱ·Ⅲ</b>은 세대. Ⅱ-3 = Ⅱ세대 왼쪽에서 세 번째 인물.</li>
     </ul>
-    <h3>우성·열성 판별 요령</h3>
+    <h3>2. 우성·열성 판별</h3>
+    <div class="nb-rule"><b>핵심 규칙</b> 형질이 <b>같은</b> 부모 → 형질이 <b>다른</b> 자녀 ⇒ 자녀의 형질이 <b>열성</b></div>
     <ul>
-      <li>형질이 <b>같은</b> 부모에게서 형질이 <b>다른</b> 자녀가 태어났다면 → 자녀의 형질이 열성.</li>
-      <li>이유: 부모 속에 숨어 있던 열성 유전자가 자녀에게서 둘 다 모였기 때문.</li>
-      <li>주의: 많이 나타나는 형질 ≠ 우성.</li>
+      <li><b>이유</b>: 부모가 겉으로는 우성이지만 열성 유전자를 하나씩 숨기고 있다가(Aa), 자녀에게 둘 다 전해져(aa) 드러난 것.</li>
+      <li><b>주의 ①</b> 많이 나타나는 형질 ≠ 우성. 사람 수는 우열과 관계없음.</li>
+      <li><b>주의 ②</b> 무늬가 칠해진 형질 ≠ 열성. 무늬는 "그 형질을 가진 사람" 표시일 뿐임.</li>
+      <li><b>주의 ③</b> 같은 형질끼리의 부모·자녀(예: aa × aa → aa)만으로는 우열을 판단할 수 없음.</li>
     </ul>
-    <h3>유전자형 추론 순서</h3>
+    <h3>3. 유전자형 추론 순서</h3>
+    <ol>
+      <li><b>열성 형질인 사람</b>부터 확정(예: ee). 열성은 겉모습만 보고 바로 정해짐.</li>
+      <li>그 사람의 <b>부모와 자녀</b>: 열성 유전자를 주고받았으므로 반드시 하나씩 가짐(Ee).</li>
+      <li>나머지 우성인 사람: 근거가 없으면 EE인지 Ee인지 <b>확정 불가</b>로 기록.</li>
+    </ol>
+    <h3>4. 형질별 정리</h3>
+    <table class="nb-tbl">
+      <tr><th>형질</th><th>우성</th><th>열성</th></tr>
+      <tr><td>귓불</td><td>분리형 (E)</td><td>부착형 (e)</td></tr>
+      <tr><td>혀 말기</td><td>가능 (R)</td><td>불가 (r)</td></tr>
+      <tr><td>보조개</td><td>있음 (D)</td><td>없음 (d)</td></tr>
+      <tr><td>PTC 미맹</td><td>쓴맛 느낌 (T)</td><td>미맹 (t)</td></tr>
+    </table>
+    <p class="nb-note"><b>PTC 미맹</b>: 혀의 쓴맛 수용체 단백질이 PTC와 잘 결합하면 쓴맛을 느끼고, 수용체를 만드는 유전자가 달라 결합하지 못하면 느끼지 못함(미맹, tt).</p>
+    <h3>5. ABO식 혈액형</h3>
     <ul>
-      <li>열성 형질인 사람(예: ee) → 그 사람의 부모와 자녀 → 나머지</li>
-      <li>우성 형질이라도 근거가 없으면 EE인지 Ee인지 <b>확정 불가</b>로 기록.</li>
+      <li>유전자 <b>A, B, O</b> 세 가지. <b>A와 B는 O에 대해 우성</b>, A와 B 사이에는 우열이 없음.</li>
+    </ul>
+    <table class="nb-tbl">
+      <tr><th>혈액형</th><th>A형</th><th>B형</th><th>AB형</th><th>O형</th></tr>
+      <tr><td>유전자형</td><td>AA, AO</td><td>BB, BO</td><td>AB</td><td>OO</td></tr>
+    </table>
+    <ul>
+      <li><b>O형(OO)과 AB형(AB)</b>은 바로 확정됨. A형·B형은 O를 숨겼는지 <b>결정적 단서</b>(O형 부모나 자녀)로 판단.</li>
+    </ul>
+    <h3>6. 적록 색맹 (X 염색체 유전)</h3>
+    <ul>
+      <li>색맹 유전자 <b>X′</b>는 X 염색체에 있고, 정상 유전자 X에 대해 <b>열성</b>.</li>
+      <li><b>남자(XY)</b>: X가 하나 → XY 정상, X′Y 색맹. 겉모습으로 바로 확정.</li>
+      <li><b>여자(XX)</b>: XX 정상, <b>XX′ 보인자</b>(정상이지만 X′를 가짐), X′X′ 색맹.</li>
+      <li><b>아들의 X는 어머니</b>에게서, <b>딸은 아버지와 어머니</b>에게서 X를 하나씩 받음.</li>
+      <li>그래서 색맹은 남자에게 더 많이 나타남.</li>
+    </ul>
+    <h3>7. 확률 계산 (퍼넷 사각형)</h3>
+    <ul>
+      <li>부모의 유전자형을 확정 → 각자 <b>생식세포</b>로 나눔(Ee → E, e).</li>
+      <li>네 칸에 조합을 채우고, 원하는 형질 칸 수 ÷ 4.</li>
+      <li><b>"아들이라면"</b>: 아들 칸(Y가 있는 칸)만 분모로 셈. <b>"색맹인 아들이 태어날"</b>: 네 칸 전체가 분모.</li>
+      <li>두 형질을 함께 물으면 형질별 확률을 <b>곱함</b>(예: 1/4 × 1/2 = 1/8).</li>
     </ul>
     <h3>알아 두기</h3>
-    <p>실제 사람의 형질은 여러 유전자와 환경의 영향을 받아 더 복잡함. 본 사무소 사건은 교과서처럼 한 쌍의 대립유전자로 단순화하여 다룸.</p>
+    <p class="nb-note">실제 사람의 형질은 여러 유전자와 환경의 영향을 받아 더 복잡함. 본 사무소 사건은 교과서처럼 한 쌍의 대립유전자로 단순화하여 다룸.</p>
     <div class="close-row"><button class="btn" type="button" id="nbClose">닫기</button></div>
   </div>
 </div>
@@ -741,7 +808,7 @@ function drawPedigree(ctx,opt={}){
     if(sel.has(i)) s+=`<image href="images/motion/select.svg" x="${cx+R-12}" y="${t-20}" width="34" height="34"/>`;
     s+=`</g>`;
   });
-  const minW=Math.round(W*0.62);
+  const minW=Math.round(Math.min(W*0.62,Math.max(W*0.44,280)));
   return `<svg viewBox="0 0 ${W} ${H}" style="min-width:${minW}px;max-width:${Math.round(W*1.15)}px" role="group" aria-label="가계도">
     <defs><pattern id="hatch" patternUnits="userSpaceOnUse" width="10" height="10" patternTransform="rotate(45)"><rect width="10" height="10" fill="#fff"/><line x1="0" y1="0" x2="0" y2="10" stroke="#0f4a48" stroke-width="7"/></pattern><pattern id="dots" patternUnits="userSpaceOnUse" width="11" height="11"><rect width="11" height="11" fill="#fff"/><circle cx="5.5" cy="5.5" r="3.2" fill="#9a4a1c"/></pattern></defs>${s}</svg>`;
 }
@@ -759,7 +826,7 @@ const PHOTOS={
 };
 /* 수첩 스케치: 실제 사진 대신 쓰는 그림 */
 const SKETCHES={
-  'clue-ptc':{sum:'PTC 시험지',cap:'PTC 시험지. 쓴맛을 느끼는지 알아보는 종이.'},
+  'clue-ptc':{sum:'PTC 미맹 검사지',cap:'<b>PTC 미맹 검사지</b>: PTC(페닐싸이오카바마이드)라는 쓴 물질을 묻힌 종이. 혀에 올렸을 때 쓴맛을 느끼면 <b>정상</b>, 느끼지 못하면 <b>미맹</b>.<br><b>원리</b>: 혀의 맛세포에는 쓴맛을 알아차리는 단백질(쓴맛 수용체)이 있음. 이 수용체를 만드는 유전자의 종류에 따라 수용체가 PTC와 잘 결합하면 쓴맛을 느끼고, 잘 결합하지 못하면 느끼지 못함.<br><b>유전</b>: 쓴맛을 느끼는 유전자(T)가 우성, 느끼지 못하는 유전자(t)가 열성. 미맹인 사람은 tt임.'},
   'observe-still':{svg:true,sum:'귓불 비교',cap:'귓불 비교 스케치. 귓불 아래가 볼과 떨어져 있으면 분리형, 붙어 있으면 부착형.'},
 };
 const CASES=[
@@ -903,7 +970,7 @@ const CASES=[
   /* ---------- 사건부 2: ABO식 혈액형 (① 결정적 단서 찾기) ---------- */
   {
     id:'2-1', book:2, title:'바뀐 아기?', type:'abo', photo:'blood', trait:{name:'ABO식 혈액형'},
-    story:'저(준호)는 A형, 아내는 B형인데 첫째 다은이가 O형이에요. 친척들이 "병원에서 아기가 바뀐 거 아니냐"며 놀려요. 정말 그럴 수 있나요? 다은이가 우리 아이가 맞는지 확실히 가려 주세요.',
+    story:'저(준호)는 A형, 아내는 B형인데 첫째 다은이가 O형이에요. 친척들이 "병원에서 아기가 바뀐 거 아니냐"며 놀려요. 정말 그럴 수 있나요? 저희 부부에게서 O형 아이가 태어날 수 있나요?',
     intro:'사건부 2는 <b>혈액형</b>이에요! A와 B는 O에 대해 우성이고, A와 B 사이엔 우열이 없어요. 그래서 이번 ①은 <b>결정적 단서 찾기</b>! 노란 동그라미 Ⅰ-1이 AA인지 AO인지 확정해 줄 가족을 눌러 봐요.',
     clue:{target:'I-1'},
     people:[
@@ -913,7 +980,7 @@ const CASES=[
       {id:'II-2',name:'시현',sex:'M',genotype:'AB',parents:['I-1','I-2']},
     ],
     couples:[['I-1','I-2']],
-    final:{type:"choice",title:"친자 판정",answer:1,question:"O형인 다은이가 준호(A형)·미나(B형) 부부의 친딸일 수 있는가?",options:[{t:"불가능. A형과 B형 부모에게서는 O형이 태어날 수 없음.",no:"A형이 꼭 AA는 아니에요. ②단계에서 밝힌 준호와 미나의 유전자형을 떠올려 봐요."},{t:"가능. 준호는 AO, 미나는 BO이므로 둘 다 O를 물려주면 OO(O형)가 됨."},{t:"가능. O형은 열성이라 어느 부모에게서나 태어날 수 있음.",no:"근거가 틀렸어요. 부모가 AB×OO처럼 O를 못 주는 조합이면 O형은 절대 나올 수 없어요."},{t:"불가능. 아이는 부모 중 한 사람과 혈액형이 같아야 함.",no:"그런 규칙은 없어요. 시현이는 AB형으로 부모 누구와도 같지 않지만 친자예요."}],why:"준호(AO)·미나(BO)는 각각 O를 가지고 있어 OO 자녀가 나올 수 있음(확률 1/4). 아기가 바뀌었다는 근거는 없음.",hints:[{t:"준호와 미나의 유전자형부터 다시 봐요.",mark:["I-1","I-2"]},{t:"다은이가 OO가 되려면 아빠와 엄마가 <b>각각 O를 하나씩</b> 줘야 해요.",mark:["II-1"]},{t:"준호는 AO, 미나는 BO. 둘 다 O를 가지고 있으니 OO가 나올 수 있어요! 근거까지 맞는 보기를 골라요."}]},
+    final:{type:"choice",title:"O형 가능성 판정",answer:1,question:"A형인 준호와 B형인 미나 부부에게서 <b>O형 아이가 태어날 수 있는가?</b>",options:[{t:"불가능. A형과 B형 부모에게서는 O형이 태어날 수 없음.",no:"A형이 꼭 AA는 아니에요. ②단계에서 밝힌 준호와 미나의 유전자형을 떠올려 봐요."},{t:"가능. 준호는 AO, 미나는 BO이므로 둘 다 O를 물려주면 OO(O형)가 됨."},{t:"가능. O형은 열성이라 어느 부모에게서나 태어날 수 있음.",no:"근거가 틀렸어요. 부모가 AB×OO처럼 O를 못 주는 조합이면 O형은 절대 나올 수 없어요."},{t:"불가능. 아이는 부모 중 한 사람과 혈액형이 같아야 함.",no:"그런 규칙은 없어요. 시현이는 AB형으로 부모 누구와도 같지 않지만 친자예요."}],why:"준호(AO)·미나(BO)는 각각 O를 가지고 있어 OO 자녀가 나올 수 있음(확률 1/4). 다은이가 O형인 것은 이 부부에게서 충분히 나올 수 있는 결과임.",hints:[{t:"준호와 미나의 유전자형부터 다시 봐요.",mark:["I-1","I-2"]},{t:"다은이가 OO가 되려면 아빠와 엄마가 <b>각각 O를 하나씩</b> 줘야 해요.",mark:["II-1"]},{t:"준호는 AO, 미나는 BO. 둘 다 O를 가지고 있으니 OO가 나올 수 있어요! 근거까지 맞는 보기를 골라요."}]},
     probability:{couple:['I-1','I-2'],target:'O',
       question:'준호·미나 부부에게 셋째 아이가 태어난다면, 이 아이가 O형일 확률은?',
       choices:['0','1/4','1/2','3/4','1'],answer:'1/4'},
@@ -926,7 +993,7 @@ const CASES=[
              {t:'Ⅰ-1은 AO, Ⅰ-2는 BO, Ⅱ-1은 OO, Ⅱ-2는 AB예요.', mark:['I-1','I-2']}],
       step3:[{t:'AO는 A와 O, BO는 B와 O 생식세포를 반씩 만들어요.', mark:['I-1','I-2']},
              {t:'퍼넷 사각형을 펼쳤어요! AO × BO의 네 칸을 채워 봐요. OO 칸은 몇 개일까요?', mark:['I-1','I-2'], punnett:true},
-             {t:'AO × BO → AB, AO, BO, OO. O형은 네 칸 중 한 칸! 아기가 바뀐 게 아니었어요.', mark:['I-1','I-2'], punnett:true}],
+             {t:'AO × BO → AB, AO, BO, OO. O형은 네 칸 중 한 칸! 이 부부에게서 O형 아이가 충분히 나올 수 있어요.', mark:['I-1','I-2'], punnett:true}],
     },
   },
   {
@@ -1026,7 +1093,7 @@ const CASES=[
   /* ---------- 사건부 3: 적록 색맹 (X 염색체, X′ = 색맹 유전자) ---------- */
   {
     id:'3-1', book:3, title:'아빠를 안 닮은 색맹', type:'colorblind', photo:'ishiCompare', trait:{name:'적록 색맹'},
-    story:'남편도 저도 색맹이 아닌데, 아들 윤호가 적록 색맹이래요. 남편은 "나는 정상인데 왜?" 하고, 저도 정상이에요. 도대체 누구에게서 온 걸까요? 범인을 찾아 주세요.',
+    story:'남편도 저도 색맹이 아닌데, 아들 윤호가 적록 색맹이래요. 남편은 "나는 정상인데 왜?" 하고, 저도 정상이에요. 도대체 누구에게서 온 걸까요? 윤호에게 색맹 유전자가 전해진 길을 추적해 주세요.',
     intro:'사건부 3은 <b>적록 색맹</b>! 색맹 유전자(X′)는 <b>X 염색체</b>에 있어요. 남자는 X가 하나(XY), 여자는 둘(XX)이죠. 먼저 색맹이 열성인지 확인할 <b>부모 두 명과 자녀 한 명</b>을 골라 봐요.',
     people:[
       {id:'I-1', name:'성민',sex:'M',genotype:'XY'},
@@ -1642,7 +1709,7 @@ function actionsHtml(ctx,st){
     const done=ctx.ids.filter(i=>st.geno[i]&&st.geno[i].done).length, n=ctx.ids.length;
     let h=`<div class="label">② 유전자형 추론 · ${done}/${n}명</div><div class="progress"><i style="width:${done/n*100}%"></i></div>`;
     if(st.s2done&&view.ctxs&&st.part<view.ctxs.length-1) return h+`<button class="btn" data-act="next-part" data-key="next">다음 형질: ${view.ctxs[st.part+1].c.trait.name} 수사 →</button>`;
-    if(st.s2done) return h+`<button class="btn" data-act="to-step" data-val="3" data-key="next">③ 확률 계산 개시 →</button>`;
+    if(st.s2done) return h+`<button class="btn" data-act="to-step" data-val="3" data-key="next">③ ${ctx.c.final?ctx.c.final.title:'확률 계산'}${ctx.c.final?'':' 개시'} →</button>`;
     const a=st.active;
     if(a){
       const gl=R.genotypesFor?R.genotypesFor(P[a].sex):R.genotypes, byPheno=gl.filter(g=>R.phenoOf(g)===P[a].pheno);
@@ -1674,20 +1741,38 @@ function reportHtml(ctx,st){
   if(view.ctxs) return reportCombo(st);
   const m=Math.floor(st.seconds/60), s=st.seconds%60, pq=ctx.c.probability;
   return `<section class="report" aria-label="수사 보고서"><h2>수사 보고서</h2><dl>
-    <dt>① 결정적 근거</dt><dd>${st.s1.sentence}</dd>
-    <dt>② 유전자형</dt><dd>${ctx.ids.map(i=>`${ctx.P[i].label} <b class="geno-text">${genoText(ctx.inf.answer[i])}</b>`).join(' · ')}</dd>
-    ${ctx.c.final?finalReport(ctx):`<dt>③ 확률</dt><dd>${pq.question.replace(/\?$/,'')} → <b>${fracStr(probability(ctx,pq))}</b>${punnettHtml(ctx,st,true)}</dd>`}
-    <dt>수사 기록</dt><dd>한 번에 맞힌 단계 ${st.first.filter(Boolean).length}/3 · 유진의 단서 ${st.hintsUsed}회 · 수사 시간 ${m}분 ${s}초</dd>
+    <dt>① ${ctx.c.clue?'결정적 단서':'결정적 근거'}</dt><dd class="rep-key">${st.s1.sentence}</dd>
+    <dt>② 유전자형</dt><dd>${genoTable(ctx)}</dd>
+    ${ctx.c.final?finalReport(ctx):probReport(ctx,st,pq)}
+    <dt>수사 기록</dt><dd>${recordRow(st,m,s)}</dd>
   </dl>${rankUpHtml(st)}</section>`;
 }
 
+/* 보고서 부품: 유전자형 표, 확률 표, 판정 근거 목록, 수사 기록 */
+function genoTable(ctx){
+  const R=ctx.rules, rows=ctx.ids.map(i=>{const a=ctx.inf.answer[i], sure=a.length===1;
+    return `<tr${sure?'':' class="unsure"'}><td>${ctx.P[i].label}</td><td>${R.phenoName(ctx.P[i].pheno)}</td><td><b class="geno-text">${genoText(a)}</b>${sure?'':' <small>확정 불가</small>'}</td></tr>`}).join('');
+  return `<table class="rep-tbl"><tr><th>인물</th><th>형질</th><th>유전자형</th></tr>${rows}</table>`;
+}
+function probReport(ctx,st,pq){
+  const [fa,mo]=pqParties(ctx);
+  return `<dt>③ 확률</dt><dd><p class="rep-q">${pq.question}</p>
+    <table class="rep-tbl"><tr><th>아버지</th><td>${fa.label} <b>${fa.g}</b></td></tr><tr><th>어머니</th><td>${mo.label} <b>${mo.g}</b></td></tr>
+    <tr class="sum"><th>확률</th><td><b>${fracStr(probability(ctx,pq))}</b></td></tr></table>${punnettHtml(ctx,st,true)}</dd>`;
+}
+function whyList(t){const a=String(t).split(/(?<=[.。])\s+/).filter(Boolean);return `<ul class="why-list">${a.map(x=>`<li>${x}</li>`).join('')}</ul>`}
+function recordRow(st,m,s){
+  return `<div class="rec-row"><span>한 번에 맞힌 단계<b>${st.first.filter(Boolean).length}/3</b></span><span>유진의 단서<b>${st.hintsUsed}회</b></span><span>수사 시간<b>${m}분 ${s}초</b></span></div>`;
+}
 function reportCombo(st){
   const m=Math.floor(st.seconds/60), s=st.seconds%60, cs=view.ctxs, c=cs[0].c.comboOf;
   return `<section class="report" aria-label="수사 보고서"><h2>수사 보고서</h2><dl>
-    ${cs.map((cx,k)=>`<dt>${cx.c.trait.name} · ① 근거</dt><dd>${st.sentences[k]||''}</dd>
-    <dt>${cx.c.trait.name} · ② 유전자형</dt><dd>${cx.ids.map(i=>`${cx.P[i].label} <b class="geno-text">${genoText(cx.inf.answer[i])}</b>`).join(' · ')}</dd>`).join('')}
-    <dt>③ 확률</dt><dd>${c.probability.question.replace(/\?$/,'')} → ${cs.map(cx=>fracStr(probability(cx,cx.c.probability))).join(' × ')} = <b>${fracStr(comboAnswer(cs))}</b>${cs.map(cx=>punnettHtml(cx,st,true)).join('')}</dd>
-    <dt>수사 기록</dt><dd>한 번에 맞힌 단계 ${st.first.filter(Boolean).length}/3 · 유진의 단서 ${st.hintsUsed}회 · 수사 시간 ${m}분 ${s}초</dd>
+    ${cs.map((cx,k)=>`<dt>${cx.c.trait.name} · ① 근거</dt><dd class="rep-key">${st.sentences[k]||''}</dd>
+    <dt>${cx.c.trait.name} · ② 유전자형</dt><dd>${genoTable(cx)}</dd>`).join('')}
+    <dt>③ 확률</dt><dd><p class="rep-q">${c.probability.question}</p>
+      <table class="rep-tbl"><tr><th>형질</th><th>부모</th><th>확률</th></tr>${cs.map(cx=>{const [fa,mo]=pqParties(cx);return `<tr><td>${cx.c.trait.name}</td><td>${fa.g} × ${mo.g}</td><td><b>${fracStr(probability(cx,cx.c.probability))}</b></td></tr>`}).join('')}
+      <tr class="sum"><td colspan="2">두 형질이 함께 나타날 확률 (곱하기)</td><td><b>${fracStr(comboAnswer(cs))}</b></td></tr></table>${cs.map(cx=>punnettHtml(cx,st,true)).join('')}</dd>
+    <dt>수사 기록</dt><dd>${recordRow(st,m,s)}</dd>
   </dl>${rankUpHtml(st)}</section>`;
 }
 
@@ -1746,6 +1831,34 @@ function pickPerson(id){
   if(st.geno[id]&&st.geno[id].done){say(`${josa(p.label,'은','는')} 이미 밝혔어요. <b class="geno-text">${genoText(ctx.inf.answer[id])}</b>!`);return}
   say(`${p.who}, ${josa(ctx.rules.phenoName(p.pheno),'이에요','예요')}. 유전자형은 무엇일까요?`);
 }
+/* ② 종결 대사: 확정 못 한 사람이 있으면 그 점을 짚고, 다음 행동(③ 과제)을 한 문장으로 안내 */
+const FINAL_GO={
+  '1-2':'이제 혀를 말 수 있는데도 <b>r을 꼭 숨기고 있는 사람</b>을 모두 짚어 봐요.',
+  '1-3':'이제 의뢰인의 숙제 답 “보조개 있음은 열성”이 맞는지 <b>판정</b>해 봐요.',
+  '1-4':'이제 “미맹인 사람이 많으니 미맹이 우성”이라는 <b>주장을 판정</b>해 봐요.',
+  '2-1':'이제 준호·미나 부부에게서 <b>O형 아이가 태어날 수 있는지</b> 판정해 봐요.',
+  '2-2':'이제 현수·지은 부부에게서 태어날 수 있는 <b>혈액형을 빠짐없이</b> 골라 봐요.',
+  '2-3':'이제 O형이 아닌데도 <b>O를 꼭 갖고 있는 사람</b>을 모두 짚어 봐요.',
+  '2-4':'이제 가족 모임에서 나온 말 중 <b>근거 없는 말</b>을 찾아봐요.',
+  '3-1':'수민이는 아직 두 가능성이 남아요. 그럼 <b>윤호의 X′는 어디서</b> 왔을까요?',
+  '3-2':'이제 색맹은 아니어도 <b>X′를 꼭 가진 사람</b>을 모두 짚어 봐요.',
+  '3-4':'이제 의뢰인의 질문 “딸도 색맹일 수 있나요?”에 <b>답</b>해 봐요.'};
+function s2DoneLine(ctx,st){
+  const open=ctx.ids.some(i=>ctx.inf.answer[i].length>1);
+  const head=open?'확실한 것과 아직 모르는 걸 구분해 가계도 아래에 적어 뒀어요.':'모든 가족의 유전자형을 밝혔어요! 가계도 아래에 적어 뒀어요.';
+  if(view.ctxs&&st.part<view.ctxs.length-1) return `<b>${ctx.c.trait.name}</b> 수사는 끝났어요. 같은 가족의 <b>${view.ctxs[st.part+1].c.trait.name}</b>도 살펴볼까요?`;
+  if(ctx.c.final) return `${head} ${FINAL_GO[ctx.c.id]||`이제 마지막, <b>${ctx.c.final.title}</b>만 남았어요.`}`;
+  return `${head} 이제 마지막, <b>확률</b>을 계산해 봐요.`;
+}
+/* 해결 직후 의뢰인 회신 (두 사건만) */
+const CLIENT_REPLY={
+  '2-2':{t:'저랑 혈액형이 같은 아이는 한 명도 없는데, 셋 다 제 O를 하나씩 받았네요!',from:'지은'},
+  '1-3':{t:'숙제에 ‘색칠했으니까 열성’이라고 쓴 부분을 지웠어요. 보조개 있는 두 분 사이에서 보조개 없는 아이가 태어난 게 단서였네요!',from:'의뢰인 Ⅲ-1'}};
+const CLOSE='<b>사건 종결!</b> 수사 보고서에 근거를 남겼어요.';
+function finalDoneLine(ctx,lead){
+  const r=CLIENT_REPLY[ctx.c.id];
+  return r?`${lead} 의뢰인에게 답장이 왔어요! <q>${r.t} — ${r.from}</q> ${CLOSE}`:`${lead} <q>${ctx.c.final.why}</q> ${CLOSE}`;
+}
 function answerGeno(val){
   const {ctx,st}=view, a=st.active, P=ctx.P, R=ctx.rules, ans=ctx.inf.answer[a];
   const correct=ans.length>1?'?':ans[0];
@@ -1754,7 +1867,7 @@ function answerGeno(val){
   if(val===correct){
     rec.done=true;
     const left=ctx.ids.filter(i=>!(st.geno[i]&&st.geno[i].done));
-    if(!left.length){markRight(st,2);st.s2done=true;st.active=null;say('모든 가족의 유전자형을 밝혔어요! 가계도 아래에 적어 뒀어요. 이제 마지막, <b>확률</b>을 계산해 봐요.','found');return}
+    if(!left.length){markRight(st,2);st.s2done=true;st.active=null;say(s2DoneLine(ctx,st),'found');return}
     const nxt=nextSuggested(ctx,st);st.active=nxt;
     const head=correct==='?'
       ?`맞아요, ${josa(L(a),'은','는')} ${ans.join('인지 ')}인지 가려 줄 단서가 없으니 <b>확정할 수 없어요</b>.`
@@ -1823,7 +1936,7 @@ function step3Line(ctx){
 function answerProb(v){
   const {ctx,st}=view, ans=fracStr(view.ctxs?comboAnswer(view.ctxs):probability(ctx,ctx.c.probability));
   if(v===ans){
-    finishCase(ctx,st,`정답, <b>${ans}</b>! 이걸로 <b>사건 종결</b>! ${st.hintsUsed?'단서를 잘 엮어 냈어요.':'단서 하나 없이 단독 해결이라니, 명탐정 감이에요!'} 수사 보고서는 아래에 정리해 뒀어요.`);
+    finishCase(ctx,st,`정답, <b>${ans}</b>! ${st.hintsUsed?'단서를 잘 엮어 냈어요.':'단서 하나 없이 단독 해결이라니, 명탐정 감이에요!'} ${CLOSE}`);
     return;
   }
   markWrong(st,3);
@@ -1880,13 +1993,13 @@ function finPickTap(id){
 }
 function finChoice(k){
   const {ctx,st}=view, f=ctx.c.final;
-  if(+k===f.answer){finishCase(ctx,st,`바로 그거예요! <q>${f.why}</q> 이걸로 <b>사건 종결</b>! 수사 보고서는 아래에 정리해 뒀어요.`);return}
+  if(+k===f.answer){finishCase(ctx,st,finalDoneLine(ctx,'바로 그거예요!'));return}
   markWrong(st,3);say(f.options[+k].no||'다시 생각해 봐요. 가계도 아래 적어 둔 유전자형을 근거로 따져 봐요.');
 }
 function finPick(){
   const {ctx,st}=view, f=ctx.c.final, P=ctx.P, R=ctx.rules, ans=finalPickAnswer(ctx), sel=st.fin.sel, L=i=>P[i].label;
   const extra=sel.filter(i=>!ans.includes(i)), miss=ans.filter(i=>!sel.includes(i));
-  if(!extra.length&&!miss.length){finishCase(ctx,st,`정확해요, ${ans.map(L).join(', ')}! <q>${f.why}</q> 이걸로 <b>사건 종결</b>! 수사 보고서는 아래에 정리해 뒀어요.`);return}
+  if(!extra.length&&!miss.length){finishCase(ctx,st,finalDoneLine(ctx,`정확해요, ${ans.map(L).join(', ')}!`));return}
   markWrong(st,3);
   if(extra.length){const i=extra[0], a=ctx.inf.answer[i];
     let why;
@@ -1899,7 +2012,7 @@ function finPick(){
 function finalReport(ctx){
   const f=ctx.c.final;
   const ans=f.type==='pick'?finalPickAnswer(ctx).map(i=>ctx.P[i].label).join(', '):f.options[f.answer].t;
-  return `<dt>③ ${f.title}</dt><dd>${f.question} → <b>${ans}</b><span class="why">${f.why}</span></dd>`;
+  return `<dt>③ ${f.title}</dt><dd><p class="rep-q">${f.question}</p><p class="rep-verdict"><span>판정</span><b>${ans}</b></p><p class="rep-sub">근거</p>${whyList(f.why)}</dd>`;
 }
 
 /* ---------- 퍼넷 사각형 ---------- */
