@@ -20,6 +20,24 @@
           "value": "same-origin"
         }
       ]
+    },
+    {
+      "source": "/(images|icons)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/(bgm\\.mp3|og-image\\.jpg|favicon\\.svg|favicon-32\\.png|apple-touch-icon\\.png)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, stale-while-revalidate=86400"
+        }
+      ]
     }
   ]
 }
