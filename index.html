@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-lCRSiz3GbtEfvx0f4YDQ7inpqCI49Z9FMwD3DiNpuhg='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-E9msNCwxPUBO345RG2m14253duHYmUe+X+pVnanml4M='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>유전 탐정 사무소</title>
@@ -393,6 +393,8 @@ button.pc:hover{background:#fff3cf}
 .set-row small{display:block;color:var(--ink-soft);font-size:14px}
 .set-row input[type=checkbox]{width:26px;height:26px;accent-color:var(--teal);flex:none}
 .set-row.danger{border-left:6px solid var(--red)}
+.set-row.terms{border-left:6px solid var(--gold,#c9a24a)}
+.set-row.terms small{line-height:1.7}
 .set-row.backup{border-left:6px solid var(--teal)}
 .bk-box{flex-basis:100%;display:flex;flex-direction:column;gap:8px}
 .bk-box textarea{width:100%;box-sizing:border-box;min-height:70px;font:14px/1.4 ui-monospace,Consolas,monospace;padding:8px;border:2px solid #c9b48a;border-radius:8px;background:#fffdf7;resize:vertical;word-break:break-all}
@@ -2443,7 +2445,7 @@ function cleanStore(d){
 function cleanProgress(p){
   const obj=v=>v&&typeof v==='object'&&!Array.isArray(v), PID=/^[IVX]+-\d{1,2}$/, num=v=>Number.isFinite(+v)&&+v>=0?Math.min(Math.floor(+v),1e13):0;
   const ids=a=>Array.isArray(a)?a.filter(x=>typeof x==='string'&&PID.test(x)).slice(0,20):[];
-  const txt=v=>typeof v==='string'?v.slice(0,300):'';
+  const txt=v=>typeof v==='string'?v.replace(/[<>&"'`]/g,'').slice(0,300):'';
   if(![1,2,3].includes(p.step)) return null;
   const s1=obj(p.s1)?p.s1:{}, q={step:p.step,part:Math.min(num(p.part),5),saved:num(p.saved),elapsed:num(p.elapsed),
     s1:{phase:['select','which','done'].includes(s1.phase)?s1.phase:'select',sel:ids(s1.sel),trio:null,sentence:txt(s1.sentence)},
@@ -2977,6 +2979,7 @@ function renderSettings(){
           <div class="row"><button class="btn sub small" data-act="o-bk-load">📥 코드로 기록 불러오기</button></div>
           ${bk.msg?`<p class="bk-msg ${bk.bad?'bad':''}" role="status">${esc(bk.msg)}</p>`:''}
         </div></div>
+      <div class="set-row terms"><span><b>이용 안내</b><small>· 중학교 3학년 과학 「사람의 유전」 수업용 무료 학습 자료. 회원 가입·로그인 없음.<br>· 탐정 이름과 해결 기록은 <b>이 기기의 브라우저에만</b> 저장되며 어떤 서버로도 보내지 않음. 화면 글꼴만 Google Fonts에서 불러옴.<br>· 브라우저 기록을 지우면 해결 기록도 사라지므로, 필요하면 위의 백업 코드를 만들어 둘 것.<br>· 탐정 이름은 실명 대신 별명을 써도 됨.<br>· 증거 사진은 위키미디어 공용 자료이며, 각 사진 아래에 출처와 이용 조건을 표기함. 그 밖의 그림·글·프로그램의 저작권은 @j_inyoung_t에 있음.</small></span></div>
       <div class="set-row danger"><span><b>기록 초기화</b><small>공용 기기를 다음 학생에게 넘길 때 사용. 이름·해결 기록·미제 사건 노트 전부 삭제되며 복구 불가.</small></span>
         ${resetArmed?`<span class="set-name"><button class="btn danger small" data-act="o-reset-go">정말 지우기</button><button class="btn sub small" data-act="o-reset-cancel">취소</button></span>`:`<button class="btn sub small" data-act="o-reset">기록 지우기…</button>`}</div>
     </div>
