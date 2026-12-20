@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-E9msNCwxPUBO345RG2m14253duHYmUe+X+pVnanml4M='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-ss8Kz1PkS+Hbmk4meB+qGY1eJ9GFVMpTxPDp+snzMM0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>유전 탐정 사무소</title>
@@ -326,6 +326,16 @@ button.pc:hover{background:#fff3cf}
 .intro .office-title{animation:rise .8s ease-out both}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .intro-dots{display:flex;gap:8px;margin-top:10px}
+.video-btn{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:8px 18px;border-radius:999px;border:2px solid var(--gold);background:rgba(20,12,6,.55);color:#fbf1dc;font-weight:700;font-size:17px;box-shadow:0 6px 16px rgba(0,0,0,.4)}
+.video-btn:hover{background:rgba(227,184,102,.25)}
+.video-btn .play{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--gold);color:#1d1b18;font-size:12px;padding-left:2px}
+.video-back{position:fixed;inset:0;z-index:60;background:rgba(8,5,2,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:10px}
+.video-back[hidden]{display:none}
+.video-bar{--vw:min(calc(100vw - 20px),calc((100vh - 140px)*16/9));--vw:min(calc(100vw - 20px),calc((100dvh - 140px)*16/9));width:var(--vw);display:flex;align-items:center;justify-content:space-between;gap:10px;color:#fbf1dc}
+.video-bar b{font-size:17px}
+.video-frame{--vw:min(calc(100vw - 20px),calc((100vh - 140px)*16/9));--vw:min(calc(100vw - 20px),calc((100dvh - 140px)*16/9));width:var(--vw);height:calc(var(--vw)*9/16 + 44px);background:#000;border-radius:8px;overflow:hidden}
+.video-frame iframe{display:block;width:100%;height:100%;border:0}
+.video-tip{margin:0;font-size:14px;color:#cdbf9f;text-align:center}
 .intro-dots i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.3)}
 .intro-dots i.on{background:var(--gold)}
 .id-card{display:flex;gap:16px;align-items:center;max-width:470px;background:linear-gradient(135deg,#fbf7ee,#efe3c8);color:var(--ink);border-radius:14px;padding:14px 18px;box-shadow:0 12px 28px rgba(0,0,0,.5);border:2px solid #c9a86a}
@@ -471,6 +481,12 @@ body.calm *,body.calm *::before,body.calm *::after{animation:none!important;tran
   <div class="sr-only" id="speechLive" aria-live="polite"></div>
 </div>
 <footer>Copyright © @j_inyoung_t</footer>
+
+<div class="video-back" id="vidModal" hidden role="dialog" aria-modal="true" aria-labelledby="vidTitle">
+  <div class="video-bar"><b id="vidTitle">🎬 유전 탐정 사무소 안내 영상</b><button class="btn sub" type="button" id="vidClose">✕ 닫기</button></div>
+  <div class="video-frame" id="vidFrame"></div>
+  <p class="video-tip">화면을 누르면 재생·멈춤 · 아래 ⛶ 버튼으로 크게 보기 · 휴대폰은 가로로 돌리면 더 크게 보임</p>
+</div>
 
 <div class="modal-back" id="nbModal" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="nbTitle">
@@ -2265,7 +2281,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 document.addEventListener('keydown',e=>{
   const p=e.target.closest&&e.target.closest('.person');
   if(p&&view&&(e.key==='Enter'||e.key===' ')){e.preventDefault();tapPerson(p.dataset.id)}
-  if(e.key==='Escape') closeNotebook();
+  if(e.key==='Escape'){closeNotebook();closeVideo()}
 });
 /* 대사창 높이만큼 아래 여백 확보 */
 new ResizeObserver(()=>{const d=document.getElementById('dock');document.documentElement.style.setProperty('--dock-h',(d.hidden?0:d.offsetHeight)+'px')}).observe(document.getElementById('dock'));
@@ -2276,6 +2292,36 @@ function closeNotebook(){if(!nbModal.hidden){nbModal.hidden=true;document.getEle
 document.getElementById('nbBtn').onclick=()=>{SFX.play('page');nbModal.hidden=false;document.getElementById('nbClose').focus()};
 document.getElementById('nbClose').onclick=closeNotebook;
 nbModal.addEventListener('click',e=>{if(e.target===nbModal) closeNotebook()});
+
+/* 안내 영상(모션그래픽): 누를 때만 불러옴(약 4.6MB). 닫으면 영상 창을 없애 소리도 멈춤 */
+const VIDEO_SRC='모션그래픽/유전탐정사무소_소개_모션그래픽_영상.html';
+const vidModal=document.getElementById('vidModal');
+let vidBgm=false, vidFrom=null;
+function openVideo(){
+  if(!vidModal.hidden) return;
+  vidFrom=document.activeElement;
+  vidBgm=!!(BGM.a&&!BGM.a.paused);
+  if(vidBgm){BGM.a.pause();BGM.sync()}
+  const f=document.createElement('iframe');
+  f.title='유전 탐정 사무소 안내 영상';f.allow='fullscreen';f.allowFullscreen=true;
+  f.addEventListener('load',()=>{try{
+    const w=f.contentWindow,d=w.document;
+    // 영상 안에서 Esc: 필기 중이면 필기만 끄고, 아니면 영상 창 닫기
+    w.addEventListener('keydown',e=>{if(e.key==='Escape'&&!d.fullscreenElement&&!(d.getElementById('stage')||d.body).classList.contains('pen')) closeVideo()},true);
+    w.focus();
+  }catch(e){}});
+  f.src=VIDEO_SRC;
+  document.getElementById('vidFrame').replaceChildren(f);
+  vidModal.hidden=false;
+}
+function closeVideo(){
+  if(vidModal.hidden) return;
+  vidModal.hidden=true;
+  document.getElementById('vidFrame').replaceChildren();
+  if(vidBgm&&settings().bgm) BGM.play();
+  if(vidFrom&&vidFrom.isConnected) vidFrom.focus({preventScroll:true});
+}
+document.getElementById('vidClose').addEventListener('click',closeVideo);
 
 /* =========================================================
    I. 개발용 자동 검증 (#/dev)
@@ -2511,6 +2557,7 @@ function renderIntro(){
     <p class="office-kicker">중학교 3학년 과학 · 사람의 유전</p>
     <h1 class="office-title">유전<br>탐정 사무소</h1>
     <p class="office-sub">가계도 속 단서로 의뢰인의 사건을 해결하라</p>
+    <button class="video-btn" type="button" data-act="o-video"><span class="play" aria-hidden="true">▶</span>안내 영상 보기</button>
     <div class="intro-dots" aria-hidden="true">${INTRO.map((_,i)=>`<i class="${i<=introIdx?'on':''}"></i>`).join('')}</div>
   </section>`;
   const last=introIdx===INTRO.length-1;
@@ -2543,6 +2590,7 @@ function renderHome(){
         <div class="id-stat">해결한 사건 <b>${s.length}</b> / ${total} · 단서 없이 단독 해결 <b>${s.filter(([,v])=>!v.hints).length}</b></div>
       </div>
     </div>
+    <button class="video-btn" type="button" data-act="o-video"><span class="play" aria-hidden="true">▶</span>안내 영상 보기</button>
   </section>`;
   showDock(`<button class="btn" data-nav="#/cases">📁 사건 기록실로</button>
     ${nextCase?`<button class="btn sub" data-nav="#/case/${nextCase}">▶ ${pg?`이어서 수사: 사건 ${nextCase} (${['','①','②','③'][pg[1].step]}단계)`:`수사 재개: 사건 ${nextCase}`}</button>`:''}
@@ -2609,6 +2657,7 @@ function officeAct(name,val){
     case 'o-skip': if(!Store.data.detectiveName){Store.data.detectiveName=autoName();Store.save()} introIdx=0;location.hash='#/home';break;
     case 'o-replay': introIdx=0;location.hash='#/intro';break;
     case 'o-notebook': document.getElementById('nbBtn').click();break;
+    case 'o-video': openVideo();break;
     case 'o-save-card': saveCardImage();break;
     case 'o-pr':{const [g,k]=val.split(':');practiceCfg[g]=k;renderPractice();break;}
     case 'o-pr-go': startPractice();break;
