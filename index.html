@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-ss8Kz1PkS+Hbmk4meB+qGY1eJ9GFVMpTxPDp+snzMM0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-h09L19zpg4GwB6UTFLfGVlFfMTVDMmOxgU4CvZCDIMI='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>유전 탐정 사무소</title>
@@ -3127,9 +3127,13 @@ function syncRankIcon(){
   if(b&&b.getAttribute('src')!==src){b.src=src;b.title=r+' 배지'}
   if(f&&f.getAttribute('href')!==src) f.href=src;
 }
+// 사이트에 새로 들어올 때(주소 끝이 없거나 #/home·#/cases)는 저장 기록과 상관없이 첫 소개부터 보여 줌.
+// 사건 풀이·설정 등 다른 화면에서 새로 고침한 경우는 그 화면을 유지함
+let firstRoute=true;
 function route(){
   syncRankIcon();
   const h=location.hash;
+  if(firstRoute){firstRoute=false;if(/^(#\/?)?$|^#\/(home|cases)$/.test(h)){introIdx=0;location.replace('#/intro');return}}
   document.body.dataset.page=(h.match(/^#\/(\w+)/)||[])[1]||'home';
   if(h==='#/dev'){document.getElementById('dock').hidden=true;return renderDev()}
   const m=h.match(/^#\/case\/(.+)$/);
