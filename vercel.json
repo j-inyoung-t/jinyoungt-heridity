@@ -31,7 +31,7 @@
       ]
     },
     {
-      "source": "/(bgm\\.mp3|og-image\\.jpg|favicon\\.svg|favicon-32\\.png|apple-touch-icon\\.png)",
+      "source": "/(bgm\\.mp3|og-image\\.jpg|favicon\\.svg|favicon-32\\.png|apple-touch-icon\\.png|site\\.webmanifest)",
       "headers": [
         {
           "key": "Cache-Control",
