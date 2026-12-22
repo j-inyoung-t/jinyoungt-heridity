@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-gss01YRLLz1UK2gilyiNKZyAEZG5zRbbFSd6glomXkc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-Bk9AGq4q+PacJpwrtVvttlJ0QUoSUvviOtYn9KtEJ1s='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>유전 탐정 사무소</title>
@@ -874,17 +874,17 @@ const CASES=[
     shaded:'recessive', clueImage:'clue-ear',
     story:'우리 부부는 둘 다 귓불이 분리형인데, 막내 유나만 부착형이에요. 어떻게 된 걸까요? 넷째가 태어나면 귓불이 어떨지도 궁금해요.',
     people:[
-      {id:'I-1', name:'도윤',sex:'M',genotype:'Ee'},
-      {id:'I-2', name:'지안',sex:'F',genotype:'Ee'},
-      {id:'II-1',name:'서준',sex:'M',genotype:'EE|Ee',parents:['I-1','I-2']},
-      {id:'II-2',name:'하은',sex:'F',genotype:'EE|Ee',parents:['I-1','I-2']},
+      {id:'I-1', sex:'M',genotype:'Ee'},
+      {id:'I-2', sex:'F',genotype:'Ee'},
+      {id:'II-1',sex:'M',genotype:'EE|Ee',parents:['I-1','I-2']},
+      {id:'II-2',sex:'F',genotype:'EE|Ee',parents:['I-1','I-2']},
       {id:'II-3',name:'유나',sex:'F',genotype:'ee',   parents:['I-1','I-2']},
     ],
     couples:[['I-1','I-2']],
     evidence:[{parents:['I-1','I-2'],child:'II-3'}],
-    observe:{title:"세 사람의 귓불",targetId:"II-3",target:2,answer:"R",intro:"사건 1-1 「막내의 귓불」 의뢰서와 함께 <b>사진 세 장</b>이 동봉됐어요. 가계도를 보기 전에, 먼저 사진을 눌러 귓불을 직접 관찰해 봐요!",photos:[{who:"아빠 도윤",find:"아빠의 귓불은 아래로 둥글게 늘어져 볼에서 떨어져 있어요."},{who:"엄마 지안",find:"엄마도 아빠처럼 귓불 아래쪽이 볼에서 떨어져 있어요."},{who:"막내 유나",find:"막내 유나는 귓불 아래쪽이 볼로 바로 이어져 있어요!"}],ask:"막내 유나의 귓불은?",no:"다시 봐요. 유나의 귓불 아래쪽이 볼과 떨어져 있나요, 바로 이어져 있나요?",ok:"맞아요, <b>부착형</b>! 관찰 기록은 수첩에 적어 뒀어요. 이제 가계도에서 근거를 찾아요. <b>부모 두 명과 자녀 한 명</b>을 눌러 골라 봐요!",note:"분리형: 귓불 아래가 둥글게 늘어짐 / 부착형: 귓불 아래가 볼로 바로 이어짐.",family:"case-01-family",familyAlt:"윗줄은 부모님(도윤·지안), 아랫줄은 왼쪽부터 오빠·막내 유나·언니"},
+    observe:{title:"세 사람의 귓불",targetId:"II-3",target:2,answer:"R",intro:"사건 1-1 「막내의 귓불」 의뢰서와 함께 <b>사진 세 장</b>이 동봉됐어요. 가계도를 보기 전에, 먼저 사진을 눌러 귓불을 직접 관찰해 봐요!",photos:[{who:"아빠",find:"아빠의 귓불은 아래로 둥글게 늘어져 볼에서 떨어져 있어요."},{who:"엄마",find:"엄마도 아빠처럼 귓불 아래쪽이 볼에서 떨어져 있어요."},{who:"막내 유나",find:"막내 유나는 귓불 아래쪽이 볼로 바로 이어져 있어요!"}],ask:"막내 유나의 귓불은?",no:"다시 봐요. 유나의 귓불 아래쪽이 볼과 떨어져 있나요, 바로 이어져 있나요?",ok:"맞아요, <b>부착형</b>! 관찰 기록은 수첩에 적어 뒀어요. 이제 가계도에서 근거를 찾아요. <b>부모 두 명과 자녀 한 명</b>을 눌러 골라 봐요!",note:"분리형: 귓불 아래가 둥글게 늘어짐 / 부착형: 귓불 아래가 볼로 바로 이어짐.",family:"case-01-family",familyAlt:"윗줄은 부모님, 아랫줄은 왼쪽부터 오빠·막내 유나·언니"},
     probability:{couple:['I-1','I-2'],target:'R',
-      question:'도윤·지안 부부에게 넷째 아이가 태어난다면, 이 아이의 귓불이 부착형일 확률은?',
+      question:'Ⅰ-1과 Ⅰ-2 부부에게 넷째 아이가 태어난다면, 이 아이의 귓불이 부착형일 확률은?',
       choices:['0','1/4','1/2','3/4','1'],answer:'1/4'},
     hints:{
       /* 문자열 또는 {t:문구, area:[가계도에서 옅게 칠할 사람], mark:[동그라미 칠 사람], punnett:true(퍼넷 사각형 열기)} */
@@ -1008,19 +1008,19 @@ const CASES=[
   /* ---------- 사건부 2: ABO식 혈액형 (① 결정적 단서 찾기) ---------- */
   {
     id:'2-1', book:2, title:'바뀐 아기?', type:'abo', photo:'blood', trait:{name:'ABO식 혈액형'},
-    story:'저(준호)는 A형, 아내는 B형인데 첫째 다은이가 O형이에요. 친척들이 "병원에서 아기가 바뀐 거 아니냐"며 놀려요. 정말 그럴 수 있나요? 저희 부부에게서 O형 아이가 태어날 수 있나요?',
-    intro:'사건부 2는 <b>혈액형</b>이에요! A와 B는 O에 대해 우성이고, A와 B 사이엔 우열이 없어요. 그래서 이번 ①은 <b>결정적 단서 찾기</b>! 노란 동그라미 Ⅰ-1이 AA인지 AO인지 확정해 줄 가족을 눌러 봐요.',
+    story:'저(Ⅰ-1)는 A형, 아내(Ⅰ-2)는 B형인데 첫째(Ⅱ-1)가 O형이에요. 친척들이 "병원에서 아기가 바뀐 거 아니냐"며 놀려요. 정말 그럴 수 있나요? 저희 부부에게서 O형 아이가 태어날 수 있나요?',
+    intro:'사건부 2는 <b>혈액형</b>이에요! A와 B는 O에 대해 우성이고, A와 B 사이엔 우열이 없어요. 그래서 이번 ①은 <b>결정적 단서 찾기</b>! 노란색으로 표시된 Ⅰ-1이 AA인지 AO인지 확정해 줄 가족을 눌러 봐요.',
     clue:{target:'I-1'},
     people:[
-      {id:'I-1', name:'준호',sex:'M',genotype:'AO'},
-      {id:'I-2', name:'미나',sex:'F',genotype:'BO'},
-      {id:'II-1',name:'다은',sex:'F',genotype:'OO',parents:['I-1','I-2']},
-      {id:'II-2',name:'시현',sex:'M',genotype:'AB',parents:['I-1','I-2']},
+      {id:'I-1', sex:'M',genotype:'AO'},
+      {id:'I-2', sex:'F',genotype:'BO'},
+      {id:'II-1',sex:'F',genotype:'OO',parents:['I-1','I-2']},
+      {id:'II-2',sex:'M',genotype:'AB',parents:['I-1','I-2']},
     ],
     couples:[['I-1','I-2']],
-    final:{type:"choice",title:"O형 가능성 판정",answer:1,question:"A형인 준호와 B형인 미나 부부에게서 <b>O형 아이가 태어날 수 있는가?</b>",options:[{t:"불가능. A형과 B형 부모에게서는 O형이 태어날 수 없음.",no:"A형이 꼭 AA는 아니에요. ②단계에서 밝힌 준호와 미나의 유전자형을 떠올려 봐요."},{t:"가능. 준호는 AO, 미나는 BO이므로 둘 다 O를 물려주면 OO(O형)가 됨."},{t:"가능. O형은 열성이라 어느 부모에게서나 태어날 수 있음.",no:"근거가 틀렸어요. 부모가 AB×OO처럼 O를 못 주는 조합이면 O형은 절대 나올 수 없어요."},{t:"불가능. 아이는 부모 중 한 사람과 혈액형이 같아야 함.",no:"그런 규칙은 없어요. 시현이는 AB형으로 부모 누구와도 같지 않지만 친자예요."}],why:"준호(AO)·미나(BO)는 각각 O를 가지고 있어 OO 자녀가 나올 수 있음(확률 1/4). 다은이가 O형인 것은 이 부부에게서 충분히 나올 수 있는 결과임.",hints:[{t:"준호와 미나의 유전자형부터 다시 봐요.",mark:["I-1","I-2"]},{t:"다은이가 OO가 되려면 아빠와 엄마가 <b>각각 O를 하나씩</b> 줘야 해요.",mark:["II-1"]},{t:"준호는 AO, 미나는 BO. 둘 다 O를 가지고 있으니 OO가 나올 수 있어요! 근거까지 맞는 보기를 골라요."}]},
+    final:{type:"choice",title:"O형 가능성 판정",answer:1,question:"A형인 Ⅰ-1과 B형인 Ⅰ-2 부부에게서 <b>O형 아이가 태어날 수 있는가?</b>",options:[{t:"불가능. A형과 B형 부모에게서는 O형이 태어날 수 없음.",no:"A형이 꼭 AA는 아니에요. ②단계에서 밝힌 Ⅰ-1과 Ⅰ-2의 유전자형을 떠올려 봐요."},{t:"가능. Ⅰ-1은 AO, Ⅰ-2는 BO이므로 둘 다 O를 물려주면 OO(O형)가 됨."},{t:"가능. O형은 열성이라 어느 부모에게서나 태어날 수 있음.",no:"근거가 틀렸어요. 부모가 AB×OO처럼 O를 못 주는 조합이면 O형은 절대 나올 수 없어요."},{t:"불가능. 아이는 부모 중 한 사람과 혈액형이 같아야 함.",no:"그런 규칙은 없어요. Ⅱ-2는 AB형으로 부모 누구와도 같지 않지만 친자예요."}],why:"Ⅰ-1(AO)·Ⅰ-2(BO)는 각각 O를 가지고 있어 OO 자녀가 나올 수 있음(확률 1/4). Ⅱ-1이 O형인 것은 이 부부에게서 충분히 나올 수 있는 결과임.",hints:[{t:"Ⅰ-1과 Ⅰ-2의 유전자형부터 다시 봐요.",mark:["I-1","I-2"]},{t:"Ⅱ-1이 OO가 되려면 아빠와 엄마가 <b>각각 O를 하나씩</b> 줘야 해요.",mark:["II-1"]},{t:"Ⅰ-1은 AO, Ⅰ-2는 BO. 둘 다 O를 가지고 있으니 OO가 나올 수 있어요! 근거까지 맞는 보기를 골라요."}]},
     probability:{couple:['I-1','I-2'],target:'O',
-      question:'준호·미나 부부에게 셋째 아이가 태어난다면, 이 아이가 O형일 확률은?',
+      question:'Ⅰ-1과 Ⅰ-2 부부에게 셋째 아이가 태어난다면, 이 아이가 O형일 확률은?',
       choices:['0','1/4','1/2','3/4','1'],answer:'1/4'},
     hints:{
       step1:['A형인 사람은 AA일 수도, AO일 수도 있어요. O 유전자를 숨기고 있다는 증거가 필요해요.',
@@ -1037,19 +1037,19 @@ const CASES=[
   {
     id:'2-2', book:2, title:'아무도 안 닮은 혈액형', type:'abo', photo:'blood', trait:{name:'ABO식 혈액형'},
     story:'남편은 AB형, 저는 O형인데 아이들 셋이 A형, B형뿐이에요. 엄마 아빠와 혈액형이 같은 아이가 한 명도 없다니 이상해요! 우리 부부에게서는 대체 어떤 혈액형의 아이가 태어날 수 있는 건가요?',
-    intro:'사건 2-2 「아무도 안 닮은 혈액형」. 이번 ①은 노란 동그라미 <b>Ⅱ-1(A형)</b>이 AA인지 AO인지 확정해 줄 <b>결정적 단서</b>를 찾는 거예요!',
+    intro:'사건 2-2 「아무도 안 닮은 혈액형」. 이번 ①은 노란색으로 표시된 <b>Ⅱ-1(A형)</b>이 AA인지 AO인지 확정해 줄 <b>결정적 단서</b>를 찾는 거예요!',
     clue:{target:'II-1'},
     people:[
-      {id:'I-1', name:'현수',sex:'M',genotype:'AB'},
-      {id:'I-2', name:'지은',sex:'F',genotype:'OO'},
-      {id:'II-1',name:'서연',sex:'F',genotype:'AO',parents:['I-1','I-2']},
-      {id:'II-2',name:'도현',sex:'M',genotype:'BO',parents:['I-1','I-2']},
-      {id:'II-3',name:'채원',sex:'F',genotype:'AO',parents:['I-1','I-2']},
+      {id:'I-1', sex:'M',genotype:'AB'},
+      {id:'I-2', sex:'F',genotype:'OO'},
+      {id:'II-1',sex:'F',genotype:'AO',parents:['I-1','I-2']},
+      {id:'II-2',sex:'M',genotype:'BO',parents:['I-1','I-2']},
+      {id:'II-3',sex:'F',genotype:'AO',parents:['I-1','I-2']},
     ],
     couples:[['I-1','I-2']],
-    final:{"type":"choice","title":"가능한 혈액형 판정","answer":0,"question":"현수(AB형)·지은(O형) 부부에게서 태어날 수 있는 아이의 혈액형을 <b>빠짐없이</b> 고른 것은?","options":[{"t":"A형, B형"},{"t":"A형, B형, AB형, O형 모두","no":"AB × OO의 네 칸을 떠올려 봐요. AB나 OO인 칸이 있나요?"},{"t":"A형, B형, O형","no":"지은이는 O만 주지만 현수는 A 아니면 B를 줘요. OO가 되려면 두 사람 모두 O를 줘야 해요."},{"t":"A형, B형, AB형","no":"AB형이 되려면 A와 B를 하나씩 받아야 해요. 지은이(OO)는 A도 B도 줄 수 없어요."}],"why":"현수(AB)는 A 또는 B를, 지은(OO)은 O만 줌. 자녀는 AO(A형)나 BO(B형)만 가능하며, 부모와 같은 AB형·O형은 태어날 수 없음.","hints":[{"t":"현수와 지은의 유전자형부터 떠올려 봐요.","mark":["I-1","I-2"]},{"t":"지은이(OO)는 아이에게 무엇을 줄 수 있나요? 현수(AB)는요?","mark":["I-1","I-2"]},{"t":"(A 또는 B) + O 조합만 나와요. AO와 BO, 곧 A형과 B형뿐이에요.","mark":["II-1","II-2","II-3"]}]},
+    final:{"type":"choice","title":"가능한 혈액형 판정","answer":0,"question":"Ⅰ-1(AB형)·Ⅰ-2(O형) 부부에게서 태어날 수 있는 아이의 혈액형을 <b>빠짐없이</b> 고른 것은?","options":[{"t":"A형, B형"},{"t":"A형, B형, AB형, O형 모두","no":"AB × OO의 네 칸을 떠올려 봐요. AB나 OO인 칸이 있나요?"},{"t":"A형, B형, O형","no":"Ⅰ-2는 O만 주지만 Ⅰ-1은 A 아니면 B를 줘요. OO가 되려면 두 사람 모두 O를 줘야 해요."},{"t":"A형, B형, AB형","no":"AB형이 되려면 A와 B를 하나씩 받아야 해요. Ⅰ-2(OO)는 A도 B도 줄 수 없어요."}],"why":"Ⅰ-1(AB)은 A 또는 B를, Ⅰ-2(OO)는 O만 줌. 자녀는 AO(A형)나 BO(B형)만 가능하며, 부모와 같은 AB형·O형은 태어날 수 없음.","hints":[{"t":"Ⅰ-1과 Ⅰ-2의 유전자형부터 떠올려 봐요.","mark":["I-1","I-2"]},{"t":"Ⅰ-2(OO)는 아이에게 무엇을 줄 수 있나요? Ⅰ-1(AB)은요?","mark":["I-1","I-2"]},{"t":"(A 또는 B) + O 조합만 나와요. AO와 BO, 곧 A형과 B형뿐이에요.","mark":["II-1","II-2","II-3"]}]},
     probability:{couple:['I-1','I-2'],target:'O',
-      question:'현수·지은 부부에게 넷째 아이가 태어난다면, 이 아이가 O형일 확률은?',
+      question:'Ⅰ-1과 Ⅰ-2 부부에게 넷째 아이가 태어난다면, 이 아이가 O형일 확률은?',
       choices:['0','1/4','1/2','3/4','1'],answer:'0'},
     hints:{
       step1:['A형인 Ⅱ-1은 부모에게서 무엇을 하나씩 받았을까요?',
@@ -1066,7 +1066,7 @@ const CASES=[
   {
     id:'2-3', book:2, title:'할아버지의 O형', type:'abo', photo:'blood', trait:{name:'ABO식 혈액형'},
     story:'저(Ⅱ-3)는 B형, 남편(Ⅱ-2)은 A형이에요. 아이들은 AB형, A형, AB형이고요. 그런데 남편의 아버지(Ⅰ-1)가 O형이시래요. 우리 집에서 O를 몰래 숨기고 있는 사람은 누구누구일까요?',
-    intro:'사건 2-3 「할아버지의 O형」. 3세대 가계도예요. 노란 동그라미 <b>Ⅱ-2(A형)</b>가 O를 숨기고 있는지, 확정해 줄 <b>결정적 단서</b>를 찾아봐요!',
+    intro:'사건 2-3 「할아버지의 O형」. 3세대 가계도예요. 노란색으로 표시된 <b>Ⅱ-2(A형)</b>가 O를 숨기고 있는지, 확정해 줄 <b>결정적 단서</b>를 찾아봐요!',
     clue:{target:'II-2'},
     people:[
       {id:'I-1', sex:'M',genotype:'OO'},
@@ -1098,7 +1098,7 @@ const CASES=[
   {
     id:'2-4', book:2, title:'네 가지 혈액형', type:'abo', photo:'blood', trait:{name:'ABO식 혈액형'},
     story:'저희 부부(Ⅱ-2 A형, Ⅱ-3 B형)는 첫째가 O형, 둘째가 AB형이에요. 가족 모임에서 다들 한마디씩 하는데, 누구 말이 틀렸는지 가려 주세요.',
-    intro:'사건 2-4 「네 가지 혈액형」. 9명이나 되는 집안이에요. 노란 동그라미 <b>Ⅱ-2(A형)</b>를 확정해 줄 <b>결정적 단서</b>부터! 이번엔 위쪽만 보지 말아요.',
+    intro:'사건 2-4 「네 가지 혈액형」. 9명이나 되는 집안이에요. 노란색으로 표시된 <b>Ⅱ-2(A형)</b>를 확정해 줄 <b>결정적 단서</b>부터! 이번엔 위쪽만 보지 말아요.',
     clue:{target:'II-2'},
     people:[
       {id:'I-1', sex:'M',genotype:'AA|AO'},
@@ -1131,19 +1131,19 @@ const CASES=[
   /* ---------- 사건부 3: 적록 색맹 (X 염색체, X′ = 색맹 유전자) ---------- */
   {
     id:'3-1', book:3, title:'아빠를 안 닮은 색맹', type:'colorblind', photo:'ishiCompare', trait:{name:'적록 색맹'},
-    story:'남편도 저도 색맹이 아닌데, 아들 윤호가 적록 색맹이래요. 남편은 "나는 정상인데 왜?" 하고, 저도 정상이에요. 도대체 누구에게서 온 걸까요? 윤호에게 색맹 유전자가 전해진 길을 추적해 주세요.',
+    story:'남편도 저도 색맹이 아닌데, 아들(Ⅱ-1)이 적록 색맹이래요. 남편은 "나는 정상인데 왜?" 하고, 저도 정상이에요. 도대체 누구에게서 온 걸까요? 아들에게 색맹 유전자가 전해진 길을 추적해 주세요.',
     intro:'사건부 3은 <b>적록 색맹</b>! 색맹 유전자(X′)는 <b>X 염색체</b>에 있어요. 남자는 X가 하나(XY), 여자는 둘(XX)이죠. 먼저 색맹이 열성인지 확인할 <b>부모 두 명과 자녀 한 명</b>을 골라 봐요.',
     people:[
-      {id:'I-1', name:'성민',sex:'M',genotype:'XY'},
-      {id:'I-2', name:'혜진',sex:'F',genotype:'XX′'},
-      {id:'II-1',name:'윤호',sex:'M',genotype:'X′Y',parents:['I-1','I-2']},
-      {id:'II-2',name:'수민',sex:'F',genotype:'XX|XX′',parents:['I-1','I-2']},
+      {id:'I-1', sex:'M',genotype:'XY'},
+      {id:'I-2', sex:'F',genotype:'XX′'},
+      {id:'II-1',sex:'M',genotype:'X′Y',parents:['I-1','I-2']},
+      {id:'II-2',sex:'F',genotype:'XX|XX′',parents:['I-1','I-2']},
     ],
     couples:[['I-1','I-2']],
     evidence:[{parents:['I-1','I-2'],child:'II-1'}],
-    final:{"type":"choice","title":"유전자 출처 추적","answer":3,"question":"윤호(Ⅱ-1)의 색맹 유전자(X′)는 누구에게서 왔는가?","options":[{"t":"아버지 성민. 아들은 아버지를 닮으므로.","no":"아들은 아버지에게서 <b>Y</b>를 받아요. 아들의 X는 반드시 어머니에게서 와요."},{"t":"알 수 없음. 부모 둘 다 정상이라 X′를 줄 수 없음.","no":"정상이어도 X′를 숨길 수 있어요. 여자는 X가 두 개라 XX′면 겉으로는 정상이에요."},{"t":"아버지와 어머니에게서 하나씩.","no":"남자는 X가 하나뿐이에요. X′를 두 개 받을 자리가 없어요."},{"t":"어머니 혜진. 아들의 X는 어머니에게서 오며, 혜진은 X′를 숨긴 보인자(XX′)임."}],"why":"아들은 아버지에게서 Y를, 어머니에게서 X를 받음. 정상인 혜진이 윤호에게 X′를 주었으므로 혜진은 보인자(XX′)임. 아버지가 정상인지와는 관계없음.","hints":[{"t":"아버지는 아들에게 <b>X</b>와 <b>Y</b> 중 무엇을 줄까요?","mark":["I-1","II-1"]},{"t":"아들의 X는 반드시 어머니에게서 와요.","mark":["I-2","II-1"]},{"t":"혜진은 정상이지만 X′를 하나 숨긴 보인자(XX′)예요. 근거까지 맞는 보기를 골라요.","mark":["I-2"]}]},
+    final:{"type":"choice","title":"유전자 출처 추적","answer":3,"question":"Ⅱ-1의 색맹 유전자(X′)는 누구에게서 왔는가?","options":[{"t":"아버지 Ⅰ-1. 아들은 아버지를 닮으므로.","no":"아들은 아버지에게서 <b>Y</b>를 받아요. 아들의 X는 반드시 어머니에게서 와요."},{"t":"알 수 없음. 부모 둘 다 정상이라 X′를 줄 수 없음.","no":"정상이어도 X′를 숨길 수 있어요. 여자는 X가 두 개라 XX′면 겉으로는 정상이에요."},{"t":"아버지와 어머니에게서 하나씩.","no":"남자는 X가 하나뿐이에요. X′를 두 개 받을 자리가 없어요."},{"t":"어머니 Ⅰ-2. 아들의 X는 어머니에게서 오며, Ⅰ-2는 X′를 숨긴 보인자(XX′)임."}],"why":"아들은 아버지에게서 Y를, 어머니에게서 X를 받음. 정상인 Ⅰ-2가 Ⅱ-1에게 X′를 주었으므로 Ⅰ-2는 보인자(XX′)임. 아버지가 정상인지와는 관계없음.","hints":[{"t":"아버지는 아들에게 <b>X</b>와 <b>Y</b> 중 무엇을 줄까요?","mark":["I-1","II-1"]},{"t":"아들의 X는 반드시 어머니에게서 와요.","mark":["I-2","II-1"]},{"t":"Ⅰ-2는 정상이지만 X′를 하나 숨긴 보인자(XX′)예요. 근거까지 맞는 보기를 골라요.","mark":["I-2"]}]},
     probability:{couple:['I-1','I-2'],target:'C',given:'M',
-      question:'성민·혜진 부부에게 아들이 또 태어난다면, 그 아들이 색맹일 확률은?',
+      question:'Ⅰ-1과 Ⅰ-2 부부에게 아들이 또 태어난다면, 그 아들이 색맹일 확률은?',
       choices:['0','1/4','1/2','3/4','1'],answer:'1/2'},
     hints:{
       step1:['형질이 같은 부모에게서 다른 형질의 자녀가 나온 가족을 찾아요.',
@@ -1160,19 +1160,19 @@ const CASES=[
   {
     id:'3-2', book:3, title:'아빠의 색맹은 어디로?', type:'colorblind', photo:'ishi74', trait:{name:'적록 색맹'},
     clue:{target:'II-1'},
-    story:'저(대호)는 적록 색맹이에요. 아들 준서도 색맹일까 걱정했는데 정상이래요! 그럼 제 색맹 유전자는 사라진 걸까요? 혹시 누군가 숨기고 있다면 찾아 주세요.',
-    intro:'사건 3-2. 아버지는 색맹인데 아들은 정상이네요. 아버지의 X′는 어디로 갔을까요? 이번 ①은 노란 동그라미 <b>Ⅱ-1</b>의 유전자형을 확정해 줄 <b>결정적 단서</b> 찾기예요!',
+    story:'저(Ⅰ-1)는 적록 색맹이에요. 아들(Ⅱ-2)도 색맹일까 걱정했는데 정상이래요! 그럼 제 색맹 유전자는 사라진 걸까요? 혹시 누군가 숨기고 있다면 찾아 주세요.',
+    intro:'사건 3-2. 아버지는 색맹인데 아들은 정상이네요. 아버지의 X′는 어디로 갔을까요? 이번 ①은 노란색으로 표시된 <b>Ⅱ-1</b>의 유전자형을 확정해 줄 <b>결정적 단서</b> 찾기예요!',
     people:[
-      {id:'I-1', name:'대호',sex:'M',genotype:'X′Y'},
-      {id:'I-2', name:'은정',sex:'F',genotype:'XX|XX′'},
-      {id:'II-1',name:'지수',sex:'F',genotype:'XX′',parents:['I-1','I-2']},
-      {id:'II-2',name:'준서',sex:'M',genotype:'XY',parents:['I-1','I-2']},
-      {id:'II-3',name:'하윤',sex:'F',genotype:'XX′',parents:['I-1','I-2']},
+      {id:'I-1', sex:'M',genotype:'X′Y'},
+      {id:'I-2', sex:'F',genotype:'XX|XX′'},
+      {id:'II-1',sex:'F',genotype:'XX′',parents:['I-1','I-2']},
+      {id:'II-2',sex:'M',genotype:'XY',parents:['I-1','I-2']},
+      {id:'II-3',sex:'F',genotype:'XX′',parents:['I-1','I-2']},
     ],
     couples:[['I-1','I-2']],
-    final:{type:"pick",rule:"carrier",title:"숨은 유전자 지목",expect:["II-1","II-3"],question:"색맹은 아니지만 <b>색맹 유전자(X′)를 반드시</b> 가지고 있는 사람을 모두 지목할 것.",why:"아버지의 X는 딸에게만 전해짐. 대호(X′Y)의 딸 지수·하윤은 반드시 X′를 받은 보인자(XX′)임. 아들 준서는 아버지에게서 Y를 받았으므로 X′가 없음.",hints:[{t:"아버지는 아들에게 <b>Y</b>를, 딸에게 <b>X</b>를 줘요.",mark:["I-1"]},{t:"대호의 X는 X′ 하나뿐이에요. 그럼 딸들은 무엇을 받았을까요?",mark:["II-1","II-3"]},{t:"은정(Ⅰ-2)은 XX인지 XX′인지 확정할 수 없어요. “반드시”가 아니니 빼요.",mark:["I-2"]}]},
+    final:{type:"pick",rule:"carrier",title:"숨은 유전자 지목",expect:["II-1","II-3"],question:"색맹은 아니지만 <b>색맹 유전자(X′)를 반드시</b> 가지고 있는 사람을 모두 지목할 것.",why:"아버지의 X는 딸에게만 전해짐. Ⅰ-1(X′Y)의 딸 Ⅱ-1·Ⅱ-3은 반드시 X′를 받은 보인자(XX′)임. 아들 Ⅱ-2는 아버지에게서 Y를 받았으므로 X′가 없음.",hints:[{t:"아버지는 아들에게 <b>Y</b>를, 딸에게 <b>X</b>를 줘요.",mark:["I-1"]},{t:"Ⅰ-1의 X는 X′ 하나뿐이에요. 그럼 딸들은 무엇을 받았을까요?",mark:["II-1","II-3"]},{t:"Ⅰ-2는 XX인지 XX′인지 확정할 수 없어요. “반드시”가 아니니 빼요.",mark:["I-2"]}]},
     probability:{couple:['II-1',{sex:'M',geno:'XY',label:'정상 남자'}],target:'C',given:'M',
-      question:'Ⅱ-1 지수가 정상인 남자(XY)와 결혼해 아들을 낳는다면, 그 아들이 색맹일 확률은?',
+      question:'Ⅱ-1이 정상인 남자(XY)와 결혼해 아들을 낳는다면, 그 아들이 색맹일 확률은?',
       choices:['0','1/4','1/2','3/4','1'],answer:'1/2'},
     hints:{
       step1:['딸은 아버지에게서 X 하나, 어머니에게서 X 하나를 받아요.',
@@ -1254,14 +1254,14 @@ const CASES=[
   /* ---------- 사건부 4: 종합 사건 (두 형질: 형질별로 ①② → ③ 확률의 곱) ---------- */
   {
     id:'4-1', book:4, title:'귓불과 혈액형', type:'combined', trait:{name:'귓불 + 혈액형'}, photo:'blood',
-    story:'저(지훈)와 아내 소희는 둘 다 귓불이 분리형이에요. 저는 A형, 아내는 B형이고요. 그런데 첫째 하린이는 귓불이 부착형에 O형이에요! 다음 아이가 태어나면 어떤 모습일지 궁금해요.',
+    story:'저(Ⅰ-1)와 아내(Ⅰ-2)는 둘 다 귓불이 분리형이에요. 저는 A형, 아내는 B형이고요. 그런데 첫째(Ⅱ-1)는 귓불이 부착형에 O형이에요! 다음 아이가 태어나면 어떤 모습일지 궁금해요.',
     intro:'사건부 4, <b>종합 사건</b>이에요! 이번엔 형질이 두 개예요. 하나씩 차례로 수사하고, 마지막에 두 확률을 곱해요. 먼저 <b>귓불</b>부터! 근거가 될 <b>부모 두 명과 자녀 한 명</b>을 골라 봐요.',
     people:[
-      {id:'I-1', name:'지훈',sex:'M',g:['Ee','AO']},
-      {id:'I-2', name:'소희',sex:'F',g:['Ee','BO']},
-      {id:'II-1',name:'하린',sex:'F',g:['ee','OO'],parents:['I-1','I-2']},
-      {id:'II-2',name:'태윤',sex:'M',g:['EE|Ee','AB'],parents:['I-1','I-2']},
-      {id:'II-3',name:'서아',sex:'F',g:['EE|Ee','AO'],parents:['I-1','I-2']},
+      {id:'I-1', sex:'M',g:['Ee','AO']},
+      {id:'I-2', sex:'F',g:['Ee','BO']},
+      {id:'II-1',sex:'F',g:['ee','OO'],parents:['I-1','I-2']},
+      {id:'II-2',sex:'M',g:['EE|Ee','AB'],parents:['I-1','I-2']},
+      {id:'II-3',sex:'F',g:['EE|Ee','AO'],parents:['I-1','I-2']},
     ],
     couples:[['I-1','I-2']],
     parts:[
@@ -1275,7 +1275,7 @@ const CASES=[
                      {t:'Ⅱ-1의 e 두 개는 아버지와 어머니에게서 하나씩 왔어요.', area:['I-1','I-2','II-1'], mark:['II-1']},
                      {t:'Ⅰ-1, Ⅰ-2는 Ee. Ⅱ-2, Ⅱ-3은 EE인지 Ee인지 가려 줄 단서가 없어요.', mark:['II-2','II-3']}]}},
       {type:'abo', trait:{name:'ABO식 혈액형'}, clue:{target:'I-1'},
-       intro:'귓불 수사 끝! 이제 <b>혈액형</b>이에요. 노란 동그라미 <b>Ⅰ-1(A형)</b>이 AA인지 AO인지 확정해 줄 <b>결정적 단서</b>를 눌러 봐요.',
+       intro:'귓불 수사 끝! 이제 <b>혈액형</b>이에요. 노란색으로 표시된 <b>Ⅰ-1(A형)</b>이 AA인지 AO인지 확정해 줄 <b>결정적 단서</b>를 눌러 봐요.',
        probability:{couple:['I-1','I-2'],target:'O',choices:['0','1/4','1/2','3/4','1'],answer:'1/4'},
        hints:{step1:['A형인 Ⅰ-1이 O를 숨기고 있다는 증거를 찾아요.',
                      {t:'Ⅰ-1의 자녀들을 봐요. O 유전자를 두 개 가진 사람은?', area:['II-1','II-2','II-3']},
@@ -1284,7 +1284,7 @@ const CASES=[
                      {t:'Ⅰ-2(B형)도 Ⅱ-1에게 O를 줬어요. A형인 Ⅱ-3은 어머니에게서 무엇을 받았을까요?', area:['I-2','II-1','II-3'], mark:['I-2','II-3']},
                      {t:'Ⅰ-1 AO, Ⅰ-2 BO, Ⅱ-1 OO, Ⅱ-2 AB, Ⅱ-3 AO예요.', mark:['I-1','I-2']}]}},
     ],
-    probability:{question:'지훈·소희 부부에게 넷째 아이가 태어난다면, 이 아이가 귓불이 분리형이면서 O형일 확률은?',
+    probability:{question:'Ⅰ-1과 Ⅰ-2 부부에게 넷째 아이가 태어난다면, 이 아이가 귓불이 분리형이면서 O형일 확률은?',
       choices:['1/16','1/8','3/16','1/4','3/8'],answer:'3/16'},
     hints3:[{t:'두 형질을 따로 계산해요. 귓불: Ee × Ee, 혈액형: AO × BO.', mark:['I-1','I-2']},
             {t:'귓불이 분리형일 확률은 4칸 중 3칸, O형일 확률은 4칸 중 1칸이에요. 아래 버튼으로 형질별 퍼넷 사각형을 펼쳐 확인해 봐요.', mark:['I-1','I-2']},
@@ -1293,7 +1293,7 @@ const CASES=[
   {
     id:'4-2', book:4, title:'A형이면서 색맹인 아들?', type:'combined', trait:{name:'혈액형 + 색맹'}, photo:'ishiCompare',
     story:'저(Ⅱ-3)는 B형, 남편(Ⅱ-2)은 A형이에요. 둘 다 색맹이 아닌데 큰아들(Ⅲ-1)이 O형에 적록 색맹이래요. 다음에 아들이 태어난다면, 그 아이가 아빠처럼 A형이면서 형처럼 색맹일 확률은 얼마일까요?',
-    intro:'사건 4-2. 혈액형과 색맹을 함께 수사해요. 먼저 <b>혈액형</b>! 노란 동그라미 <b>Ⅱ-3(B형)</b>이 BB인지 BO인지 확정해 줄 <b>결정적 단서</b>를 눌러 봐요.',
+    intro:'사건 4-2. 혈액형과 색맹을 함께 수사해요. 먼저 <b>혈액형</b>! 노란색으로 표시된 <b>Ⅱ-3(B형)</b>이 BB인지 BO인지 확정해 줄 <b>결정적 단서</b>를 눌러 봐요.',
     people:[
       {id:'I-1', sex:'M',g:['AA|AO','XY']},
       {id:'I-2', sex:'F',g:['OO','XX|XX′']},
@@ -1382,17 +1382,17 @@ const CASES=[
     trait:{name:'기호',dominant:'',recessive:'',letters:['E','e']}, shaded:'recessive',
     story:'수습 탐정 교육 첫 시간! 가계도는 가족을 기호로 그린 지도예요. <b>□는 남자, ○는 여자</b>, 부부는 <b>가로선</b>으로 잇고, 자녀는 부부선에서 <b>세로선</b>으로 내려와요.',
     people:[
-      {id:'I-1', name:'민수',sex:'M',genotype:'EE'},
-      {id:'I-2', name:'영희',sex:'F',genotype:'EE'},
-      {id:'II-1',name:'수아',sex:'F',genotype:'EE',parents:['I-1','I-2']},
-      {id:'II-2',name:'건우',sex:'M',genotype:'EE',parents:['I-1','I-2']},
+      {id:'I-1', sex:'M',genotype:'EE'},
+      {id:'I-2', sex:'F',genotype:'EE'},
+      {id:'II-1',sex:'F',genotype:'EE',parents:['I-1','I-2']},
+      {id:'II-2',sex:'M',genotype:'EE',parents:['I-1','I-2']},
     ],
     couples:[['I-1','I-2']],
     questions:[
       {q:'수습 교육 첫 시간이에요! 가계도에서 <b>□는 남자, ○는 여자</b>예요. Ⅰ세대에서 <b>여자</b>인 사람을 눌러 봐요.', tap:'I-2', no:'동그라미(○)가 여자예요. 맨 윗줄에서 동그라미를 찾아봐요.'},
       {q:'<b>부부</b>는 두 사람 사이를 가로선으로 이어요. 부부인 두 사람은?', choices:['Ⅰ-1과 Ⅰ-2','Ⅰ-1과 Ⅱ-1','Ⅱ-1과 Ⅱ-2'], answer:0, no:'세로선은 부모와 자녀를 잇는 선이에요. 두 사람을 <b>옆으로</b> 바로 잇는 가로선을 찾아봐요.'},
-      {q:'Ⅱ-2 건우는 이 부부의 아들일까요, 딸일까요?', choices:['아들','딸'], answer:0, no:'Ⅱ-2의 기호 모양을 다시 봐요. 네모(□)는 남자예요.'},
-      {q:'부부선 가운데서 내려온 세로선은 자녀에게 이어져요. 민수·영희 부부의 <b>자녀는 모두 몇 명</b>일까요?', choices:['1명','2명','3명','4명'], answer:1, no:'부부선에서 내려온 선이 몇 갈래로 나뉘는지 세어 봐요. Ⅱ세대에 있는 사람들이에요.'},
+      {q:'Ⅱ-2는 이 부부의 아들일까요, 딸일까요?', choices:['아들','딸'], answer:0, no:'Ⅱ-2의 기호 모양을 다시 봐요. 네모(□)는 남자예요.'},
+      {q:'부부선 가운데서 내려온 세로선은 자녀에게 이어져요. Ⅰ-1과 Ⅰ-2 부부의 <b>자녀는 모두 몇 명</b>일까요?', choices:['1명','2명','3명','4명'], answer:1, no:'부부선에서 내려온 선이 몇 갈래로 나뉘는지 세어 봐요. Ⅱ세대에 있는 사람들이에요.'},
     ],
   },
   {
@@ -1400,21 +1400,21 @@ const CASES=[
     trait:{name:'기호',dominant:'',recessive:'',letters:['E','e']}, shaded:'recessive',
     story:'가계도의 줄은 <b>세대</b>예요. 맨 윗줄부터 Ⅰ, Ⅱ, Ⅲ세대라고 하고, 한 세대 안에서는 <b>왼쪽부터 1, 2, 3…</b> 번호를 붙여요. 그래서 Ⅱ-3은 "Ⅱ세대 왼쪽에서 세 번째"예요.',
     people:[
-      {id:'I-1', name:'철수',sex:'M',genotype:'EE'},
-      {id:'I-2', name:'순이',sex:'F',genotype:'EE'},
-      {id:'II-1',name:'동현',sex:'M',genotype:'EE',parents:['I-1','I-2']},
-      {id:'II-2',name:'지혜',sex:'F',genotype:'EE'},
-      {id:'II-3',name:'은지',sex:'F',genotype:'EE',parents:['I-1','I-2']},
-      {id:'III-1',name:'도하',sex:'M',genotype:'EE',parents:['II-1','II-2']},
-      {id:'III-2',name:'나린',sex:'F',genotype:'EE',parents:['II-1','II-2']},
+      {id:'I-1', sex:'M',genotype:'EE'},
+      {id:'I-2', sex:'F',genotype:'EE'},
+      {id:'II-1',sex:'M',genotype:'EE',parents:['I-1','I-2']},
+      {id:'II-2',sex:'F',genotype:'EE'},
+      {id:'II-3',sex:'F',genotype:'EE',parents:['I-1','I-2']},
+      {id:'III-1',sex:'M',genotype:'EE',parents:['II-1','II-2']},
+      {id:'III-2',sex:'F',genotype:'EE',parents:['II-1','II-2']},
     ],
     couples:[['I-1','I-2'],['II-1','II-2']],
     questions:[
       {q:'세대는 로마 숫자로 써요. <b>Ⅲ세대</b>에는 모두 몇 명이 있나요?', choices:['1명','2명','3명'], answer:1, no:'맨 아랫줄이 Ⅲ세대예요. 그 줄에 있는 기호를 세어 봐요.'},
       {q:'번호는 한 세대 안에서 왼쪽부터 붙여요. <b>Ⅱ-3</b>을 찾아 눌러 봐요.', tap:'II-3', no:'Ⅱ세대(가운뎃줄)에서 <b>왼쪽부터</b> 하나, 둘, 셋… 세 번째 사람이에요.'},
-      {q:'Ⅱ-2 지혜 위에는 세로선이 없어요. 지혜는 어떻게 이 가족이 됐을까요?', choices:['Ⅰ-1과 Ⅰ-2의 딸이에요','Ⅱ-1과 결혼해서 가족이 됐어요'], answer:1, no:'자녀라면 위쪽 부부선에서 세로선이 내려와야 해요. 지혜에게는 Ⅱ-1과 이어진 <b>가로선</b>만 있어요.'},
-      {q:'Ⅲ-1 도하의 <b>할머니</b>는 누구일까요? 가계도에서 눌러 봐요.', tap:'I-2', no:'도하의 아버지는 Ⅱ-1 동현이에요. 동현의 어머니를 찾아 위로 올라가 봐요.'},
-      {q:'Ⅱ-3 은지는 Ⅲ-2 나린에게 어떤 사람일까요?', choices:['이모','고모','할머니'], answer:1, no:'은지는 나린의 <b>아버지</b> 동현과 남매예요. 아버지의 누나나 여동생은 뭐라고 부르죠?'},
+      {q:'Ⅱ-2 위에는 세로선이 없어요. Ⅱ-2는 어떻게 이 가족이 됐을까요?', choices:['Ⅰ-1과 Ⅰ-2의 딸이에요','Ⅱ-1과 결혼해서 가족이 됐어요'], answer:1, no:'자녀라면 위쪽 부부선에서 세로선이 내려와야 해요. Ⅱ-2에게는 Ⅱ-1과 이어진 <b>가로선</b>만 있어요.'},
+      {q:'Ⅲ-1의 <b>할머니</b>는 누구일까요? 가계도에서 눌러 봐요.', tap:'I-2', no:'Ⅲ-1의 아버지는 Ⅱ-1이에요. Ⅱ-1의 어머니를 찾아 위로 올라가 봐요.'},
+      {q:'Ⅱ-3은 Ⅲ-2에게 어떤 사람일까요?', choices:['이모','고모','할머니'], answer:1, no:'Ⅱ-3은 Ⅲ-2의 <b>아버지</b> Ⅱ-1과 남매예요. 아버지의 누나나 여동생은 뭐라고 부르죠?'},
     ],
   },
   {
@@ -1750,7 +1750,7 @@ function actionsHtml(ctx,st){
     const s=st.s1;
     if(ctx.c.clue&&s.phase!=='done'){
       const T=P[ctx.c.clue.target];
-      if(s.phase==='select') return `<div class="label">① 결정적 단서 찾기</div><p class="act-note">노란 동그라미 ${T.label}(${R.phenoName(T.pheno)})의 유전자형을 <b>확정해 주는 인물</b>을 가계도에서 지목할 것.</p>
+      if(s.phase==='select') return `<div class="label">① 결정적 단서 찾기</div><p class="act-note">노란색으로 표시된 ${T.label}(${R.phenoName(T.pheno)})의 유전자형을 <b>확정해 주는 인물</b>을 가계도에서 지목할 것.</p>
         <div class="row">${hintBtn(ctx,st)}</div>`;
       const opts=(R.genotypesFor?R.genotypesFor(T.sex):R.genotypes).filter(g=>R.phenoOf(g)===T.pheno);
       return `<div class="label">① 그렇다면 ${T.label}의 유전자형은?</div>
@@ -1898,11 +1898,11 @@ const FINAL_GO={
   '1-2':'이제 혀를 말 수 있는데도 <b>r을 꼭 숨기고 있는 사람</b>을 모두 짚어 봐요.',
   '1-3':'이제 의뢰인의 숙제 답 “보조개 있음은 열성”이 맞는지 <b>판정</b>해 봐요.',
   '1-4':'이제 “미맹인 사람이 많으니 미맹이 우성”이라는 <b>주장을 판정</b>해 봐요.',
-  '2-1':'이제 준호·미나 부부에게서 <b>O형 아이가 태어날 수 있는지</b> 판정해 봐요.',
-  '2-2':'이제 현수·지은 부부에게서 태어날 수 있는 <b>혈액형을 빠짐없이</b> 골라 봐요.',
+  '2-1':'이제 Ⅰ-1과 Ⅰ-2 부부에게서 <b>O형 아이가 태어날 수 있는지</b> 판정해 봐요.',
+  '2-2':'이제 Ⅰ-1과 Ⅰ-2 부부에게서 태어날 수 있는 <b>혈액형을 빠짐없이</b> 골라 봐요.',
   '2-3':'이제 O형이 아닌데도 <b>O를 꼭 갖고 있는 사람</b>을 모두 짚어 봐요.',
   '2-4':'이제 가족 모임에서 나온 말 중 <b>근거 없는 말</b>을 찾아봐요.',
-  '3-1':'수민이는 아직 두 가능성이 남아요. 그럼 <b>윤호의 X′는 어디서</b> 왔을까요?',
+  '3-1':'Ⅱ-2는 아직 두 가능성이 남아요. 그럼 <b>Ⅱ-1의 X′는 어디서</b> 왔을까요?',
   '3-2':'이제 색맹은 아니어도 <b>X′를 꼭 가진 사람</b>을 모두 짚어 봐요.',
   '3-4':'이제 의뢰인의 질문 “딸도 색맹일 수 있나요?”에 <b>답</b>해 봐요.'};
 function s2DoneLine(ctx,st){
@@ -1914,7 +1914,7 @@ function s2DoneLine(ctx,st){
 }
 /* 해결 직후 의뢰인 회신 (두 사건만) */
 const CLIENT_REPLY={
-  '2-2':{t:'저랑 혈액형이 같은 아이는 한 명도 없는데, 셋 다 제 O를 하나씩 받았네요!',from:'지은'},
+  '2-2':{t:'저랑 혈액형이 같은 아이는 한 명도 없는데, 셋 다 제 O를 하나씩 받았네요!',from:'의뢰인 Ⅰ-2'},
   '1-3':{t:'숙제에 ‘색칠했으니까 열성’이라고 쓴 부분을 지웠어요. 보조개 있는 두 분 사이에서 보조개 없는 아이가 태어난 게 단서였네요!',from:'의뢰인 Ⅲ-1'}};
 const CLOSE='<b>사건 종결!</b> 수사 보고서에 근거를 남겼어요.';
 function finalDoneLine(ctx,lead){
@@ -2616,7 +2616,7 @@ const BOOKS=[
   {id:'3',title:'사건부 3',sub:'적록 색맹',cases:[
     {id:'3-1',trait:'적록 색맹'},{id:'3-2',trait:'적록 색맹'},{id:'3-3',trait:'적록 색맹'},{id:'3-4',trait:'적록 색맹'}]},
   {id:'4',title:'사건부 4',sub:'종합 사건',cases:[
-    {id:'4-1',trait:'귓불 + 혈액형'},{id:'4-2',trait:'혈액형 + 색맹'},{id:'4-3',trait:'미맹 + 색맹',note:'최종 사건 · 힌트 없이 도전!'}]},
+    {id:'4-1',trait:'귓불 + 혈액형'},{id:'4-2',trait:'혈액형 + 색맹'},{id:'4-3',trait:'미맹 + 색맹',note:'최종 사건 · 배운 것을 모두 써서 도전!'}]},
 ];
 function nextRecommended(){
   for(const b of BOOKS) for(const k of b.cases){if(CASE_BY_ID[k.id]&&!(Store.data.cases[k.id]&&Store.data.cases[k.id].status==='solved')) return k.id}
@@ -2788,7 +2788,7 @@ function prCase(kind,size,traitPick){
   c.story=pick([`저희 집안의 ${tn} 가계도를 정리해 봤어요. 누가 어떤 유전자를 숨기고 있는지 밝혀 주세요.`,
     `가족 모임에서 ${tn} 얘기가 나왔는데, 아무도 설명을 못 하더라고요. 탐정님이 정리해 주세요!`,
     `${tn} 때문에 집안 어른들 사이에 말이 많아요. 가계도를 보내 드리니 확실하게 밝혀 주세요.`]);
-  c.intro=c.clue?`연습 사건 접수! <b>${tn}</b> 사건이에요. 노란 동그라미 ${P[c.clue.target].label}의 유전자형을 확정해 줄 <b>결정적 단서</b>부터 찾아봐요.`
+  c.intro=c.clue?`연습 사건 접수! <b>${tn}</b> 사건이에요. 노란색으로 표시된 ${P[c.clue.target].label}의 유전자형을 확정해 줄 <b>결정적 단서</b>부터 찾아봐요.`
     :`연습 사건 접수! <b>${tn}</b> 사건이에요. 근거가 될 <b>부모 두 명과 자녀 한 명</b>부터 찾아봐요.`;
   c.hints=prHints(ctx,c);
   return c;
