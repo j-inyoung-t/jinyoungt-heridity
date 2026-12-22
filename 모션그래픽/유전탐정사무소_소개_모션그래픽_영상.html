@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>유전 탐정 사무소 소개</title>
-<meta name="claude:search" content="중학교 3학년 과학 '사람의 유전' 가계도 분석 웹앱을 소개하는 약 1분 50초 수업용 모션그래픽입니다. 탐정 캐릭터가 귓불 사건을 가계도, 근거 가족, 유전자형, 퍼넷 사각형 순서로 풀어 보이고 앱 사용법을 안내합니다. 재생, 자막, 나레이션 음성 넣기, 영상 저장이 가능한 캔버스 애니메이션 플레이어.">
+<meta name="claude:search" content="사람의 유전을 배우는 가계도 분석 웹앱을 소개하는 약 1분 50초 수업용 모션그래픽입니다. 탐정 캐릭터가 귓불 사건을 가계도, 근거 가족, 유전자형, 퍼넷 사각형 순서로 풀어 보이고 앱 사용법을 안내합니다. 재생, 자막, 나레이션 음성 넣기, 영상 저장이 가능한 캔버스 애니메이션 플레이어.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Hahmlet:wght@700;800&display=swap" rel="stylesheet">
@@ -137,7 +137,7 @@ const SCENES=[
  {title:'의뢰서 도착',desc:'막내만 귓불이 다른 가족',dur:14,step:-1,
   say:['유전 탐정 사무소에 새 의뢰서가 도착했어요.','"우리 부부는 둘 다 귓불이 분리형인데, 막내 유나만 부착형이에요. 어떻게 된 걸까요?"','동봉된 사진을 보면, 아빠와 엄마의 귓불은 볼에서 떨어져 있고, 유나의 귓불은 볼에 바로 붙어 있어요.'],
   draw(t,u){bgOffice(.35+.2*prog(t,u.at(0),u.at(0)+1));
-   const ta=ease.out(prog(t,.1,1))*(1-ease.inOut(prog(t,u.at(2)-.2,u.at(2)+.5)));text('중학교 3학년 과학 · 사람의 유전',120,120,34,{align:'left',col:C.gold,a:ta});
+   const ta=ease.out(prog(t,.1,1))*(1-ease.inOut(prog(t,u.at(2)-.2,u.at(2)+.5)));text('가계도 분석 기초 학습 · 사람의 유전',120,120,34,{align:'left',col:C.gold,a:ta});
    text('유전 탐정 사무소',120,200,92,{w:800,f:TF,align:'left',col:C.paper,a:ta,shadow:'rgba(0,0,0,.6)'});
    yujin('yLetter',1560,t,u.at(0)-.4,800);
    // 의뢰서 편지
