@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-ah0Lt1gdd6/AR610Xi/KXWEetjr6ArCLbqkV70n+Hvg='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-Wo0Ds+drq9rUdYH5pB7bzSgnEQFu9NuY5qpge25hyLc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>유전 탐정 사무소</title>
@@ -323,6 +323,23 @@ button.pc:hover{background:#fff3cf}
 
 /* 사무소(첫 소개·홈) */
 .top-nav{display:flex;gap:8px}
+/* 상단: 내 계급 배지와 탐정 점수 (모든 화면) */
+.me-chip{position:relative;display:flex;align-items:center;gap:8px;margin-right:auto;flex-shrink:0;white-space:nowrap;height:42px;padding:0 16px 0 5px;border-radius:21px;border:1.5px solid rgba(240,200,110,.7);background:rgba(4,26,25,.55);color:#fff;text-decoration:none;backdrop-filter:blur(4px);overflow:hidden}
+.me-chip:hover{background:rgba(4,26,25,.75);border-color:#f0c86e}
+.me-chip .brand-badge{width:32px;height:32px;margin:0}
+.me-rank{font-size:15px;font-weight:700;color:#f3d98f}
+.me-sep{width:1px;height:18px;background:rgba(255,255,255,.35)}
+.me-score{font-size:17px;font-weight:800;font-variant-numeric:tabular-nums}
+.me-bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.12)}
+.me-bar span{display:block;height:100%;background:#f0c86e;transition:width .5s ease}
+.me-chip.bump{animation:meBump .6s ease}
+@keyframes meBump{40%{transform:scale(1.07);box-shadow:0 0 0 4px rgba(240,200,110,.4)}}
+@media (prefers-reduced-motion:reduce){.me-chip.bump{animation:none}}
+/* 넓은 화면: 키가 낮은 화면에서도 말풍선이 상단 막대와 겹치지 않게 대사창을 막대 아래에서 시작 */
+@media (min-width:1000px){.gd-skin .dock{top:calc(var(--top-h,56px) + 22px)}}
+/* 좁은 화면: 사무소 이름 대신 내 칩을 왼쪽에 둠 */
+@media (max-width:560px){.topbar .brand{display:none}.me-chip{height:40px;gap:6px;padding:0 12px 0 4px}.me-chip .brand-badge{width:28px;height:28px}.me-rank{font-size:14px}.me-score{font-size:15px}.me-sep{height:14px}}
+@media (max-width:370px){.me-rank,.me-sep{display:none}}
 .bgm-btn{padding:6px 12px}.bgm-btn svg{width:20px;height:20px}
 .bgm-btn[aria-pressed="true"]{background:rgba(196,154,72,.45);border-color:#e8c77a}
 .bgm-btn[aria-pressed="true"] .bgm-x{display:none}
@@ -353,6 +370,11 @@ button.pc:hover{background:#fff3cf}
 .id-name{font-family:var(--title-font);font-weight:800;font-size:28px;line-height:1.2}
 .id-rank{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:14px;border-radius:10px;padding:1px 10px;margin:2px 0 4px}
 .id-stat{font-size:15px;color:var(--ink-soft)}
+.id-stat .nw{white-space:nowrap}
+.id-line{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:2px 0 4px}
+.id-line .id-rank{margin:0}
+.id-pts{font-size:15px;color:var(--ink-soft)}
+.id-pts b{font-size:19px;color:var(--teal)}
 .lv{display:flex;flex-direction:column;gap:2px;margin:2px 0 6px;max-width:260px}
 .lv-bar{display:block;height:10px;border-radius:5px;background:#e6dcc6;border:1px solid #cdbf9f;overflow:hidden}
 .lv-bar span{display:block;height:100%;background:var(--gold)}
@@ -455,8 +477,12 @@ body.calm *,body.calm *::before,body.calm *::after{animation:none!important;tran
 <body class="gd-skin">
 <header class="topbar">
   <a class="brand" href="#/">
-    <img class="brand-badge" id="brandBadge" src="icons/rank-1.svg" alt="" width="36" height="36">
     <span class="brand-txt">유전 탐정 사무소</span>
+  </a>
+  <a class="me-chip" id="meChip" href="#/home" title="내 계급과 탐정 점수">
+    <img class="brand-badge" id="brandBadge" src="icons/rank-1.svg" alt="" width="36" height="36">
+    <span class="me-rank" id="meRank">수습 탐정</span><span class="me-sep" aria-hidden="true"></span><b class="me-score" id="meScore">0점</b>
+    <span class="me-bar" aria-hidden="true"><span id="meBar"></span></span>
   </a>
   <nav class="top-nav">
   <button class="nb-btn bgm-btn" id="bgmBtn" type="button" aria-pressed="false" title="배경 음악 켜기/끄기">
@@ -2119,7 +2145,7 @@ function rankBadge(r){return 'images/motion/rank-'+(RANKS.indexOf(r)+1)+'.svg'}
 function finishCase(ctx,st,text){
   markRight(st,3);st.step='done';st.seconds=Math.round((Date.now()-st.start)/1000);st.stampKey=Date.now();
   if(ctx.c.practice){practiceSolved(st);say(text,'happy');return}
-  const before=rankOf(), prevBest=recScore(ctx.c.id,Store.data.cases[ctx.c.id]);saveSolved(ctx,st);const after=rankOf();
+  const before=rankOf(), prevBest=recScore(ctx.c.id,Store.data.cases[ctx.c.id]);saveSolved(ctx,st);syncRankIcon();const after=rankOf();
   st.rankUp=before!==after?after:null;
   const sc=caseScore(st), scLine=`<br>이번 수사 점수 <b>${sc}점</b>${prevBest&&sc>prevBest?' · 최고 기록 경신!':''}`;
   say(text+scLine+(st.rankUp?`<br>🎖 <b>승급!</b> 오늘부터 <b>${st.rankUp}</b>이에요!`:''),'happy');
@@ -2389,6 +2415,7 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){closeNotebook();closeVideo()}
 });
 /* 대사창 높이만큼 아래 여백 확보 */
+new ResizeObserver(()=>{const t=document.querySelector('.topbar');if(t) document.documentElement.style.setProperty('--top-h',Math.round(t.getBoundingClientRect().bottom)+'px')}).observe(document.querySelector('.topbar'));
 new ResizeObserver(()=>{const d=document.getElementById('dock');document.documentElement.style.setProperty('--dock-h',(d.hidden?0:d.offsetHeight)+'px')}).observe(document.getElementById('dock'));
 
 /* 탐정 수첩 */
@@ -2701,9 +2728,9 @@ function renderHome(){
       <div>
         <div class="id-label">탐정 신분증</div>
         <div class="id-name">${esc(Store.data.detectiveName)}</div>
-        <div class="id-rank">${rankOf()}</div>
+        <div class="id-line"><span class="id-rank">${rankOf()}</span><span class="id-pts">탐정 점수 <b>${totalScore()}</b>점</span></div>
         ${levelHtml()}
-        <div class="id-stat">해결한 사건 <b>${s.length}</b> / ${total} · 단서 없이 단독 해결 <b>${s.filter(([,v])=>!v.hints).length}</b> · 탐정 점수 <b>${totalScore()}</b>점</div>
+        <div class="id-stat"><span class="nw">해결한 사건 <b>${s.length}</b> / ${total}</span> · <span class="nw">단서 없이 해결 <b>${s.filter(([,v])=>!v.hints).length}</b></span></div>
       </div>
     </div>
     <button class="video-btn" type="button" data-act="o-video"><span class="play" aria-hidden="true">▶</span>안내 영상 보기</button>
@@ -3244,6 +3271,16 @@ function syncRankIcon(){
   const r=rankOf(), src='icons/rank-'+(RANKS.indexOf(r)+1)+'.svg', b=document.getElementById('brandBadge'), f=document.getElementById('favSvg');
   if(b&&b.getAttribute('src')!==src){b.src=src;b.title=r+' 배지'}
   if(f&&f.getAttribute('href')!==src) f.href=src;
+  /* 상단 칩: 계급 이름, 탐정 점수, 다음 계급까지 막대. 점수가 바뀌면 살짝 튀어 오름 */
+  const t=totalScore(), i=RANKS.indexOf(r), chip=document.getElementById('meChip');
+  if(!chip) return;
+  const pct=i>=RANKS.length-1?100:Math.round((t-RANK_AT[i])/(RANK_AT[i+1]-RANK_AT[i])*100);
+  document.getElementById('meRank').textContent=r;
+  document.getElementById('meScore').textContent=t+'점';
+  document.getElementById('meBar').style.width=pct+'%';
+  chip.setAttribute('aria-label',r+', 탐정 점수 '+t+'점'+(i<RANKS.length-1?', 다음 계급까지 '+(RANK_AT[i+1]-t)+'점':''));
+  if(chip.dataset.t!==undefined&&+chip.dataset.t!==t){chip.classList.remove('bump');void chip.offsetWidth;chip.classList.add('bump')}
+  chip.dataset.t=t;
 }
 // 사이트에 새로 들어올 때(주소 끝이 없거나 #/home·#/cases)는 저장 기록과 상관없이 첫 소개부터 보여 줌.
 // 사건 풀이·설정 등 다른 화면에서 새로 고침한 경우는 그 화면을 유지함
