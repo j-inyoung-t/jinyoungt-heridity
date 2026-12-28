@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-AfQbM3ur9cH29hzCu/mu8dY05RGhohsqmZfXIFoR3Kg='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-17jp2ayh+ylO+DwFk45lLhCy58mF60Uc0bVceqO3D/g='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>유전 탐정 사무소</title>
@@ -367,6 +367,15 @@ button.pc:hover{background:#fff3cf}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .intro-dots{display:flex;gap:8px;margin-top:10px}
 .video-btn{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:8px 18px;border-radius:999px;border:2px solid var(--gold);background:rgba(20,12,6,.55);color:#fbf1dc;font-weight:700;font-size:17px;box-shadow:0 6px 16px rgba(0,0,0,.4)}
+.office-btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.office-btns .video-btn{align-self:auto}
+.qr-btn .play{font-size:16px;padding-left:0}
+.qr-box{max-width:520px;text-align:center}
+.qr-box h2{margin-bottom:4px}
+.qr-img{display:block;width:min(72vmin,400px);height:auto;margin:10px auto;border:1px solid #d8c9ab;border-radius:8px}
+.qr-url{margin:4px 0 0;font-size:18px;font-weight:700;word-break:break-all;color:var(--teal)}
+.qr-tip{margin:6px 0 0;font-size:15px;color:#5c4a33}
+.qr-box .close-row{text-align:center}
 .video-btn:hover{background:rgba(227,184,102,.25)}
 .video-btn .play{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--gold);color:#1d1b18;font-size:12px;padding-left:2px}
 .video-back{position:fixed;inset:0;z-index:60;background:rgba(8,5,2,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:10px}
@@ -562,6 +571,16 @@ body.calm *,body.calm *::before,body.calm *::after{animation:none!important;tran
   <div class="video-bar"><b id="vidTitle">🎬 유전 탐정 사무소 안내 영상</b><button class="btn sub" type="button" id="vidClose">✕ 닫기</button></div>
   <div class="video-frame" id="vidFrame"></div>
   <p class="video-tip">화면을 누르면 재생·멈춤 · 아래 ⛶ 버튼으로 크게 보기 · 휴대폰은 가로로 돌리면 더 크게 보임</p>
+</div>
+
+<div class="modal-back" id="qrModal" hidden>
+  <div class="modal qr-box" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
+    <h2 id="qrTitle">사무소 주소 QR</h2>
+    <p class="qr-tip">휴대폰 카메라로 찍으면 바로 사무소에 들어옴</p>
+    <svg class="qr-img" role="img" aria-label="유전 탐정 사무소 주소 QR 코드" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h33v33H0z"/><path stroke="#1d1b18" d="M2 2.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h7M2 3.5h1m5 0h1m1 0h2m1 0h1m2 0h1m2 0h2m3 0h1m5 0h1M2 4.5h1m1 0h3m1 0h1m3 0h1m2 0h1m2 0h1m2 0h1m2 0h1m1 0h3m1 0h1M2 5.5h1m1 0h3m1 0h1m1 0h1m2 0h3m1 0h3m1 0h1m2 0h1m1 0h3m1 0h1M2 6.5h1m1 0h3m1 0h1m2 0h1m3 0h4m2 0h1m2 0h1m1 0h3m1 0h1M2 7.5h1m5 0h1m2 0h3m2 0h1m4 0h1m2 0h1m5 0h1M2 8.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M10 9.5h2m1 0h1m5 0h4M2 10.5h1m1 0h2m1 0h3m4 0h2m2 0h5m1 0h1m2 0h1m1 0h2M2 11.5h2m8 0h4m2 0h1m2 0h6m3 0h1M2 12.5h2m1 0h1m2 0h4m2 0h2m3 0h2m2 0h2m3 0h2M2 13.5h1m1 0h4m1 0h2m2 0h1m3 0h1m3 0h3m2 0h1m3 0h1M5 14.5h2m1 0h3m3 0h1m1 0h1m2 0h1m5 0h1m1 0h2M3 15.5h1m2 0h2m5 0h2m1 0h2m2 0h2m1 0h2m3 0h3M2 16.5h3m1 0h3m1 0h3m2 0h1m2 0h1m2 0h1m1 0h2m1 0h1m1 0h3M3 17.5h3m1 0h1m2 0h1m3 0h1m1 0h3m6 0h1m3 0h1M3 18.5h2m3 0h2m2 0h1m1 0h1m1 0h2m3 0h3m1 0h3m1 0h1M3 19.5h1m1 0h1m3 0h2m2 0h2m1 0h2m1 0h1m2 0h1m2 0h1m1 0h3M2 20.5h1m4 0h2m2 0h1m1 0h7m2 0h1m1 0h3m1 0h1M11 21.5h1m1 0h4m1 0h2m4 0h3m1 0h1M3 22.5h4m1 0h1m1 0h1m4 0h2m1 0h3m1 0h7M10 23.5h2m6 0h1m3 0h1m3 0h5M2 24.5h7m1 0h2m1 0h1m2 0h1m1 0h1m1 0h3m1 0h1m1 0h2m1 0h1M2 25.5h1m5 0h1m1 0h2m1 0h1m1 0h4m2 0h2m3 0h2M2 26.5h1m1 0h3m1 0h1m2 0h1m1 0h1m3 0h1m1 0h1m2 0h5m1 0h1M2 27.5h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h1m1 0h3m2 0h2m1 0h3m2 0h1M2 28.5h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h1m2 0h1m1 0h1m4 0h1m2 0h1m1 0h1M2 29.5h1m5 0h1m2 0h1m1 0h1m2 0h1m4 0h2m4 0h1m1 0h1M2 30.5h7m1 0h1m3 0h2m2 0h1m1 0h7m2 0h1"/></svg>
+    <p class="qr-url">jinyoungt-heridity.vercel.app</p>
+    <div class="close-row"><button class="btn" type="button" id="qrClose">닫기</button></div>
+  </div>
 </div>
 
 <div class="modal-back" id="nbModal" hidden>
@@ -2641,7 +2660,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 document.addEventListener('keydown',e=>{
   const p=e.target.closest&&e.target.closest('.person');
   if(p&&view&&(e.key==='Enter'||e.key===' ')){e.preventDefault();tapPerson(p.dataset.id)}
-  if(e.key==='Escape'){closeNotebook();closeVideo()}
+  if(e.key==='Escape'){closeNotebook();closeVideo();closeQr()}
 });
 /* 대사창 높이만큼 아래 여백 확보 */
 new ResizeObserver(()=>{const t=document.querySelector('.topbar');if(t) document.documentElement.style.setProperty('--top-h',Math.round(t.getBoundingClientRect().bottom)+'px')}).observe(document.querySelector('.topbar'));
@@ -2653,6 +2672,14 @@ function closeNotebook(){if(!nbModal.hidden){nbModal.hidden=true;document.getEle
 document.getElementById('nbBtn').onclick=()=>{SFX.play('page');nbModal.hidden=false;document.getElementById('nbClose').focus()};
 document.getElementById('nbClose').onclick=closeNotebook;
 nbModal.addEventListener('click',e=>{if(e.target===nbModal) closeNotebook()});
+
+/* 사무소 주소 QR: 첫 화면·홈의 QR 코드 버튼 */
+const qrModal=document.getElementById('qrModal');
+let qrFrom=null;
+function openQr(){if(!qrModal.hidden) return;qrFrom=document.activeElement;SFX.play('page');qrModal.hidden=false;document.getElementById('qrClose').focus()}
+function closeQr(){if(qrModal.hidden) return;qrModal.hidden=true;if(qrFrom&&qrFrom.isConnected) qrFrom.focus();qrFrom=null}
+document.getElementById('qrClose').addEventListener('click',closeQr);
+qrModal.addEventListener('click',e=>{if(e.target===qrModal) closeQr()});
 
 /* 안내 영상(모션그래픽): 누를 때만 불러옴(약 4.6MB). 닫으면 영상 창을 없애 소리도 멈춤 */
 const VIDEO_SRC='모션그래픽/유전탐정사무소_소개_모션그래픽_영상.html';
@@ -2932,7 +2959,7 @@ function renderIntro(){
     <p class="office-kicker">가계도 분석 기초 학습 · 사람의 유전</p>
     <h1 class="office-title">유전<br>탐정 사무소</h1>
     <p class="office-sub">가계도 속 단서로 의뢰인의 사건을 해결하라</p>
-    <button class="video-btn" type="button" data-act="o-video"><span class="play" aria-hidden="true">▶</span>안내 영상 보기</button>
+    <div class="office-btns"><button class="video-btn" type="button" data-act="o-video"><span class="play" aria-hidden="true">▶</span>안내 영상 보기</button><button class="video-btn qr-btn" type="button" data-act="o-qr"><span class="play" aria-hidden="true">▦</span>QR 코드</button></div>
     <div class="intro-dots" aria-hidden="true">${INTRO.map((_,i)=>`<i class="${i<=introIdx?'on':''}"></i>`).join('')}</div>
   </section>`;
   const last=introIdx===INTRO.length-1;
@@ -2966,7 +2993,7 @@ function renderHome(){
         <div class="id-stat"><span class="nw">해결한 사건 <b>${s.length}</b> / ${total}</span> · <span class="nw">단서 없이 해결 <b>${s.filter(([,v])=>!v.hints).length}</b></span></div>
       </div>
     </div>
-    <button class="video-btn" type="button" data-act="o-video"><span class="play" aria-hidden="true">▶</span>안내 영상 보기</button>
+    <div class="office-btns"><button class="video-btn" type="button" data-act="o-video"><span class="play" aria-hidden="true">▶</span>안내 영상 보기</button><button class="video-btn qr-btn" type="button" data-act="o-qr"><span class="play" aria-hidden="true">▦</span>QR 코드</button></div>
   </section>`;
   showDock(`<button class="btn" data-nav="#/cases">📁 사건 기록실로</button>
     ${nextCase?`<button class="btn sub" data-nav="#/case/${nextCase}">▶ ${pg?`이어서 수사: 사건 ${nextCase} (${['','①','②','③'][pg[1].step]}단계)`:`수사 재개: 사건 ${nextCase}`}</button>`:''}
@@ -3067,6 +3094,7 @@ function officeAct(name,val){
     case 'o-replay': introIdx=0;location.hash='#/intro';break;
     case 'o-notebook': document.getElementById('nbBtn').click();break;
     case 'o-video': openVideo();break;
+    case 'o-qr': openQr();break;
     case 'o-save-card': saveCardImage();break;
     case 'o-pr':{const [g,k]=val.split(':');practiceCfg[g]=k;renderPractice();break;}
     case 'o-pr-go': startPractice();break;
