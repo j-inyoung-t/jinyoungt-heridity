@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-387ouiZ1s6HrroY5Y1t7FKW83js52NPDry44VlV5nek='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-5KQAsbogf8U7RYc2JmqCP85rQN5PzmjuBqRSYMkB78o='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>유전 탐정 사무소</title>
@@ -1190,7 +1190,7 @@ const CASES=[
     id:'2-1', book:2, title:'바뀐 아기?', type:'abo', photo:'blood', trait:{name:'ABO식 혈액형'},
     story:'<mark>저(Ⅰ-1)는 A형, 아내(Ⅰ-2)는 B형인데 첫째(Ⅱ-1)가 O형</mark>이에요. 친척들이 "병원에서 아기가 바뀐 거 아니냐"며 놀려요. 정말 그럴 수 있나요? <mark>저희 부부에게서 O형 아이가 태어날 수 있나요?</mark>',
     sit:['A형 아빠(Ⅰ-1)와 B형 엄마(Ⅰ-2)에게서 <b>O형 첫째(Ⅱ-1)</b>가 태어났어요. 친척들은 아기가 바뀐 거 아니냐고 해요.','이 부부에게서 O형 아이가 태어날 수 있을까?'],
-    intro:'사건부 2는 <b>혈액형</b>이에요! 혈액형은 유전자 A, B, O가 정해요. 가계도에서 부모와 자녀를 비교하면서, 먼저 <b>A, B, O 중 무엇이 우성인지</b> 정리해 봐요.',
+    intro:'사건부 2는 <b>혈액형</b>이에요! 혈액형은 유전자 A, B, O가 정해요. 먼저 가계도에서 <b>노란색 부모</b>와 자녀의 혈액형을 비교해 봐요. 부모에게는 <b>없던 글자</b>가 나타난 자녀가 있어요. 누구일까요?',
     clue:{target:'I-1',warm:{o:'II-1',ab:'II-2'}},
     people:[
       {id:'I-1', sex:'M',genotype:'AO'},
@@ -1219,7 +1219,7 @@ const CASES=[
     id:'2-2', book:2, title:'우리 집은 다 O형', type:'abo', photo:'blood', trait:{name:'ABO식 혈액형'},
     story:'우리 집은 아빠(Ⅱ-2), 엄마(Ⅱ-3), 저(Ⅲ-1)와 동생 둘까지 <mark>모두 O형</mark>이에요. 외가 식구들도 다 O형이고요. 친구가 “너희 집은 다 O형이니까 O가 제일 센 유전자네!”라고 했어요. 그런데 친할아버지(Ⅰ-1)는 A형, 친할머니(Ⅰ-2)는 B형이시래요. <mark>정말 O가 우성인가요?</mark> 동생이 또 태어나면 A형이나 B형일 수도 있나요?',
     sit:['의뢰인 집은 <b>모두 O형</b>인데 친할아버지(Ⅰ-1)는 A형, 친할머니(Ⅰ-2)는 B형이에요. 친구는 “O가 제일 센 유전자”래요.','O가 정말 우성일까? A형이나 B형 동생도 태어날까?'],
-    intro:'친구 말이 맞는지 가리려면 <b>A, B, O의 우열</b>부터 확인해야 해요. 2-1에서 정리한 내용을 떠올리면서, 이 집 가계도로 다시 확인해 봐요.',
+    intro:'친구 말이 맞는지 가리려면 <b>A, B, O의 우열</b>부터 확인해야 해요. 2-1에서처럼 <b>노란색 부모</b>의 자녀 가운데 부모에게는 <b>없던 글자</b>가 나타난 사람을 찾아봐요.',
     clue:{target:'I-1',warm:{o:'II-2',ab:'II-1'}},
     people:[
       {id:'I-1', sex:'M',genotype:'AO'},
@@ -1858,11 +1858,12 @@ function briefOk(){const {ctx,st}=view;if(!st.brief) return;st.brief=false;say(i
 /* 좁은 화면: 상황 확인 뒤 가계도(사진이 펼쳐진 사건은 사진)가 대사창에 가리지 않게 맨 위로 올려 줌 */
 function showPedigree(){
   if(innerWidth>=1000) return;
-  requestAnimationFrame(()=>{const t=document.querySelector('.obs')||document.querySelector('.evidence[open]')||document.querySelector('.pedigree-wrap'), bar=document.querySelector('.topbar');
-    if(t) scrollTo({top:Math.max(0,scrollY+t.getBoundingClientRect().top-(getComputedStyle(bar).position==='static'?0:bar.offsetHeight)-8),behavior:calmNow()?'auto':'smooth'})});
+  /* 대사창 높이만큼 아래 여백이 늘어난 뒤에 올려야 끝까지 올라감 */
+  setTimeout(()=>{const t=document.querySelector('.obs')||document.querySelector('.evidence[open]')||document.querySelector('.pedigree-wrap'), bar=document.querySelector('.topbar');
+    if(t) scrollTo({top:Math.max(0,scrollY+t.getBoundingClientRect().top-(getComputedStyle(bar).position==='static'?0:bar.offsetHeight)-8),behavior:calmNow()?'auto':'smooth'})},80);
 }
-/* ①을 시작하는 단계: 혈액형 우열부터 묻는 사건(clue.warm)은 우열 → O형 → 단서 순서 */
-function firstPhase(c){return c.clue&&c.clue.warm?'dom':'select'}
+/* ①을 시작하는 단계: 혈액형 우열부터 묻는 사건(clue.warm)은 발견 → 우열 → O형 → 단서 순서 */
+function firstPhase(c){return c.clue&&c.clue.warm?'find':'select'}
 function newCaseState(ctx){
   const c=ctx.c, b=briefBase(c);
   if(c.type==='training') return newTrainState(ctx);
@@ -1916,7 +1917,7 @@ function restoreProgress(){
   st.start=Date.now()-Math.min(p.elapsed,864e5);
   st.s1={phase:p.s1.phase,sel:p.s1.sel.filter(has),sentence:esc(p.s1.sentence),
     trio:p.s1.trio&&(p.s1.trio.clue?has(p.s1.trio.clue):p.s1.trio.parents.every(has)&&has(p.s1.trio.child))?p.s1.trio:null};
-  if(st.s1.phase!=='select'&&!st.s1.trio&&!view.ctx.c.recall&&!view.ctx.c.misrecord&&!(['dom','ofix'].includes(st.s1.phase)&&firstPhase(view.ctx.c)==='dom')) st.s1.phase='select';
+  if(st.s1.phase!=='select'&&!st.s1.trio&&!view.ctx.c.recall&&!view.ctx.c.misrecord&&!(['find','dom','ofix'].includes(st.s1.phase)&&firstPhase(view.ctx.c)==='find')) st.s1.phase='select';
   st.geno={};Object.entries(p.geno).forEach(([i,g])=>{if(has(i)) st.geno[i]=g});
   st.active=has(p.active)?p.active:null;
   st.fin={sel:p.fin.sel.filter(has),claims:p.fin.claims};
@@ -1963,7 +1964,8 @@ function renderCase(){
   const selected=new Set(st.step===1&&st.s1.phase==='select'?st.s1.sel:st.step===3&&c.final&&c.final.type==='pick'?st.fin.sel:[]);
   const halo=new Set(st.s1.trio&&st.step===1?(st.s1.trio.clue?[st.s1.trio.clue,...(c.clue?[c.clue.target]:[])]:[...st.s1.trio.parents,st.s1.trio.child]):[]);
   if(c.clue&&st.step===1&&!st.brief){
-    if(st.s1.phase==='ofix') ctx.ids.forEach(i=>{if(ctx.P[i].pheno==='O') halo.add(i)});
+    if(st.s1.phase==='find') warmInfo(ctx).pa.forEach(i=>halo.add(i));
+    else if(st.s1.phase==='ofix') ctx.ids.forEach(i=>{if(ctx.P[i].pheno==='O') halo.add(i)});
     else if(st.s1.phase!=='done'&&st.s1.phase!=='dom') halo.add(c.clue.target);
   }
   (st.focus.mark||[]).forEach(i=>halo.add(i));
@@ -2112,13 +2114,14 @@ function actionsHtml(ctx,st){
     const s=st.s1;
     if(ctx.c.clue&&s.phase!=='done'){
       const T=P[ctx.c.clue.target], warm=ctx.c.clue.warm;
-      if(s.phase==='dom') return `${warmLabel(ctx,0)}<p class="act-note">유전자 A, B, O의 우열 관계로 알맞은 것을 고를 것.</p>
+      if(s.phase==='find') return `${warmLabel(ctx,0)}<p class="act-note">노란색 부모의 자녀 가운데 <b>부모의 혈액형에 없던 글자</b>(A·B·O)가 나타난 사람을 가계도에서 누를 것. 틀려도 점수는 깎이지 않음.</p>`;
+      if(s.phase==='dom') return `${warmLabel(ctx,1)}<p class="act-note">유전자 A, B, O의 우열 관계로 알맞은 것을 고를 것.</p>
         <div class="choice-list">${ABO_DOM.map(o=>`<button class="choice long dom" data-act="s1-dom" data-val="${o.k}" data-key="dom-${o.k}"><b>${o.h}</b><span>${o.t}</span></button>`).join('')}</div>
         <div class="row">${hintBtn(ctx,st)}</div>`;
-      if(s.phase==='ofix') return `${warmLabel(ctx,1)}<p class="act-note">O형인 사람의 유전자형을 고를 것.</p>
+      if(s.phase==='ofix') return `${warmLabel(ctx,2)}<p class="act-note">O형인 사람의 유전자형을 고를 것.</p>
         <div class="choice-grid" style="grid-template-columns:repeat(3,1fr)">${['AO','BO','OO'].map(g=>`<button class="choice geno-text" data-act="s1-o" data-val="${g}" data-key="s1o-${g}">${g}</button>`).join('')}</div>
         <div class="row">${hintBtn(ctx,st)}</div>`;
-      if(s.phase==='select') return `${warm?warmLabel(ctx,2):'<div class="label">① 결정적 단서 찾기</div>'}<p class="act-note">노란색으로 표시된 ${T.label}(${R.phenoName(T.pheno)})의 유전자형을 <b>확정해 주는 인물</b>을 가계도에서 지목할 것.</p>
+      if(s.phase==='select') return `${warm?warmLabel(ctx,3):'<div class="label">① 결정적 단서 찾기</div>'}<p class="act-note">노란색으로 표시된 ${T.label}(${R.phenoName(T.pheno)})의 유전자형을 <b>확정해 주는 인물</b>을 가계도에서 지목할 것.</p>
         <div class="row">${hintBtn(ctx,st)}</div>`;
       const opts=(R.genotypesFor?R.genotypesFor(T.sex):R.genotypes).filter(g=>R.phenoOf(g)===T.pheno);
       return `<div class="label">① 그렇다면 ${T.label}의 유전자형은?</div>
@@ -2166,10 +2169,9 @@ function actionsHtml(ctx,st){
     return `<div class="label">연습 사건 종결 · 연속 해결 ${p.streak||0}건</div>
     <button class="btn" data-act="pr-next" data-key="pr-next">🎲 새 연습 사건 받기</button>
     <div class="row"><button class="btn sub" data-nav="#/practice">🎯 연습장으로</button><button class="btn sub" data-act="restart" data-key="restart">↺ 재수사</button></div>`}
-  const nxt=nextRecommended();
-  return `<div class="label">사건 종결!</div>
-    ${nxt?`<button class="btn" data-nav="#/case/${nxt}">▶ 다음 의뢰: 사건 ${nxt}</button>`:`<button class="btn" data-nav="#/cases">📁 사건 기록실로</button>`}
-    <div class="row">${nxt?'<button class="btn sub" data-nav="#/cases">📁 사건 기록실</button>':''}<button class="btn sub" data-act="restart" data-key="restart">↺ 재수사</button></div>`;
+  return `<div class="label">사건 종결! 다음 사건은 사건부에서 직접 고를 것</div>
+    <button class="btn" data-nav="#/cases" data-key="to-cases">📁 사건부로 돌아가기</button>
+    <div class="row"><button class="btn sub" data-act="restart" data-key="restart">↺ 재수사</button></div>`;
 }
 
 function reportHtml(ctx,st){
@@ -2273,7 +2275,7 @@ function misrecTap(id){
   say((m.no&&m.no[id])||(ok===null?`${josa(L(id),'은','는')} 부모가 가계도에 없어서, 혈액형만 보고 틀렸다고 단정할 수 없어요. 부모와 자녀가 모두 있는 사람부터 따져 봐요.`
     :`${josa(L(id),'은','는')} 부모 ${L(a)}(${nm(a)})·${L(b)}(${nm(b)})에게서 충분히 태어날 수 있는 ${nm(id)}이에요. 다른 사람을 살펴봐요.`));
 }
-/* ① 혈액형 준비 단계: A·B·O의 우열(dom) → O형의 유전자형(ofix) → 결정적 단서(select)
+/* ① 혈액형 준비 단계: A형·B형 부모에게서 나온 O형 발견(find, 점수에 안 들어감) → A·B·O의 우열(dom) → O형의 유전자형(ofix) → 결정적 단서(select)
    warm: {o: O형 자녀, ab: AB형 자녀} — 둘 다 clue.target의 자녀 */
 const ABO_DOM=[
   {k:'o',h:'O > A = B',t:'O가 A와 B에 대해 우성'},
@@ -2284,8 +2286,20 @@ const WARM_HINTS={
     {t:`부모에게 안 보이던 O형이 ${josa(w.L(w.o),'으로','로')} 나타났으니 O는 숨어 있던 <b>열성</b>이에요. ${josa(w.L(w.ab),'은','는')} A와 B가 <b>둘 다</b> 드러난 AB형이에요.`,area:[...w.pa,w.o,w.ab],mark:[w.o,w.ab]}],
   ofix:w=>[{t:'O는 A와 B에 대해 열성이에요. 열성 형질은 열성 유전자가 몇 개 있어야 겉으로 나타날까요?',mark:[w.o]},
     {t:'AO는 A형, BO는 B형으로 나타나요. O형은 O만 <b>두 개</b> 있어야 해요.',mark:[w.o]}]};
-function warmLabel(ctx,n){const T=ctx.P[ctx.c.clue.target];return `<div class="label warm">① ${['우열 정리','O형 확정',`${ctx.rules.phenoName(T.pheno)}(${T.label}) 확정`].map((t,k)=>k===n?`<b>${t}</b>`:t).join(' → ')}</div>`}
+function warmLabel(ctx,n){const T=ctx.P[ctx.c.clue.target];return `<div class="label warm">① ${['발견','우열 정리','O형 확정',`${ctx.rules.phenoName(T.pheno)}(${T.label}) 확정`].map((t,k)=>k===n?`<b>${t}</b>`:t).join(' → ')}</div>`}
 function warmInfo(ctx){const w=ctx.c.clue.warm;return {...w,pa:ctx.P[w.o].parents,L:i=>ctx.P[i].label}}
+function warmFind(id){
+  const {ctx,st}=view, w=warmInfo(ctx), L=w.L, P=ctx.P, [a,b]=w.pa, nm=i=>ctx.rules.phenoName(P[i].pheno);
+  if(id===w.o){
+    st.s1.phase='dom';st.hintLevel[1]=0;st.focus={area:[...w.pa,w.o,w.ab],mark:[w.o]};
+    say(`발견했어요! <b>${josa(nm(a),'과','와')} ${nm(b)} 부모 사이에서 O형</b>이 나왔어요. O는 그동안 어디에 있었을까요? 이걸 단서로 <b>A, B, O의 우열</b>을 골라 봐요.`,'found');showPedigree();return;
+  }
+  st.s1.miss=(st.s1.miss||0)+1;
+  st.focus={area:[...w.pa,w.o,w.ab],mark:st.s1.miss>1?[w.o]:[]};
+  say(w.pa.includes(id)?`${josa(L(id),'은','는')} 부모예요. 두 사람에게서 세로선을 따라 내려가 <b>자녀</b>를 눌러 봐요.`
+    :id===w.ab?`${josa(L(id),'은','는')} AB형! A는 ${L(P[a].pheno==='A'?a:b)}에게, B는 ${L(P[a].pheno==='A'?b:a)}에게 이미 보이던 글자예요. 부모에게 <b>없던 글자</b>가 나타난 자녀를 찾아봐요.`
+    :`${josa(L(id),'은','는')} 노란색 부모의 자녀가 아니에요. <b>${nm(a)} ${L(a)}</b>, <b>${nm(b)} ${L(b)}</b>에게서 세로선으로 이어진 자녀를 봐요.`,'hint');
+}
 function warmDom(k){
   const {ctx,st}=view, w=warmInfo(ctx), L=w.L, [a,b]=w.pa, R=ctx.rules, nm=i=>R.phenoName(ctx.P[i].pheno);
   if(st.s1.phase!=='dom') return;
@@ -2316,7 +2330,7 @@ function s1Geno(g){
   if(g!==ans){markWrong(st,1);say(`음… ${josa(L(T),'과','와')} ${josa(L(id),'은','는')} 부모와 자녀 사이예요. 자녀는 부모에게서 유전자를 <b>하나씩</b> 받아요. ${josa(L(id),'이','가')} ${josa(R.phenoName(P[id].pheno),'이라면','라면')} 어떤 유전자를 주고받았을까요?`);return}
   markRight(st,1);
   const cg=ctx.inf.answer[id];
-  st.s1.sentence=`${ctx.c.clue.warm?'A와 B는 O에 대해 우성이므로 O형의 유전자형은 OO이다. ':''}${josa(L(id),'이','가')} ${R.phenoName(P[id].pheno)}${cg.length===1?'('+cg[0]+')':''}이므로, ${L(T)}의 유전자형은 ${josa(ans,'으로','로')} 확정된다.`;
+  st.s1.sentence=`${ctx.c.clue.warm?'A형과 B형 부모 사이에서 O형이 나왔으므로 A와 B는 O에 대해 우성이고, O형의 유전자형은 OO이다. ':''}${josa(L(id),'이','가')} ${R.phenoName(P[id].pheno)}${cg.length===1?'('+cg[0]+')':''}이므로, ${L(T)}의 유전자형은 ${josa(ans,'으로','로')} 확정된다.`;
   st.s1.phase='done';
   say(`정확해요! 수첩에 적어 둘게요.<q>${st.s1.sentence}</q>이제 가족 모두의 유전자형을 밝혀 봐요!`,'found');
 }
@@ -2635,10 +2649,9 @@ function renderTraining(){
   </section>`;
   let a;
   if(done){
-    const nxt=nextRecommended();
     a=`<div class="label">수습 교육 수료!</div>
-      ${nxt?`<button class="btn" data-nav="#/case/${nxt}">▶ 다음 파일: ${/^\d/.test(nxt)?'사건 ':''}${nxt}</button>`:`<button class="btn" data-nav="#/cases">📁 사건 기록실로</button>`}
-      <div class="row"><button class="btn sub" data-nav="#/cases">📁 사건 기록실</button><button class="btn sub" data-act="restart" data-key="restart">↺ 다시 교육받기</button></div>`;
+      <button class="btn" data-nav="#/cases" data-key="to-cases">📁 사건부로 돌아가기</button>
+      <div class="row"><button class="btn sub" data-act="restart" data-key="restart">↺ 다시 교육받기</button></div>`;
   }else{
     const q=c.questions[st.qi];
     a=q.tap?`<div class="label">✋ 가계도에서 해당 인물을 지목할 것</div>`
@@ -2657,8 +2670,7 @@ function trainJudge(ok,picked){
   if(st.qi>=c.questions.length){
     st.step='done';st.seconds=Math.round((Date.now()-st.start)/1000);
     saveSolved(ctx,st);
-    const nxt=nextRecommended();
-    say(`정답! 이걸로 <b>${c.id} 수료</b>예요. 기호를 읽는 눈이 생겼네요!${nxt?` 다음 파일은 <b>${josa(nxt,'</b>이에요','</b>예요')}.`:''}`,'happy');
+    say(`정답! 이걸로 <b>${c.id} 수료</b>예요. 기호를 읽는 눈이 생겼네요! 사건부로 돌아가서 다음 파일을 직접 골라 봐요.`,'happy');
     return;
   }
   say('정답! 다음 문항이에요. '+c.questions[st.qi].q,'found');
@@ -2678,6 +2690,7 @@ function tapPerson(id){
   if(st.brief) return;
   if(st.step===1&&ctx.c.misrecord&&st.s1.phase!=='done') misrecTap(id);
   else if(st.step===1&&ctx.c.recall&&st.s1.phase!=='done'){say('이번 ①은 가계도를 누르지 않아도 돼요. 아래에서 <b>열성인 형질</b>을 골라요.')}
+  else if(st.step===1&&st.s1.phase==='find') warmFind(id);
   else if(st.step===1&&(st.s1.phase==='dom'||st.s1.phase==='ofix')){say(st.s1.phase==='dom'?'지금은 가계도를 <b>눈으로</b> 비교해요. A, B, O의 우열을 아래에서 골라 봐요.':'O형의 <b>유전자형</b>을 아래에서 골라 봐요.')}
   else if(st.step===1&&ctx.c.clue&&st.s1.phase==='select'){clueTap(id)}
   else if(st.step===1&&st.s1.phase==='select'){
@@ -3000,7 +3013,7 @@ function cleanProgress(p){
   const txt=v=>typeof v==='string'?v.replace(/[<>&"'`]/g,'').slice(0,300):'';
   if(![1,2,3].includes(p.step)) return null;
   const s1=obj(p.s1)?p.s1:{}, q={step:p.step,part:Math.min(num(p.part),5),saved:num(p.saved),elapsed:num(p.elapsed),
-    s1:{phase:['dom','ofix','select','which','done'].includes(s1.phase)?s1.phase:'select',sel:ids(s1.sel),trio:null,sentence:txt(s1.sentence)},
+    s1:{phase:['find','dom','ofix','select','which','done'].includes(s1.phase)?s1.phase:'select',sel:ids(s1.sel),trio:null,sentence:txt(s1.sentence)},
     sentences:Array.isArray(p.sentences)?p.sentences.slice(0,5).map(txt):[],geno:{},active:typeof p.active==='string'&&PID.test(p.active)?p.active:null,
     s2done:!!p.s2done,first:[0,1,2].map(k=>Array.isArray(p.first)&&typeof p.first[k]==='boolean'?p.first[k]:null),
     hintLevel:{1:0,2:0,3:0},hintsUsed:num(p.hintsUsed),wrongs:Math.min(num(p.wrongs),999),fin:{sel:ids(obj(p.fin)&&p.fin.sel),claims:[0,1,2].map(k=>obj(p.fin)&&Array.isArray(p.fin.claims)&&typeof p.fin.claims[k]==='boolean'?p.fin.claims[k]:null)},
@@ -3102,14 +3115,14 @@ function renderHome(){
     </div>
     <div class="office-btns"><button class="video-btn" type="button" data-act="o-video"><span class="play" aria-hidden="true">▶</span>안내 영상 보기</button><button class="video-btn qr-btn" type="button" data-act="o-qr"><span class="play" aria-hidden="true">▦</span>QR 코드</button></div>
   </section>`;
-  showDock(`<button class="btn" data-nav="#/cases">📁 사건 기록실로</button>
+  showDock(`<button class="btn" data-nav="#/cases">📁 사건부로</button>
     ${nextCase?`<button class="btn sub" data-nav="#/case/${nextCase}">▶ ${pg?`이어서 수사: 사건 ${nextCase} (${['','①','②','③'][pg[1].step]}단계)`:`수사 재개: 사건 ${nextCase}`}</button>`:''}
     <div class="row"><button class="btn sub" data-nav="#/notes">🗂 미제 사건 노트${noteList().filter(x=>!x.r.overcome).length?` (${noteList().filter(x=>!x.r.overcome).length})`:''}</button><button class="btn sub" data-nav="#/card">🪪 인증 카드</button></div>
     <div class="row"><button class="btn sub" data-act="o-notebook">📖 탐정 수첩</button><button class="btn sub" data-nav="#/practice">🎯 무한 연습장</button></div>
     <div class="row"><button class="btn sub" data-act="o-replay">👋 첫 브리핑 다시 듣기</button><button class="btn sub" data-nav="#/settings">⚙ 설정</button></div>`);
   officeSay(s.length
     ? `${nameNim()}, 다시 왔군요! 지금까지 사건 <b>${s.length}개</b>를 해결했어요. 오늘도 의뢰가 쌓여 있어요.`
-    : `${nameNim()}, 사무소에 온 걸 환영해요! 첫 의뢰 파일이 책상 위에 있어요. <b>사건 기록실</b>로 가 볼까요?`,'welcome');
+    : `${nameNim()}, 사무소에 온 걸 환영해요! 첫 의뢰 파일이 책상 위에 있어요. <b>사건부</b>로 가 볼까요?`,'welcome');
 }
 
 /* 사건부 목록 */
@@ -3152,8 +3165,8 @@ function rankForecast(){
 }
 function rankRoad(){
   const t=totalScore(), cur=RANKS.indexOf(rankOf());
-  return `<div class="road-box"><div class="rank-road" aria-label="계급 예고">${RANKS.map((r,i)=>`<div class="rr${i<=cur?' on':''}${i===cur?' cur':''}"><img src="${rankBadge(r)}" alt=""><b>${r}</b><small>${i?RANK_AT[i]+'점<br>사건 약 '+Math.ceil(RANK_AT[i]/100)+'개':'0점<br>시작'}</small></div>`).join('<span class="rr-line" aria-hidden="true"></span>')}</div>
-  <p class="rr-note"><span class="nw">지금 <b>${t}점</b> ·</span> <span class="nw">사건 하나를 단서·헛짚음 없이 풀면 100점 ·</span> <span class="nw">🎖 = 이 순서대로 만점이면 승급하는 사건</span></p>
+  return `<div class="road-box"><div class="rank-road" aria-label="계급 예고">${RANKS.map((r,i)=>`<div class="rr${i<=cur?' on':''}${i===cur?' cur':''}"><img src="${rankBadge(r)}" alt=""><b>${r}</b><small>${i?RANK_AT[i]+'점<br>만점 '+Math.ceil(RANK_AT[i]/SCORE.start)+'개':'0점<br>시작'}</small></div>`).join('<span class="rr-line" aria-hidden="true"></span>')}</div>
+  <p class="rr-note"><span class="nw">지금 <b>${t}점</b> ·</span> <span class="nw">사건마다 ${SCORE.start}점에서 시작 ·</span> <span class="nw">틀리면 −${SCORE.wrong}, 단서를 쓰면 −${SCORE.hint} ·</span> <span class="nw">끝까지 풀면 최소 ${SCORE.min}점 ·</span> <span class="nw">다시 풀면 높은 점수가 남음 ·</span> <span class="nw">🎖 = 순서대로 만점이면 승급하는 사건</span></p>
   <p class="lv-legend"><span class="nw">${lvStars('1-1')} 기본</span><span class="nw">${lvStars('1-3')} 보통</span><span class="nw">${lvStars('2-5')} 도전</span><span class="nw lv-tip">시간이 없으면 ★ 기본 사건만 풀어도 사건부마다 핵심은 익힐 수 있음</span></p></div>`;
 }
 function nextRecommended(){
@@ -3178,16 +3191,19 @@ function renderCases(){
           <span class="no">사건 ${k.id} ${lvStars(k.id)}</span>
           ${c&&scored(c)?`<span class="tags">${caseTags(c)}</span>`:''}
           <span class="t">${title}</span>
-          <span class="n">${c?(k.id===rec?'▶ 지금 수사할 사건':note):'접수 대기 중'}</span>
+          <span class="n">${c?(k.id===rec?'▶ 추천 사건':note):'접수 대기 중'}</span>
           ${solved&&recScore(k.id,rec_)?`<span class="sc">${recScore(k.id,rec_)}점</span>`:''}
           ${fc[k.id]?`<span class="rk-flag">🎖 만점이면 <b>${fc[k.id]}</b> 승급</span>`:''}
           ${solved?`<img class="mini-stamp" src="${rec_.best?'images/motion/stamp.svg':'images/motion/stamp-star.svg'}" alt="">`:''}
         </button>`}).join('')}</div>
     </div>`).join('')}
   </section>`;
-  showDock(`${rec?`<button class="btn" data-nav="#/case/${rec}">📂 사건 ${rec} 파일 펼치기</button>`:''}
+  showDock(`<div class="label">📂 수사할 사건 파일을 위에서 직접 고를 것</div>
     <div class="row"><button class="btn sub" data-nav="#/home">🏠 사무실로</button><button class="btn sub" data-act="o-notebook">📖 탐정 수첩</button></div>`);
-  officeSay(`여기가 우리 사무소 사건 기록실이에요. 들어온 의뢰는 접수 번호순으로 철해 뒀어요. 신입은 <b>수습 교육</b> 파일로 감을 익히는 게 정석! 지금 책상 위에 올라온 건 <b>사건 ${rec||'1-1'}</b>이에요.`,'hint');
+  const n=solvedList().length, rn=(/^\d/.test(rec||'')?'사건 ':'')+rec;
+  officeSay(!rec?'모든 사건을 해결했어요! 점수를 더 올리고 싶은 사건이 있으면 다시 눌러서 재수사해 봐요. <b>가장 높은 점수</b>가 남아요.'
+    :n?`지금까지 사건 <b>${n}개</b>를 해결했어요! 다음에는 어떤 사건을 맡을래요? <b>원하는 사건 파일</b>을 눌러 봐요. 고민되면 <b>${rn}</b>부터 추천해요.`
+    :`여기가 우리 사무소 사건부예요. 맡고 싶은 <b>사건 파일</b>을 직접 눌러서 펼쳐요. 처음이라면 <b>${rn}</b>부터 추천해요!`,'hint');
 }
 
 function officeAct(name,val){
@@ -3444,7 +3460,7 @@ function renderNotes(){
       </div>`}).join('')}</div>`
     :`<div class="empty-note">철해 둔 사건 없음. 헛짚은 단계가 생기면 자동으로 철함.</div>`}
   </section>`;
-  showDock(`${open.length?`<button class="btn" data-nav="#/case/${open[0].id}">↺ 사건 ${open[0].id} 재수사</button>`:`<button class="btn" data-nav="#/cases">📁 사건 기록실로</button>`}
+  showDock(`${open.length?`<button class="btn" data-nav="#/case/${open[0].id}">↺ 사건 ${open[0].id} 재수사</button>`:`<button class="btn" data-nav="#/cases">📁 사건부로</button>`}
     <div class="row"><button class="btn sub" data-nav="#/home">🏠 사무실로</button><button class="btn sub" data-act="o-notebook">📖 탐정 수첩</button></div>`);
   officeSay(!L.length?'미제 사건 노트예요. 지금은 깨끗하네요! 틀린다고 부끄러운 게 아니에요. 헛짚은 곳을 다시 보는 게 진짜 탐정의 습관이에요.'
     :open.length?`미제로 남은 사건이 <b>${open.length}건</b> 있어요. 빨간 ✗ 표시가 헛짚은 단계예요. 그 단계를 떠올리면서 다시 수사해 봐요!`
@@ -3484,7 +3500,7 @@ function renderCard(){
     </div>
   </section>`;
   showDock(`<button class="btn" data-act="o-save-card" ${k.solved?'':'disabled'}>🖼 이미지로 저장</button>
-    <div class="row"><button class="btn sub" data-nav="#/home">🏠 사무실로</button><button class="btn sub" data-nav="#/cases">📁 사건 기록실</button></div>`);
+    <div class="row"><button class="btn sub" data-nav="#/home">🏠 사무실로</button><button class="btn sub" data-nav="#/cases">📁 사건부</button></div>`);
   officeSay(k.solved?`${esc(k.name)} 탐정의 인증 카드예요. 현재 등급은 <b>${k.rank}</b>! ${k.books.length?'':'사건부 하나를 통째로 끝내면 카드에 이름이 올라가요.'}`
     :'아직 해결한 사건이 없어서 카드에 적을 기록이 없어요. 사건 하나만 해결해도 발급해 드릴게요!','hint');
 }
