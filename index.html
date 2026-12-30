@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-dd6ktDX7JSnEvhvonG/eHQMcrqbRgDefW89aPBsC+P0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-JZsnCZF835pPAG1o00PCIwu5JyC/yRK12JXNvSf0j70='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>유전 탐정 사무소</title>
@@ -311,6 +311,7 @@ footer{position:fixed;right:10px;bottom:2px;color:#e9dcc8;font-size:12px;opacity
 .evidence figure{margin:0;padding:4px 12px 12px;display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
 .evidence img{width:auto;max-width:min(100%,300px);max-height:240px;height:auto;border:6px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.22);transform:rotate(-1.2deg);background:#fff}
 .evidence.sketch img,.evidence .sketch img{width:min(100%,170px);border:0;box-shadow:none}
+.evidence .pic-btn img{max-height:150px}
 .evidence figcaption{flex:1;min-width:180px;font-size:15px;line-height:1.55}
 .evidence figcaption small{display:block;margin-top:6px;color:var(--ink-soft);font-size:12px}
 .evidence figcaption a{color:inherit}
@@ -529,6 +530,67 @@ body.calm *,body.calm *::before,body.calm *::after{animation:none!important;tran
 .gd-skin .pr-stats span{font-size:15px}
 .gd-skin .letter p{font-size:20px}
 @media (max-width:620px){.gd-skin .letter p{font-size:19px}}
+
+.ask-short{display:none}
+.actions .nw{white-space:nowrap}
+.actions .sub{text-wrap:pretty}
+/* 고른 세 사람 비교 띠 */
+.trio{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:6px;align-items:center;text-align:center}
+.trio i{font-style:normal;font-weight:800;color:#f3d98f}
+.tr-c{display:flex;flex-direction:column;justify-content:center;min-height:46px;padding:3px 4px;border-radius:9px;background:#fffaf0;color:var(--ink);line-height:1.25;word-break:keep-all}
+.tr-c small{font-size:13px;color:var(--ink-soft)}
+.tr-c b{font-size:16px}
+.tr-c.kid{background:#ffe39a}
+.tr-c.empty{background:transparent;border:2px dashed #ffffff99;color:#fff}
+.tr-c.empty small{color:#fff}
+/* 증거 사진 단추 */
+.pic-btn{all:unset;cursor:zoom-in;position:relative;display:block}
+.pic-btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.pic-btn span{position:absolute;right:8px;bottom:10px;padding:1px 8px;border-radius:10px;background:#0f4a48e6;color:#fff;font-size:13px}
+.pic-box{text-align:center}
+.pic-box img{display:block;max-width:100%;max-height:60vh;margin:0 auto 8px;border-radius:6px}
+.pic-box p{margin:0 0 10px;font-size:16px}
+.pic-box small{display:block;margin-top:4px;font-size:12px}
+
+/* 좁은 화면: 사진·가계도·대사·단추를 한 화면에 모음(높이는 phoneFit이 맞춤) */
+@media (max-width:999px){
+  .person .halo{fill:#ffd860;stroke:#c98500;stroke-width:5}
+  .gd-skin .paper.briefing>:is(.evidence,.obs,.pedigree-wrap,.legend,.scroll-hint){display:none!important}
+  #afterDock .report{width:min(100% - 28px,760px);margin:12px auto}
+}
+@media (max-width:620px){
+  .gd-skin .paper.briefing :is(.stepper,.gauge){display:none}
+  .gd-skin .evidence figure:not(.sketch){flex-wrap:nowrap;gap:10px;padding:2px 10px 9px;align-items:center}
+  .gd-skin .evidence summary{padding:5px 10px}
+  .evidence .pic-btn{flex:none}
+  .evidence .pic-btn img{max-width:132px;max-height:96px;border-width:4px}
+  .evidence .pic-btn span{right:5px;bottom:7px;font-size:12px;padding:0 6px}
+  .evidence figcaption{min-width:0}
+  .gd-skin .evidence figcaption{font-size:16px;line-height:1.35}
+  .evidence figcaption small{margin-top:3px;font-size:11px;line-height:1.3}
+  .gd-skin .legend{font-size:15px;gap:2px 16px;padding-top:4px;margin-top:2px}
+  .legend svg{width:22px;height:22px}
+  .gd-skin .paper{padding-bottom:7px}
+  .gd-skin:has(.dock) main:has(.folder){padding-bottom:2px}
+  .gd-skin:has(.folder) .dock{padding-top:12px}
+  .gd-skin:has(.folder) .dock-inner{grid-template-columns:62px minmax(0,1fr);gap:6px}
+  .gd-skin:has(.folder) .speech{padding:14px 11px 8px;border-width:2px}
+  .gd-skin:has(.folder) .speech .name{top:-13px;font-size:13px;padding:1px 11px}
+  .gd-skin:has(.folder) .speech .text{line-height:1.42}
+  .gd-skin:has(.folder) .actions{padding:8px;gap:6px}
+  .gd-skin:has(.folder) .actions .act-note{margin:0;line-height:1.35}
+  .gd-skin:has(.folder) .actions :is(.btn,.choice){min-height:44px}
+  /* 단서 단추 하나뿐인 줄은 제목 줄 오른쪽으로 올려 한 줄을 아낌 */
+  .actions>.row:has(>[data-act="hint"]:only-child){position:absolute;top:6px;right:7px;margin:0}
+  .gd-skin:has(.folder) .actions>.row>[data-act="hint"]:only-child{min-height:36px;padding:0 9px;font-size:15px;line-height:1}
+  .actions>.row>[data-act="hint"]:only-child img{width:18px;height:18px}
+  .actions:has(>.row>[data-act="hint"]:only-child)>.label:first-child{margin-right:106px;min-height:32px;display:flex;flex-wrap:wrap;align-items:center;gap:0 4px}
+  .actions .ask-short{display:inline}
+  .actions .warm{font-size:15px}
+  .actions .warm b{padding-left:7px;padding-right:7px}
+  .actions .hint-w{display:none}
+  .actions .progress,.actions .ask-full,.legend .lg-more{display:none}
+}
 </style>
 </head>
 <body class="gd-skin">
@@ -575,6 +637,7 @@ body.calm *,body.calm *::before,body.calm *::after{animation:none!important;tran
   </div>
   <div class="sr-only" id="speechLive" aria-live="polite"></div>
 </div>
+<div id="afterDock"></div>
 <footer>Copyright © @j_inyoung_t</footer>
 
 <div class="video-back" id="vidModal" hidden role="dialog" aria-modal="true" aria-labelledby="vidTitle">
@@ -590,6 +653,13 @@ body.calm *,body.calm *::before,body.calm *::after{animation:none!important;tran
     <svg class="qr-img" role="img" aria-label="유전 탐정 사무소 주소 QR 코드" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h33v33H0z"/><path stroke="#1d1b18" d="M2 2.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h7M2 3.5h1m5 0h1m1 0h2m1 0h1m2 0h1m2 0h2m3 0h1m5 0h1M2 4.5h1m1 0h3m1 0h1m3 0h1m2 0h1m2 0h1m2 0h1m2 0h1m1 0h3m1 0h1M2 5.5h1m1 0h3m1 0h1m1 0h1m2 0h3m1 0h3m1 0h1m2 0h1m1 0h3m1 0h1M2 6.5h1m1 0h3m1 0h1m2 0h1m3 0h4m2 0h1m2 0h1m1 0h3m1 0h1M2 7.5h1m5 0h1m2 0h3m2 0h1m4 0h1m2 0h1m5 0h1M2 8.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M10 9.5h2m1 0h1m5 0h4M2 10.5h1m1 0h2m1 0h3m4 0h2m2 0h5m1 0h1m2 0h1m1 0h2M2 11.5h2m8 0h4m2 0h1m2 0h6m3 0h1M2 12.5h2m1 0h1m2 0h4m2 0h2m3 0h2m2 0h2m3 0h2M2 13.5h1m1 0h4m1 0h2m2 0h1m3 0h1m3 0h3m2 0h1m3 0h1M5 14.5h2m1 0h3m3 0h1m1 0h1m2 0h1m5 0h1m1 0h2M3 15.5h1m2 0h2m5 0h2m1 0h2m2 0h2m1 0h2m3 0h3M2 16.5h3m1 0h3m1 0h3m2 0h1m2 0h1m2 0h1m1 0h2m1 0h1m1 0h3M3 17.5h3m1 0h1m2 0h1m3 0h1m1 0h3m6 0h1m3 0h1M3 18.5h2m3 0h2m2 0h1m1 0h1m1 0h2m3 0h3m1 0h3m1 0h1M3 19.5h1m1 0h1m3 0h2m2 0h2m1 0h2m1 0h1m2 0h1m2 0h1m1 0h3M2 20.5h1m4 0h2m2 0h1m1 0h7m2 0h1m1 0h3m1 0h1M11 21.5h1m1 0h4m1 0h2m4 0h3m1 0h1M3 22.5h4m1 0h1m1 0h1m4 0h2m1 0h3m1 0h7M10 23.5h2m6 0h1m3 0h1m3 0h5M2 24.5h7m1 0h2m1 0h1m2 0h1m1 0h1m1 0h3m1 0h1m1 0h2m1 0h1M2 25.5h1m5 0h1m1 0h2m1 0h1m1 0h4m2 0h2m3 0h2M2 26.5h1m1 0h3m1 0h1m2 0h1m1 0h1m3 0h1m1 0h1m2 0h5m1 0h1M2 27.5h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h1m1 0h3m2 0h2m1 0h3m2 0h1M2 28.5h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h1m2 0h1m1 0h1m4 0h1m2 0h1m1 0h1M2 29.5h1m5 0h1m2 0h1m1 0h1m2 0h1m4 0h2m4 0h1m1 0h1M2 30.5h7m1 0h1m3 0h2m2 0h1m1 0h7m2 0h1"/></svg>
     <p class="qr-url">jinyoungt-heridity.vercel.app</p>
     <div class="close-row"><button class="btn" type="button" id="qrClose">닫기</button></div>
+  </div>
+</div>
+
+<div class="modal-back" id="picModal" hidden>
+  <div class="modal pic-box" role="dialog" aria-modal="true" aria-label="증거 사진 크게 보기">
+    <img id="picImg" alt=""><p id="picCap"></p>
+    <div class="close-row"><button class="btn" type="button" id="picClose">닫기</button></div>
   </div>
 </div>
 
@@ -893,10 +963,10 @@ function layoutX(ctx){
 }
 
 function drawPedigree(ctx,opt={}){
-  const {SH,ROW,PADX,PADT}=LAY, R=SH/2, P=ctx.P;
+  const {SH,PADX,PADT}=LAY, slim=innerWidth<1000, ROW=slim&&!opt.ctxs?172:LAY.ROW, NY=slim?36:28, R=SH/2, P=ctx.P;
   const x0=layoutX(ctx), xs=Object.values(x0), minX=Math.min(...xs), maxX=Math.max(...xs);
   const X=i=>x0[i]-minX+PADX, top=g=>PADT+(g-1)*ROW;
-  let W=maxX-minX+PADX*2-20, H=PADT+(ctx.gens.length-1)*ROW+SH+64+(opt.ctxs?28:0);
+  let W=maxX-minX+PADX*2-20, H=PADT+(ctx.gens.length-1)*ROW+SH+(slim?70:64)+(opt.ctxs?28:0);
   const sel=opt.selected||new Set(), halo=opt.halo||new Set(), geno=opt.geno||{};
   const shadedKey=ctx.rules.shadedKey(ctx.c);
   let s='';
@@ -947,8 +1017,8 @@ function drawPedigree(ctx,opt={}){
     }else s+=shp(fill,'shape');
     if(letter) s+=`<text class="pin" x="${cx}" y="${t+R+9}">${letter}</text>`;
     if(opt.misrec&&opt.misrec.id===i&&!opt.misrec.shown) s+=`<text class="fix-tag" x="${cx+R+6}" y="${t+4}">정정</text>`;
-    s+=`<text class="pname" x="${cx}" y="${t+SH+28}">${p.who}</text>`;
-    if(geno[i]) s+=`<text class="pgeno" x="${cx}" y="${t+SH+53}">${geno[i].split(' / ').map((g,k)=>`<tspan x="${cx}" dy="${k?27:0}">${g}</tspan>`).join('')}</text>`;
+    s+=`<text class="pname" x="${cx}" y="${t+SH+NY}">${p.who}</text>`;
+    if(geno[i]) s+=`<text class="pgeno" x="${cx}" y="${t+SH+NY+26}">${geno[i].split(' / ').map((g,k)=>`<tspan x="${cx}" dy="${k?27:0}">${g}</tspan>`).join('')}</text>`;
     if(sel.has(i)) s+=`<image href="images/motion/select.svg" x="${cx+R-12}" y="${t-20}" width="34" height="34"/>`;
     s+=`</g>`;
   });
@@ -1851,14 +1921,32 @@ function introText(c){
   const b=briefBase(c);
   return (c.observe&&c.observe.intro)||b.intro||`먼저 가계도에서 <b>부모에게 없던 형질</b>이 나타난 <b>자녀</b>를 찾아 눌러 봐요. 우열을 가릴 첫 단서예요.`;
 }
-function briefOk(){const {ctx,st}=view;if(!st.brief) return;st.brief=false;say(introText(ctx.c),'think','page');showPedigree()}
-/* 좁은 화면: 상황 확인 뒤 가계도(사진이 펼쳐진 사건은 사진)가 대사창에 가리지 않게 맨 위로 올려 줌. only면 사진이 펼쳐져 있어도 가계도로 */
-function showPedigree(only){
-  if(innerWidth>=1000) return;
-  /* 대사창 높이만큼 아래 여백이 늘어난 뒤에 올려야 끝까지 올라감 */
-  setTimeout(()=>{const t=(!only&&(document.querySelector('.obs')||document.querySelector('.evidence[open]')))||document.querySelector('.pedigree-wrap'), bar=document.querySelector('.topbar');
-    if(t) scrollTo({top:Math.max(0,scrollY+t.getBoundingClientRect().top-(getComputedStyle(bar).position==='static'?0:bar.offsetHeight)-8),behavior:calmNow()?'auto':'smooth'})},80);
+function briefOk(){const {ctx,st}=view;if(!st.brief) return;st.brief=false;say(introText(ctx.c),'think','page')}
+/* 좁은 화면: 가계도·유진 대사·답 단추가 한 화면에 들어오게 가계도 높이를 맞추고, 단계가 바뀔 때마다 그 자리로 올려 줌.
+   key가 바뀌면 새 단계. 글자가 너무 작아지지 않게 원래 크기의 FIT_MIN배 아래로는 줄이지 않음 */
+const FIT_MIN=0.46, FIT_MAX=0.86;
+let fitKey='', fitW=innerWidth;
+function phoneFit(key){
+  const moved=key!==fitKey;fitKey=key;
+  if(innerWidth>=1000||!view||view.st.brief) return;
+  const st=view.st, text=document.getElementById('speechText'), pun=st.step===3&&st.pun&&st.pun.open&&document.getElementById('pun');
+  const wrap=document.querySelector('.pedigree-wrap'), svg=wrap&&wrap.querySelector('svg');
+  /* 형질이 처음 나오는 사건의 첫 단계는 펼쳐 둔 증거 사진부터 보여 줌 */
+  const pic=st.step===1&&st.s1&&st.s1.phase===firstPhase(view.ctx.c)&&document.querySelector('.evidence[open][data-ev^="pic"]');
+  const top=document.querySelector('.obs')||pic||wrap;
+  if(!top) return;
+  const now=text.innerHTML;text.style.minHeight='';
+  if(Speech.cur) text.innerHTML=Speech.cur.text;
+  text.style.minHeight=Math.ceil(text.getBoundingClientRect().height)+'px';
+  if(svg&&!pun){
+    const h=svg.getBoundingClientRect().height, rest=document.getElementById('dock').getBoundingClientRect().bottom-top.getBoundingClientRect().top-h;
+    const to=Math.round(Math.min(h,svg.viewBox.baseVal.height*FIT_MAX,Math.max(svg.viewBox.baseVal.height*FIT_MIN,innerHeight-rest-6)));
+    if(to<h){svg.style.height=to+'px';svg.style.minWidth=Math.min(parseFloat(svg.style.minWidth)||0,to*svg.viewBox.baseVal.width/svg.viewBox.baseVal.height)+'px'}
+  }
+  text.innerHTML=now;
+  if(moved&&!pun) setTimeout(()=>{if(top.isConnected) scrollTo({top:Math.max(0,scrollY+top.getBoundingClientRect().top-4),behavior:calmNow()?'auto':'smooth'})},80);
 }
+addEventListener('resize',()=>{if(innerWidth!==fitW){fitW=innerWidth;if(view&&location.hash.startsWith('#/case/')) rerender()}});
 /* ①을 시작하는 단계: 혈액형 우열부터 묻는 사건(clue.warm)은 발견 → 우열 → O형 → 단서 순서 */
 function firstPhase(c){return c.clue&&c.clue.warm?'find':'select'}
 function newCaseState(ctx){
@@ -1965,6 +2053,7 @@ function renderCase(){
     else if(st.s1.phase==='ofix') ctx.ids.forEach(i=>{if(ctx.P[i].pheno==='O') halo.add(i)});
     else if(st.s1.phase!=='done'&&st.s1.phase!=='dom') halo.add(c.clue.target);
   }
+  if(st.step===1&&st.s1.pick) [st.s1.pick.child,...st.s1.pick.pa].forEach(i=>halo.add(i));
   (st.focus.mark||[]).forEach(i=>halo.add(i));
   /* ③에서 묻는 부부: 노랗게 표시하고 둘 사이에 태어날 '다음 아이'를 점선으로 그림 */
   const pq3=view.ctxs?view.ctxs.map(cx=>cx.c.probability):[c.probability];
@@ -1977,7 +2066,7 @@ function renderCase(){
   document.getElementById('app').innerHTML=`
   <section class="folder" aria-label="사건 파일">
     <div class="folder-tab"><img src="images/motion/folder.svg" alt="">${c.practice?'연습 사건':'사건 '+c.id+' '+lvStars(c.id)}</div>
-    <div class="folder-body"><div class="paper">
+    <div class="folder-body"><div class="paper${st.brief?' briefing':''}">
       <div class="case-head">
         <h1 class="case-title">${c.title}</h1>
         ${view.ctxs?stepperCombo(st):stepperHtml(st)}
@@ -1997,7 +2086,12 @@ function renderCase(){
   ${st.step==='done'?reportHtml(ctx,st):''}`;
   document.getElementById('actions').innerHTML=actionsHtml(ctx,st);
   const dock=document.getElementById('dock');dock.hidden=false;
-  playLine(st.line);updateScrollHint();
+  /* 좁은 화면에서 종결: 유진의 마무리 대사와 점수를 먼저, 긴 보고서는 그 아래에 */
+  document.getElementById('afterDock').replaceChildren();
+  if(st.step==='done'&&innerWidth<1000){const rep=document.querySelector('#app .report');if(rep) document.getElementById('afterDock').append(rep)}
+  playLine(st.line);
+  phoneFit([caseIdOf(),st.brief,st.obs&&st.obs.done,st.part,st.step,st.s1.phase,st.s2done].join());
+  updateScrollHint();
 }
 /* 작은 화면에서 가계도가 옆으로 넘칠 때만 안내 한 줄을 보여 준다 */
 function updateScrollHint(){
@@ -2037,7 +2131,7 @@ function obsAnswer(k){
   const {ctx,st}=view, o=ctx.c.observe, R=ctx.rules;
   if(k!==o.answer){say(o.no,'think','wrong');return}
   st.obs.done=true;
-  say(o.ok,'found');showPedigree(true);
+  say(o.ok,'found');
 }
 /* 증거 자료: 형질이 처음 나오는 사건(귓불 1-1, 혀 말기 1-3, 적록 색맹 3-1)은 펼쳐 두고 나머지는 접어 둠.
    학생이 직접 접거나 펴면 그 사건을 푸는 동안 그대로 둠(st.ev) */
@@ -2051,7 +2145,7 @@ function evidenceHtml(c,st){
   const open=evAttr(c,st,'pic');
   if(c.photo){const p=PHOTOS[c.photo];
     return `<details class="evidence"${open}><summary>📎 증거 사진 · ${p.cap.split(':')[0]}</summary>
-      <figure><img src="${p.src}" alt="${p.cap}" loading="lazy"><figcaption>${p.cap}<small>사진: ${p.credit} / <a href="https://commons.wikimedia.org/wiki/File:${p.page}" target="_blank" rel="noopener">위키미디어 공용</a>, ${p.lic}</small></figcaption></figure></details>`}
+      <figure><button type="button" class="pic-btn" data-zoom aria-label="증거 사진 크게 보기"><img src="${p.src}" alt="${p.cap}" loading="lazy"><span aria-hidden="true">🔍 크게</span></button><figcaption>${p.cap}<small>사진: ${p.credit} / <a href="https://commons.wikimedia.org/wiki/File:${p.page}" target="_blank" rel="noopener">위키미디어 공용</a>, ${p.lic}</small></figcaption></figure></details>`}
   if(c.sketch){const k=SKETCHES[c.sketch]||{cap:'탐정 유진의 관찰 기록.'};
     const pic=k.svg?`<img src="images/motion/${c.sketch}.svg" alt="${k.cap}" loading="lazy">`:img(c.sketch,'',k.cap);
     return `<details class="evidence"${open}><summary>✎ 유진의 수첩 스케치${k.sum?' · '+k.sum:''}</summary>
@@ -2073,7 +2167,7 @@ function halfSwatch(side){
 }
 function legendHtml(ctx){
   const c=ctx.c, R=ctx.rules;
-  if(R.type==='abo') return `<div class="legend"><span><span class="abo-key">A</span> 기호 안 글자 = 혈액형 (A형, B형, AB형, O형)</span></div>`;
+  if(R.type==='abo') return `<div class="legend"><span><span class="abo-key">A</span> 기호 안 글자 = 혈액형<span class="lg-more"> (A형, B형, AB형, O형)</span></span></div>`;
   if(R.type==='colorblind') return `<div class="legend"><span>${swatch(false)} 정상</span><span>${swatch(true)} 적록 색맹</span><span class="muted">X′ = 색맹 유전자 (X 염색체에 있음)</span></div>`;
   const shadedRec=c.shaded!=='dominant';
   return `<div class="legend"><span>${swatch(!shadedRec)} ${c.trait.dominant}</span><span>${swatch(shadedRec)} ${c.trait.recessive}</span></div>`;
@@ -2100,7 +2194,7 @@ function swatch(hatched){
 function hintBtn(ctx,st){
   const list=hintList(ctx,st), lv=st.hintLevel[st.step];
   if(list.length&&lv>=list.length) return `<button class="btn sub" data-act="hint" data-key="hint"><img src="images/motion/hint.svg" alt="">마지막 단서 다시 보기</button>`;
-  return `<button class="btn sub" data-act="hint" data-key="hint" ${lv>=list.length?'disabled':''}><img src="images/motion/hint.svg" alt="">단서 요청 ${lv}/${list.length}</button>`;
+  return `<button class="btn sub" data-act="hint" data-key="hint" ${lv>=list.length?'disabled':''}><img src="images/motion/hint.svg" alt=""><span>단서<span class="hint-w"> 요청</span> ${lv}/${list.length}</span></button>`;
 }
 
 function actionsHtml(ctx,st){
@@ -2131,24 +2225,25 @@ function actionsHtml(ctx,st){
       <div class="choice-grid">${R.phenoKeys.map(k=>`<button class="choice" data-act="s1-recall" data-val="${k}" data-key="rc-${k}">${R.phenoName(k)}</button>`).join('')}</div>
       <div class="row">${hintBtn(ctx,st)}</div>`;
     if(s.phase==='select'){
-      return `${findLabel(0)}<p class="act-note">엄마와 아빠 <b>누구에게도 없던 형질</b>이 나타난 자녀를 가계도에서 누를 것.</p>
+      return `${findLabel(0)}<p class="act-note"><b>부모에게 없던 형질</b>이 나타난 자녀를 가계도에서 누를 것.</p>
         <div class="row">${hintBtn(ctx,st)}</div>`;
     }
-    if(s.phase==='which') return `${findLabel(1)}<p class="act-note">부모 속에 숨어 있다가 자녀에게 나타난 형질, 곧 <b>열성 형질</b>을 고를 것.</p>
+    if(s.phase==='pair') return `${findLabel(1)}${trioStrip(ctx,st)}<p class="act-note">찾은 자녀의 <b>부모 두 명</b>을 가계도에서 누를 것. 틀려도 점수는 깎이지 않음.</p>`;
+    if(s.phase==='which') return `${findLabel(2)}${trioStrip(ctx,st)}<p class="act-note">부모 속에 숨어 있던 <b>열성 형질</b>을 고를 것.</p>
       <div class="choice-grid">${R.phenoKeys.map(k=>`<button class="choice" data-act="s1-which" data-val="${k}" data-key="w-${k}">${R.phenoName(k)}</button>`).join('')}</div>
       <div class="row">${hintBtn(ctx,st)}</div>`;
     return `<button class="btn" data-act="to-step" data-val="2" data-key="next">② 유전자형 추론 개시 →</button>`;
   }
   if(st.step===2){
     const done=ctx.ids.filter(i=>st.geno[i]&&st.geno[i].done).length, n=ctx.ids.length;
-    let h=`<div class="label">② 유전자형 추론 · ${done}/${n}명</div><div class="progress"><i style="width:${done/n*100}%"></i></div>`;
+    const cur=st.active&&!st.s2done?st.active:null;
+    let h=`<div class="label">② ${cur?`${done}/${n}명 · <b>${P[cur].who}의 유전자형은?</b>`:`유전자형 추론 · ${done}/${n}명`}</div><div class="progress"><i style="width:${done/n*100}%"></i></div>`;
     if(st.s2done&&view.ctxs&&st.part<view.ctxs.length-1) return h+`<button class="btn" data-act="next-part" data-key="next">다음 형질: ${view.ctxs[st.part+1].c.trait.name} 수사 →</button>`;
     if(st.s2done) return h+`<button class="btn" data-act="to-step" data-val="3" data-key="next">③ ${ctx.c.final?ctx.c.final.title:'확률 계산'}${ctx.c.final?'':' 개시'} →</button>`;
     const a=st.active;
     if(a){
       const gl=R.genotypesFor?R.genotypesFor(P[a].sex):R.genotypes, byPheno=gl.filter(g=>R.phenoOf(g)===P[a].pheno);
-      h+=`<div class="label">${P[a].who}의 유전자형은?</div>
-        <div class="choice-grid" style="grid-template-columns:repeat(${Math.min(gl.length,3)},1fr)">${gl.map(g=>`<button class="choice geno-text" data-act="geno" data-val="${g}" data-key="g-${g}">${g}</button>`).join('')}
+      h+=`<div class="choice-grid" style="grid-template-columns:repeat(${Math.min(gl.length,3)},1fr)">${gl.map(g=>`<button class="choice geno-text" data-act="geno" data-val="${g}" data-key="g-${g}">${g}</button>`).join('')}
         <button class="choice unk" data-act="geno" data-val="?" data-key="g-unk">확정할 수 없음${byPheno.length>1?' ('+genoText(byPheno)+')':''}</button></div>`;
     }else h+=`<div class="label">가계도에서 조사할 인물을 지목할 것.</div>`;
     return h+`<div class="row">${hintBtn(ctx,st)}</div>`;
@@ -2210,16 +2305,31 @@ function reportCombo(st){
 }
 
 /* ---------- ① 우성·열성 가려내기: 형질이 같은 부모 + 형질이 다른 자녀 찾기 ---------- */
-/* ① 우열 가리기: 부모 둘 다에게 없던 형질이 나타난 자녀를 찾고(발견) 어느 쪽이 열성인지 고름(우열 정리) */
+/* ① 우열 가리기: 부모 둘 다에게 없던 형질이 나타난 자녀를 찾고(발견) 그 부모 두 명을 확인한 뒤 어느 쪽이 열성인지 고름(우열 정리) */
 function findTap(id){
   const {ctx,st}=view, P=ctx.P, R=ctx.rules, L=i=>P[i].label, nm=i=>R.phenoName(P[i].pheno), pa=P[id].parents;
   if(!pa){say(`${josa(L(id),'은','는')} 부모가 가계도에 없어서 비교할 수 없어요. <b>부모와 세로선으로 이어진 자녀</b>를 눌러 봐요.`,'hint');return}
   const [a,b]=pa;
   if(P[a].pheno!==P[b].pheno){markWrong(st,1);say(`${josa(L(id),'은','는')} ${josa(nm(id),'이에요','예요')}. 그런데 부모 ${L(a)}(${nm(a)})·${L(b)}(${nm(b)}) 중 한 명에게 <b>이미 있던 형질</b>이에요. 부모 <b>둘 다에게 없던</b> 형질이 나타난 자녀를 찾아봐요.`);return}
   if(P[id].pheno===P[a].pheno){markWrong(st,1);say(`${josa(L(id),'은','는')} 부모와 똑같이 ${josa(nm(id),'이에요','예요')}. 부모에게 <b>없던 형질</b>이 나타난 자녀를 찾아봐요.`);return}
-  st.s1.trio={parents:[a,b].sort((x,y)=>P[x].num-P[y].num),child:id};st.s1.phase='which';
-  const [p,q]=st.s1.trio.parents;
-  say(`발견했어요! ${josa(L(p),'과','와')} ${josa(L(q),'은','는')} 둘 다 ${nm(p)}인데, 자녀 ${L(id)}에게 <b>부모에게 없던 ${josa(nm(id),'이','가')}</b> 나타났어요. 이 형질은 그동안 어디에 있었을까요? 그렇다면 <b>어떤 형질이 열성</b>일까요?`,'found');showPedigree(true);
+  st.s1.pick={child:id,pa:[]};st.s1.phase='pair';
+  say(`발견했어요! ${L(id)}에게 <b>${josa(nm(id),'이','가')}</b> 나타났어요. 그럼 <b>부모 두 명</b>은 누구일까요? ${L(id)}에서 세로선을 따라 올라가 눌러 봐요.`,'found');
+}
+/* 부모 확인: 찾은 자녀의 부모 두 명을 눌러 세 사람을 나란히 비교함. 길 찾기 연습이라 점수는 깎지 않음 */
+function pairTap(id){
+  const {ctx,st}=view, s=st.s1, P=ctx.P, R=ctx.rules, L=i=>P[i].label, nm=i=>R.phenoName(P[i].pheno), k=s.pick, pa=P[k.child].parents;
+  if(k.pa.includes(id)){say(`${josa(L(id),'은','는')} 이미 골랐어요. ${L(k.child)}의 <b>나머지 부모 한 명</b>을 눌러 봐요.`,'hint');return}
+  if(!pa.includes(id)){say(`${josa(L(id),'은','는')} ${id===k.child?'방금 찾은 자녀예요':L(k.child)+'의 부모가 아니에요'}. ${L(k.child)}에서 <b>세로선을 따라 올라가면</b> 가로선으로 이어진 부부가 있어요.`,'hint');return}
+  k.pa.push(id);
+  if(k.pa.length<2){say(`맞아요! ${josa(L(id),'은','는')} ${josa(nm(id),'이에요','예요')}. 이제 <b>나머지 부모 한 명</b>을 눌러 봐요.`,'found');return}
+  s.trio={parents:[...k.pa].sort((x,y)=>P[x].num-P[y].num),child:k.child};s.pick=null;s.phase='which';
+  say(`세 사람이 모였어요! 부모는 <b>둘 다 ${nm(pa[0])}</b>인데 자녀만 <b>${josa(nm(k.child),'이에요','예요')}</b>. ${josa(nm(k.child),'은','는')} 그동안 어디에 있었을까요? <b>어떤 형질이 열성</b>일까요?`,'found');
+}
+/* 고른 세 사람의 형질을 나란히 보여 주는 띠: 부모 + 부모 → 자녀 */
+function trioStrip(ctx,st){
+  const s=st.s1, t=s.trio||{parents:[],child:null}, pa=s.trio?t.parents:s.pick?s.pick.pa:[], ch=s.trio?t.child:s.pick?s.pick.child:null;
+  const cell=(i,h)=>i?`<span class="tr-c${h==='자녀'?' kid':''}"><small>${h} ${ctx.P[i].label}</small><b>${ctx.rules.phenoName(ctx.P[i].pheno)}</b></span>`:`<span class="tr-c empty"><small>${h}</small><b>?</b></span>`;
+  return `<div class="trio">${cell(pa[0],'부모')}<i>+</i>${cell(pa[1],'부모')}<i>→</i>${cell(ch,'자녀')}</div>`;
 }
 function s1Which(k){
   const {ctx,st}=view, s=st.s1, P=ctx.P, t=s.trio, R=ctx.rules;
@@ -2277,15 +2387,15 @@ const WARM_HINTS={
     {t:`부모에게 안 보이던 O형이 ${josa(w.L(w.o),'으로','로')} 나타났으니 O는 숨어 있던 <b>열성</b>이에요. ${josa(w.L(w.ab),'은','는')} A와 B가 <b>둘 다</b> 드러난 AB형이에요.`,area:[...w.pa,w.o,w.ab],mark:[w.o,w.ab]}],
   ofix:w=>[{t:'O는 A와 B에 대해 열성이에요. 열성 형질은 열성 유전자가 몇 개 있어야 겉으로 나타날까요?',mark:[w.o]},
     {t:'AO는 A형, BO는 B형으로 나타나요. O형은 O만 <b>두 개</b> 있어야 해요.',mark:[w.o]}]};
-function chipLabel(a,n){return `<div class="label warm">① ${a.map((t,k)=>k===n?`<b>${t}</b>`:t).join(' → ')}</div>`}
-function findLabel(n){return chipLabel(['발견','우열 정리'],n)}
+function chipLabel(a,n){return `<div class="label warm">① ${a.map((t,k)=>`<span class="nw">${k?'→ ':''}${k===n?`<b>${t}</b>`:t}</span>`).join(' ')}</div>`}
+function findLabel(n){return chipLabel(['발견','부모 확인','우열 정리'],n)}
 function warmLabel(ctx,n){const T=ctx.P[ctx.c.clue.target];return chipLabel(['발견','우열 정리','O형 확정',`${ctx.rules.phenoName(T.pheno)}(${T.label}) 확정`],n)}
 function warmInfo(ctx){const w=ctx.c.clue.warm;return {...w,pa:ctx.P[w.o].parents,L:i=>ctx.P[i].label}}
 function warmFind(id){
   const {ctx,st}=view, w=warmInfo(ctx), L=w.L, P=ctx.P, [a,b]=w.pa, nm=i=>ctx.rules.phenoName(P[i].pheno);
   if(id===w.o){
     st.s1.phase='dom';st.hintLevel[1]=0;st.focus={area:[...w.pa,w.o,w.ab],mark:[w.o]};
-    say(`발견했어요! <b>${josa(nm(a),'과','와')} ${nm(b)} 부모 사이에서 O형</b>이 나왔어요. O는 그동안 어디에 있었을까요? 이걸 단서로 <b>A, B, O의 우열</b>을 골라 봐요.`,'found');showPedigree(true);return;
+    say(`발견했어요! <b>${josa(nm(a),'과','와')} ${nm(b)} 부모 사이에서 O형</b>이 나왔어요. O는 그동안 어디에 있었을까요? 이걸 단서로 <b>A, B, O의 우열</b>을 골라 봐요.`,'found');return;
   }
   st.s1.miss=(st.s1.miss||0)+1;
   st.focus={area:[...w.pa,w.o,w.ab],mark:st.s1.miss>1?[w.o]:[]};
@@ -2501,16 +2611,17 @@ function finalLine(ctx){
 }
 function finalActions(ctx,st){
   const f=ctx.c.final, P=ctx.P;
+  const ask=`<div class="label">③ ${st.line&&st.line.text.includes(f.question)?`<span class="ask-full">${f.question}</span><span class="ask-short">알맞은 답을 고를 것</span>`:f.question}</div>`;
   if(f.type==='claims'){const v=st.fin.claims||[];
-    return `<div class="label">③ ${f.question}</div>
+    return `${ask}
     <div class="claims">${f.claims.map((cl,k)=>`<div class="claim"><p><b class="claim-k">${'ㄱㄴㄷ'[k]}</b><span class="claim-who">${cl.who}</span> ${cl.t}</p>
       <div class="claim-btns"><button class="choice sm${v[k]===true?' on':''}" data-act="fin-claim" data-val="${k}:1" data-key="cl-${k}-1" aria-pressed="${v[k]===true}">⭕ 맞음</button><button class="choice sm${v[k]===false?' on':''}" data-act="fin-claim" data-val="${k}:0" data-key="cl-${k}-0" aria-pressed="${v[k]===false}">❌ 틀림</button></div></div>`).join('')}</div>
     <div class="row"><button class="btn" data-act="fin-claims" data-key="fin-claims" ${f.claims.every((_,k)=>typeof v[k]==='boolean')?'':'disabled'}>⚖️ 판정 제출</button>${hintBtn(ctx,st)}</div>`;}
-  if(f.type==='choice') return `<div class="label">③ ${f.question}</div>
+  if(f.type==='choice') return `${ask}
     <div class="choice-list">${f.options.map((o,k)=>`<button class="choice long" data-act="fin" data-val="${k}" data-key="fin-${k}">${'①②③④⑤'[k]} ${o.t}</button>`).join('')}</div>
     <div class="row">${hintBtn(ctx,st)}</div>`;
   const sel=st.fin.sel;
-  return `<div class="label">③ ${f.question}</div>
+  return `${ask}
     <div class="pick-sel">지목: ${sel.length?sel.map(i=>P[i].label).join(', '):'없음 (가계도에서 사람을 누를 것)'}</div>
     <div class="row"><button class="btn" data-act="fin-pick" data-key="fin-pick" ${sel.length?'':'disabled'}>🔍 이 사람들을 지목</button>${hintBtn(ctx,st)}</div>`;
 }
@@ -2652,7 +2763,7 @@ function renderTraining(){
   }
   document.getElementById('actions').innerHTML=a;
   document.getElementById('dock').hidden=false;
-  playLine(st.line);updateScrollHint();
+  playLine(st.line);phoneFit([c.id,st.qi===0?0:1,st.step].join());updateScrollHint();
 }
 function trainJudge(ok,picked){
   const {ctx,st}=view, c=ctx.c, q=c.questions[st.qi];
@@ -2687,6 +2798,7 @@ function tapPerson(id){
   else if(st.step===1&&(st.s1.phase==='dom'||st.s1.phase==='ofix')){say(st.s1.phase==='dom'?'지금은 가계도를 <b>눈으로</b> 비교해요. A, B, O의 우열을 아래에서 골라 봐요.':'O형의 <b>유전자형</b>을 아래에서 골라 봐요.')}
   else if(st.step===1&&ctx.c.clue&&st.s1.phase==='select'){clueTap(id)}
   else if(st.step===1&&st.s1.phase==='select') findTap(id);
+  else if(st.step===1&&st.s1.phase==='pair') pairTap(id);
   else if(st.step===2) pickPerson(id);
   else if(st.step===3&&ctx.c.final&&ctx.c.final.type==='pick') finPickTap(id);
   rerender();
@@ -2762,7 +2874,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 document.addEventListener('keydown',e=>{
   const p=e.target.closest&&e.target.closest('.person');
   if(p&&view&&(e.key==='Enter'||e.key===' ')){e.preventDefault();tapPerson(p.dataset.id)}
-  if(e.key==='Escape'){closeNotebook();closeVideo();closeQr()}
+  if(e.key==='Escape'){closeNotebook();closeVideo();closeQr();closePic()}
 });
 /* 대사창 높이만큼 아래 여백 확보 */
 new ResizeObserver(()=>{const t=document.querySelector('.topbar');if(t) document.documentElement.style.setProperty('--top-h',Math.round(t.getBoundingClientRect().bottom)+'px')}).observe(document.querySelector('.topbar'));
@@ -2782,6 +2894,19 @@ function openQr(){if(!qrModal.hidden) return;qrFrom=document.activeElement;SFX.p
 function closeQr(){if(qrModal.hidden) return;qrModal.hidden=true;if(qrFrom&&qrFrom.isConnected) qrFrom.focus();qrFrom=null}
 document.getElementById('qrClose').addEventListener('click',closeQr);
 qrModal.addEventListener('click',e=>{if(e.target===qrModal) closeQr()});
+
+/* 증거 사진 크게 보기 */
+const picModal=document.getElementById('picModal');
+let picFrom=null;
+function closePic(){if(picModal.hidden) return;picModal.hidden=true;if(picFrom&&picFrom.isConnected) picFrom.focus();picFrom=null}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-zoom]');if(!b) return;
+  const im=b.querySelector('img'), out=document.getElementById('picImg');
+  picFrom=b;out.src=im.src;out.alt=im.alt;document.getElementById('picCap').innerHTML=b.parentNode.querySelector('figcaption').innerHTML;
+  SFX.play('page');picModal.hidden=false;document.getElementById('picClose').focus();
+});
+document.getElementById('picClose').addEventListener('click',closePic);
+picModal.addEventListener('click',e=>{if(e.target===picModal) closePic()});
 
 /* 안내 영상(모션그래픽): 누를 때만 불러옴(약 4.6MB). 닫으면 영상 창을 없애 소리도 멈춤 */
 const VIDEO_SRC='모션그래픽/유전탐정사무소_소개_모션그래픽_영상.html';
@@ -3687,6 +3812,7 @@ function syncRankIcon(){
 // 사건 풀이·설정 등 다른 화면에서 새로 고침한 경우는 그 화면을 유지함
 let firstRoute=true;
 function route(){
+  document.getElementById('afterDock').replaceChildren();document.getElementById('speechText').style.minHeight='';
   syncRankIcon();
   const h=location.hash;
   if(firstRoute){firstRoute=false;if(/^(#\/?)?$|^#\/(home|cases)$/.test(h)){introIdx=0;location.replace('#/intro');return}}
