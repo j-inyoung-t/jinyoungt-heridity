@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-lK/6mVw6qP3dy/PQJec6ADTgsH9YfX12FGPI0mAUClA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-6r+3p68KmiZQ9QjRR2GivCtIqzQZC3tL0DxHJ08pedY='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>유전 탐정 사무소</title>
@@ -377,6 +377,8 @@ button.pc:hover{background:#fff3cf}
 .office-btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .office-btns .video-btn{align-self:auto}
 .qr-btn .play{font-size:16px;padding-left:0}
+@media (max-width:620px){.intro .office-btns{gap:6px;flex-wrap:nowrap}.intro .video-btn{padding:8px 10px;gap:6px;font-size:16px;white-space:nowrap}.intro .video-btn .play{width:20px;height:20px;font-size:10px}.intro .qr-btn .play{font-size:13px}.intro .v-more{display:none}}
+@media (max-width:374px){.intro .office-btns{gap:4px}.intro .video-btn{padding:8px 7px;gap:4px;font-size:15px}}
 .qr-box{max-width:520px;text-align:center}
 .qr-box h2{margin-bottom:4px}
 .qr-img{display:block;width:max(150px,min(calc(100vw - 80px),400px,calc(100vh - 300px)));height:auto;margin:8px auto;border:1px solid #d8c9ab;border-radius:8px}
@@ -386,6 +388,7 @@ button.pc:hover{background:#fff3cf}
 .qr-box .close-row{text-align:center;margin-top:10px}
 .qr-box{padding:18px 22px}
 .video-btn:hover{background:rgba(227,184,102,.25)}
+.video-btn .v-more{margin-left:-8px}
 .video-btn .play{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--gold);color:#1d1b18;font-size:12px;padding-left:2px}
 .video-back{position:fixed;inset:0;z-index:60;background:rgba(8,5,2,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:10px}
 .video-back[hidden]{display:none}
@@ -641,7 +644,7 @@ body.calm *,body.calm *::before,body.calm *::after{animation:none!important;tran
     <span class="me-bar" aria-hidden="true"><span id="meBar"></span></span>
   </a>
   <nav class="top-nav">
-  <button class="nb-btn bgm-btn" id="bgmBtn" type="button" aria-pressed="false" title="배경 음악 켜기/끄기">
+  <button class="nb-btn bgm-btn music-tgl" id="bgmBtn" type="button" aria-pressed="false" title="배경 음악 켜기/끄기">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path class="bgm-x" d="M3 3l18 18"/></svg>
     <span class="sr-only">배경 음악</span>
   </button>
@@ -3002,7 +3005,7 @@ function closeVideo(){
   if(vidModal.hidden) return;
   vidModal.hidden=true;
   document.getElementById('vidFrame').replaceChildren();
-  if(vidBgm&&settings().bgm) BGM.play();
+  if(vidBgm&&settings().music) BGM.play();
   if(vidFrom&&vidFrom.isConnected) vidFrom.focus({preventScroll:true});
 }
 document.getElementById('vidClose').addEventListener('click',closeVideo);
@@ -3169,7 +3172,7 @@ function cleanStore(d){
   const o={version:2,detectiveName:typeof d.detectiveName==='string'?d.detectiveName.slice(0,12):'',cases:{},
     practice:{solved:0,bestStreak:0,streak:0},wrongNote:[],progress:{}};
   if(obj(d.practice)) for(const k of ['solved','bestStreak','streak']) o.practice[k]=num(d.practice[k]);
-  if(obj(d.settings)){o.settings={};for(const k of ['typing','calm','bgm','sfx']) if(typeof d.settings[k]==='boolean') o.settings[k]=d.settings[k]}
+  if(obj(d.settings)){o.settings={};for(const k of ['typing','calm','music','sfx']) if(typeof d.settings[k]==='boolean') o.settings[k]=d.settings[k]}
   if(obj(d.cases)) for(const [id,r] of Object.entries(d.cases)){
     if(!ID.test(id)||!obj(r)||r.status!=='solved') continue;
     o.cases[id]={status:'solved',firstTry:Array.isArray(r.firstTry)?r.firstTry.slice(0,10).map(Boolean):[],
@@ -3258,7 +3261,7 @@ function renderIntro(){
     <p class="office-kicker">가계도 분석 기초 학습 · 사람의 유전</p>
     <h1 class="office-title">유전<br>탐정 사무소</h1>
     <p class="office-sub">가계도 속 단서로 의뢰인의 사건을 해결하라</p>
-    <div class="office-btns"><button class="video-btn" type="button" data-act="o-video"><span class="play" aria-hidden="true">▶</span>안내 영상 보기</button><button class="video-btn qr-btn" type="button" data-act="o-qr"><span class="play" aria-hidden="true">▦</span>QR 코드</button></div>
+    <div class="office-btns"><button class="video-btn" type="button" data-act="o-video"><span class="play" aria-hidden="true">▶</span>안내 영상<span class="v-more">&nbsp;보기</span></button><button class="video-btn qr-btn" type="button" data-act="o-qr"><span class="play" aria-hidden="true">▦</span>QR 코드</button><button class="video-btn qr-btn music-tgl" type="button"><span class="play" aria-hidden="true">♪</span><span id="introMusic">음악 ${BGM.a&&!BGM.a.paused?'끄기':'켜기'}</span></button></div>
     <div class="intro-dots" aria-hidden="true">${INTRO.map((_,i)=>`<i class="${i<=introIdx?'on':''}"></i>`).join('')}</div>
   </section>`;
   const last=introIdx===INTRO.length-1;
@@ -3755,7 +3758,7 @@ function renderSettings(){
   <section class="casebook">
     <h1 class="page-title">사무소 설정</h1>
     <div class="set-list">
-      <label class="set-row"><span><b>배경 음악</b><small>사무소 배경 음악 재생. 화면 위쪽 ♪ 버튼으로도 켜고 끌 수 있음.</small></span><input type="checkbox" data-set="bgm" ${S.bgm?'checked':''}></label>
+      <label class="set-row"><span><b>배경 음악</b><small>사무소 배경 음악 재생. 처음에는 꺼져 있음. 화면 위쪽 ♪ 버튼으로도 켜고 끌 수 있음.</small></span><input type="checkbox" data-set="music" ${S.music?'checked':''}></label>
       <label class="set-row"><span><b>효과음</b><small>정답·오답·힌트·사건 해결 도장 등 짧은 소리. 화면 위쪽 스피커 버튼으로도 켜고 끌 수 있음.</small></span><input type="checkbox" data-set="sfx" ${S.sfx?'checked':''}></label>
       <label class="set-row"><span><b>글자 다다닥 연출</b><small>유진의 대사를 한 글자씩 표시. 끄면 한 번에 표시.</small></span><input type="checkbox" data-set="typing" ${S.typing?'checked':''}></label>
       <label class="set-row"><span><b>움직임 줄이기</b><small>반짝이는 동그라미, 캐릭터 움직임 등 애니메이션 정지.</small></span><input type="checkbox" data-set="calm" ${S.calm?'checked':''}></label>
@@ -3776,7 +3779,7 @@ function renderSettings(){
   showDock(`<button class="btn" data-nav="#/home">🏠 사무실로</button>`);
   officeSay(resetArmed?'잠깐! 정말 모든 기록을 지울까요? 지우면 <b>되돌릴 수 없어요</b>.':'사무소 설정이에요. 공용 태블릿이라면 수업이 끝나고 <b>기록 초기화</b>를 해 두면 좋아요.',resetArmed?'think':'hint');
 }
-function settings(){return {typing:true,calm:false,bgm:true,sfx:true,...(Store.data.settings||{})}}
+function settings(){return {typing:true,calm:false,music:false,sfx:true,...(Store.data.settings||{})}}
 function applySettings(){document.body.classList.toggle('calm',settings().calm);BGM.sync();SFX.sync()}
 /* 효과음: 파일 없이 Web Audio로 짧은 소리를 합성. 설정 sfx가 꺼져 있으면 아무것도 하지 않음.
    tap 버튼·인물 누름 / right 정답·단서 발견 / wrong 오답 / hint 힌트 / page 수첩·종이
@@ -3829,37 +3832,40 @@ document.addEventListener('click',e=>{
     return;
   }
   const t=e.target.closest('button,.person,a[href],summary');
-  if(t&&!t.disabled&&!t.closest('#bgmBtn')&&!t.closest('#nbBtn')) SFX.play('tap');
+  if(t&&!t.disabled&&!t.closest('.music-tgl')&&!t.closest('#nbBtn')) SFX.play('tap');
 },true);
+/* 음악은 기본 끔. 예전 기록의 bgm(기본 켬)은 읽지 않고 music만 씀 */
 /* 배경 음악: 브라우저가 소리 자동 재생을 막으므로 첫 터치·클릭 때 시작.
    휴대폰·패드는 손가락을 댈 때(pointerdown)가 아니라 뗄 때(pointerup·click) 허락하므로, 켜질 때까지 누를 때마다 다시 시도함 */
 const BGM={a:null,
   el(){if(!this.a){this.a=new Audio('bgm.mp3');this.a.loop=true;this.a.volume=.3;this.a.preload='none';
     ['play','pause'].forEach(k=>this.a.addEventListener(k,()=>this.sync()))}return this.a},
-  sync(){const on=settings().bgm,b=document.getElementById('bgmBtn');
-    if(b) b.setAttribute('aria-pressed',on&&this.a&&!this.a.paused?'true':'false');
+  sync(){const on=settings().music,b=document.getElementById('bgmBtn');
+    const now=on&&this.a&&!this.a.paused, o=document.getElementById('introMusic');
+    if(b) b.setAttribute('aria-pressed',now?'true':'false');
+    if(o) o.textContent=now?'음악 끄기':'음악 켜기';
     if(!on&&this.a) this.a.pause();},
   play(){const a=this.el();a.play().then(()=>this.sync()).catch(()=>{if(a.error&&this.a===a) this.a=null;this.sync()})},
   /* 켜 두었는데 멈춰 있으면 다시 틂(안내 영상을 보는 동안은 빼고) */
-  wake(){if(settings().bgm&&(!this.a||this.a.paused)&&document.getElementById('vidModal').hidden) this.play()},
+  wake(){if(settings().music&&(!this.a||this.a.paused)&&document.getElementById('vidModal').hidden) this.play()},
 };
 ['pointerdown','pointerup','click','keydown'].forEach(k=>document.addEventListener(k,e=>{
-  if(e.target.closest&&e.target.closest('#bgmBtn')) return;
+  if(e.target.closest&&e.target.closest('.music-tgl')) return;
   BGM.wake();
 },true));
 /* 다른 앱에 다녀오거나 화면을 껐다 켜서 멈춘 음악 이어 틀기 */
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&BGM.a) BGM.wake()});
 document.addEventListener('click',e=>{
-  if(!e.target.closest||!e.target.closest('#bgmBtn')) return;
+  if(!e.target.closest||!e.target.closest('.music-tgl')) return;
   const playing=BGM.a&&!BGM.a.paused;
-  Store.data.settings={...settings(),bgm:!playing};Store.save();
+  Store.data.settings={...settings(),music:!playing};Store.save();
   if(playing){BGM.a.pause();BGM.sync()} else BGM.play();
-  const cb=document.querySelector('input[data-set="bgm"]');if(cb) cb.checked=!playing;
+  const cb=document.querySelector('input[data-set="music"]');if(cb) cb.checked=!playing;
 });
 document.addEventListener('change',e=>{
   const k=e.target.dataset&&e.target.dataset.set;if(!k) return;
   Store.data.settings={...settings(),[k]:e.target.checked};Store.save();applySettings();
-  if(k==='bgm'&&e.target.checked) BGM.play();
+  if(k==='music'&&e.target.checked) BGM.play();
   if(k==='sfx'&&e.target.checked) SFX.play('right');
 });
 applySettings();
