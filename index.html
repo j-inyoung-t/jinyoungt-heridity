@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-kdYSaq+16ns9Z7+b/hJnjRVeO/87iIpJTBidnzIPekw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-lK/6mVw6qP3dy/PQJec6ADTgsH9YfX12FGPI0mAUClA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>유전 탐정 사무소</title>
@@ -534,6 +534,8 @@ body.calm *,body.calm *::before,body.calm *::after{animation:none!important;tran
 .ask-short{display:none}
 .actions .nw{white-space:nowrap}
 .actions .sub{text-wrap:pretty}
+/* 틀렸을 때 대사 맨 앞 */
+.gd-skin .speech .text .miss{display:block;color:#b3261e;font-size:1.15em;line-height:1.35}
 /* 고른 세 사람 비교 띠 */
 .trio{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:6px;align-items:center;text-align:center}
 .trio i{font-style:normal;font-weight:800;color:#f3d98f}
@@ -562,6 +564,8 @@ body.calm *,body.calm *::before,body.calm *::after{animation:none!important;tran
   .gd-skin .paper.briefing :is(.stepper,.gauge){display:none}
   .gd-skin .evidence figure:not(.sketch){flex-wrap:nowrap;gap:10px;padding:2px 10px 9px;align-items:center}
   .gd-skin .evidence summary{padding:5px 10px}
+  .gd-skin .evidence figure.sketch img{width:42%}
+  .gd-skin .evidence figure .obs-sketch{flex:none;width:52%;max-width:240px;margin:0;border-width:3px}
   .evidence .pic-btn{flex:none}
   .evidence .pic-btn img{max-width:132px;max-height:96px;border-width:4px}
   .evidence .pic-btn span{right:5px;bottom:7px;font-size:12px;padding:0 6px}
@@ -610,6 +614,7 @@ body.calm *,body.calm *::before,body.calm *::after{animation:none!important;tran
 .gd-skin:has(.folder) .dock.tight .dock-inner{grid-template-columns:minmax(0,1fr);gap:5px;overflow:visible}
 .gd-skin:has(.folder) .dock.tight .speech{min-height:0;padding:13px 12px 7px}
 .gd-skin:has(.folder) .dock.tight .speech .text{font-size:16px;line-height:1.4}
+.gd-skin .dock.tight .speech .text .miss{display:inline;font-size:1.05em;margin-right:6px}
 .gd-skin:has(.folder) .dock.tight .actions{padding:7px;display:flex;flex-direction:column;gap:5px}
 .gd-skin:has(.folder) .dock.tight .actions>*{margin:0}
 .dock.tight .choice-list{gap:5px}
@@ -1933,7 +1938,11 @@ function calmNow(){return settings().calm||matchMedia('(prefers-reduced-motion: 
 function say(text,mood,sfx){
   const st=view.st, r=st.retryFace;st.retryFace=false;
   let m=mood||(r?'retry':'think');
-  SFX.play(sfx!==undefined?sfx:m==='retry'?'wrong':m==='found'?'right':m==='happy'?'solve':null);
+  const snd=sfx!==undefined?sfx:m==='retry'?'wrong':m==='found'?'right':m==='happy'?'solve':null;
+  SFX.play(snd);
+  /* 틀리면 맨 앞에 '틀렸어요!'와 깎인 점수를 먼저 보여 줌 */
+  if(snd==='wrong'){const cut=r&&scored(view.ctx.c)?caseScore({...st,wrongs:st.wrongs-1})-caseScore(st):0;
+    text=`<b class="miss">틀렸어요!${cut?` −${cut}점`:''}</b>${text}`}
   if(m==='retry'&&r==='motion'&&!calmNow()) m='retryM';
   if(m==='found'||m==='happy') st.recovering=false;
   if(m==='found'&&!calmNow()) m='foundM';
@@ -1982,6 +1991,9 @@ function fitStage(key){
   }
   if(!side&&!pun&&st.step!=='done'&&need()<H-60) dock.classList.add('stick');
   text.innerHTML=now;
+  /* 붙일 수 없을 만큼 긴 ③ 문제 칸은 답을 누른 뒤 문제 칸 전체가 보이는 곳으로 맞춤 */
+  if(!moved&&!side&&!pun&&st.step===3&&!dock.classList.contains('stick')){
+    const r=dock.getBoundingClientRect();if(r.top<0||r.bottom>H) scrollBy(0,r.height>H?r.top:r.bottom-H)}
   if(moved&&top&&!pun) setTimeout(()=>{if(!top.isConnected) return;
     const y=scrollY+top.getBoundingClientRect().top-4, end=scrollY+paper.getBoundingClientRect().bottom;
     if(side&&st.step==='done') return;
@@ -2006,6 +2018,12 @@ function markRight(st,step){if(st.first[step-1]===null) st.first[step-1]=true}
 /* ---------- 수사 점수: 사건마다 100점에서 시작. 틀리면 -10, 단서를 쓰면 -15, 끝까지 풀면 최소 40점 ---------- */
 const SCORE={start:100,wrong:10,hint:15,min:40};
 function caseScore(st){return Math.max(SCORE.min,SCORE.start-SCORE.wrong*(st.wrongs||0)-SCORE.hint*(st.hintsUsed||0))}
+/* 점수가 왜 깎였는지: 틀린 횟수와 단서 횟수 */
+function scoreWhy(st){
+  const w=st.wrongs||0, h=st.hintsUsed||0;if(!w&&!h) return '틀림 0번, 단서 0번';
+  const a=[];if(w) a.push(`틀림 ${w}번 −${w*SCORE.wrong}`);if(h) a.push(`단서 ${h}번 −${h*SCORE.hint}`);
+  return a.join(', ')+(SCORE.start-w*SCORE.wrong-h*SCORE.hint<SCORE.min?`, 최소 ${SCORE.min}점 보장`:'');
+}
 function scored(c){return c.type!=='training'&&!c.practice}
 function gaugeHtml(st){
   const v=caseScore(st);
@@ -2057,7 +2075,7 @@ function restoreProgress(){
     else if(!view.ctxs&&p.pun) st.pun=p.pun;
   }
   const ap=st.step===2&&st.active&&view.ctx.P[st.active];
-  say(`다시 왔군요! 지난번에 멈춘 <b>${where}</b>부터 이어서 수사해요.${st.step!==3&&briefBase(view.ctx.c).sit?sitHtml(briefBase(view.ctx.c)):''}${ap?` ${ap.who}, ${josa(view.ctx.rules.phenoName(ap.pheno),'이에요','예요')}. 유전자형은?`:''}${st.step===3?'<br>'+(view.ctxs?comboStep3Line():view.ctx.c.final?finalLine(view.ctx):step3Line(view.ctx)):''}`,'happy',null);
+  say(`다시 왔군요! 지난번에 멈춘 <b>${where}</b>부터 이어서 수사해요.${scored(view.ctx.c)&&caseScore(st)<SCORE.start?` 점수도 이어져서 지금 <b>${caseScore(st)}점</b>(${scoreWhy(st)})이에요.`:''}${st.step!==3&&briefBase(view.ctx.c).sit?sitHtml(briefBase(view.ctx.c)):''}${ap?` ${ap.who}, ${josa(view.ctx.rules.phenoName(ap.pheno),'이에요','예요')}. 유전자형은?`:''}${st.step===3?'<br>'+(view.ctxs?comboStep3Line():view.ctx.c.final?finalLine(view.ctx):step3Line(view.ctx)):''}`,'happy',null);
 }
 function openCase(id){
   const c=CASE_BY_ID[id];
@@ -2332,7 +2350,7 @@ function probReport(ctx,st,pq){
 }
 function whyList(t){const a=String(t).split(/(?<=[.。])\s+/).filter(Boolean);return `<ul class="why-list">${a.map(x=>`<li>${x}</li>`).join('')}</ul>`}
 function recordRow(st,m,s){
-  return `<div class="rec-row">${scored(view.ctx.c)?`<span>수사 점수<b>${caseScore(st)}점</b></span>`:''}<span>한 번에 맞힌 단계<b>${st.first.filter(Boolean).length}/3</b></span><span>유진의 단서<b>${st.hintsUsed}회</b></span><span>수사 시간<b>${m}분 ${s}초</b></span></div>`;
+  return `<div class="rec-row">${scored(view.ctx.c)?`<span>수사 점수<b>${caseScore(st)}점</b></span>`:''}<span>한 번에 맞힌 단계<b>${st.first.filter(Boolean).length}/3</b></span>${scored(view.ctx.c)?`<span>틀린 횟수<b>${st.wrongs||0}회</b></span>`:''}<span>유진의 단서<b>${st.hintsUsed}회</b></span><span>수사 시간<b>${m}분 ${s}초</b></span></div>`;
 }
 function reportCombo(st){
   const m=Math.floor(st.seconds/60), s=st.seconds%60, cs=view.ctxs, c=cs[0].c.comboOf;
@@ -2361,7 +2379,7 @@ function findTap(id){
 function pairTap(id){
   const {ctx,st}=view, s=st.s1, P=ctx.P, R=ctx.rules, L=i=>P[i].label, nm=i=>R.phenoName(P[i].pheno), k=s.pick, pa=P[k.child].parents;
   if(k.pa.includes(id)){say(`${josa(L(id),'은','는')} 이미 골랐어요. ${L(k.child)}의 <b>나머지 부모 한 명</b>을 눌러 봐요.`,'hint');return}
-  if(!pa.includes(id)){say(`${josa(L(id),'은','는')} ${id===k.child?'방금 찾은 자녀예요':L(k.child)+'의 부모가 아니에요'}. ${L(k.child)}에서 <b>세로선을 따라 올라가면</b> 가로선으로 이어진 부부가 있어요.`,'hint');return}
+  if(!pa.includes(id)){say(`${josa(L(id),'은','는')} ${id===k.child?'방금 찾은 자녀예요':L(k.child)+'의 부모가 아니에요'}. ${L(k.child)}에서 <b>세로선을 따라 올라가면</b> 가로선으로 이어진 부부가 있어요.`,'think','wrong');return}
   k.pa.push(id);
   if(k.pa.length<2){say(`맞아요! ${josa(L(id),'은','는')} ${josa(nm(id),'이에요','예요')}. 이제 <b>나머지 부모 한 명</b>을 눌러 봐요.`,'found');return}
   s.trio={parents:[...k.pa].sort((x,y)=>P[x].num-P[y].num),child:k.child};s.pick=null;s.phase='which';
@@ -2443,7 +2461,7 @@ function warmFind(id){
   st.focus={area:[...w.pa,w.o,w.ab],mark:st.s1.miss>1?[w.o]:[]};
   say(w.pa.includes(id)?`${josa(L(id),'은','는')} 부모예요. 두 사람에게서 세로선을 따라 내려가 <b>자녀</b>를 눌러 봐요.`
     :id===w.ab?`${josa(L(id),'은','는')} AB형! A는 ${L(P[a].pheno==='A'?a:b)}에게, B는 ${L(P[a].pheno==='A'?b:a)}에게 이미 보이던 글자예요. 부모에게 <b>없던 글자</b>가 나타난 자녀를 찾아봐요.`
-    :`${josa(L(id),'은','는')} 노란색 부모의 자녀가 아니에요. <b>${nm(a)} ${L(a)}</b>, <b>${nm(b)} ${L(b)}</b>에게서 세로선으로 이어진 자녀를 봐요.`,'hint');
+    :`${josa(L(id),'은','는')} 노란색 부모의 자녀가 아니에요. <b>${nm(a)} ${L(a)}</b>, <b>${nm(b)} ${L(b)}</b>에게서 세로선으로 이어진 자녀를 봐요.`,'think','wrong');
 }
 function warmDom(k){
   const {ctx,st}=view, w=warmInfo(ctx), L=w.L, [a,b]=w.pa, R=ctx.rules, nm=i=>R.phenoName(ctx.P[i].pheno);
@@ -2625,7 +2643,7 @@ function finishCase(ctx,st,text){
   if(ctx.c.practice){practiceSolved(st);say(text,'happy');return}
   const before=rankOf(), prevBest=recScore(ctx.c.id,Store.data.cases[ctx.c.id]);saveSolved(ctx,st);syncRankIcon();const after=rankOf();
   st.rankUp=before!==after?after:null;
-  const sc=caseScore(st), scLine=`<br>이번 수사 점수 <b>${sc}점</b>${prevBest&&sc>prevBest?' · 최고 기록 경신!':''}`;
+  const sc=caseScore(st), scLine=`<br>이번 수사 점수 <b>${sc}점</b> (${scoreWhy(st)})${prevBest&&sc>prevBest?' · 최고 기록 경신!':''}`;
   say(text+scLine+(st.rankUp?`<br>🎖 <b>승급!</b> 오늘부터 <b>${st.rankUp}</b>이에요!`:''),'happy');
   if(st.rankUp) SFX.play('rank',1100);
   if(ctx.c.final&&CLIENT_REPLY[ctx.c.id]) st.line.reply=st.stampKey;
@@ -2894,6 +2912,11 @@ function act(name,val){
   }
   rerender();
 }
+/* 빠르게 두 번 누르거나 화면이 움직이는 사이에 누른 것이 다음 문제의 오답·단서로 들어가지 않게,
+   문제가 바뀐 뒤 TAP.gap(ms) 안에 누른 것은 무시함 */
+const TAP={gap:500,at:-1e9,key:''};
+function tapKey(){const s=view&&view.st;return s?[s.step,s.qi,s.brief,s.part,s.s1&&s.s1.phase,s.s1&&s.s1.pick&&s.s1.pick.pa.length,s.active,s.s2done,s.wrongs,s.hintsUsed,s.obs&&s.obs.done,s.stampKey].join():''}
+function tooSoon(e){return e.isTrusted&&view&&location.hash.startsWith('#/case/')&&e.target.closest('#app,#dock')&&e.timeStamp-TAP.at<TAP.gap}
 function rerender(){
   if(location.hash.startsWith('#/case/')) saveProgress();
   const key=document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.key;
@@ -2901,9 +2924,11 @@ function rerender(){
   route();
   document.querySelectorAll('.pedigree-wrap').forEach((w,k)=>{if(wraps[k]) w.scrollLeft=wraps[k]});
   if(key){const el=document.querySelector(`[data-key="${CSS.escape(key)}"]`);if(el) el.focus({preventScroll:true})}
+  const k=tapKey();if(k!==TAP.key){TAP.key=k;TAP.at=performance.now()}
 }
 
 document.addEventListener('click',e=>{
+  if(tooSoon(e)) return;
   const n=e.target.closest('[data-nav]');
   if(n&&!n.disabled){location.hash=n.dataset.nav;return}
   const b=e.target.closest('[data-act]');
