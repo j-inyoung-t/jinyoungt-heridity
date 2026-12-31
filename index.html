@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-oARIvP3FHaya7veFbd3fxpn0FuRO8isTWloR11Zi8KI='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-kdYSaq+16ns9Z7+b/hJnjRVeO/87iIpJTBidnzIPekw='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>유전 탐정 사무소</title>
@@ -3806,18 +3806,24 @@ document.addEventListener('click',e=>{
   const t=e.target.closest('button,.person,a[href],summary');
   if(t&&!t.disabled&&!t.closest('#bgmBtn')&&!t.closest('#nbBtn')) SFX.play('tap');
 },true);
-/* 배경 음악: 브라우저가 소리 자동 재생을 막으므로 첫 터치·클릭 때 시작 */
+/* 배경 음악: 브라우저가 소리 자동 재생을 막으므로 첫 터치·클릭 때 시작.
+   휴대폰·패드는 손가락을 댈 때(pointerdown)가 아니라 뗄 때(pointerup·click) 허락하므로, 켜질 때까지 누를 때마다 다시 시도함 */
 const BGM={a:null,
-  el(){if(!this.a){this.a=new Audio('bgm.mp3');this.a.loop=true;this.a.volume=.3;this.a.preload='none'}return this.a},
+  el(){if(!this.a){this.a=new Audio('bgm.mp3');this.a.loop=true;this.a.volume=.3;this.a.preload='none';
+    ['play','pause'].forEach(k=>this.a.addEventListener(k,()=>this.sync()))}return this.a},
   sync(){const on=settings().bgm,b=document.getElementById('bgmBtn');
     if(b) b.setAttribute('aria-pressed',on&&this.a&&!this.a.paused?'true':'false');
     if(!on&&this.a) this.a.pause();},
-  play(){const a=this.el();a.play().then(()=>this.sync()).catch(()=>this.sync())},
+  play(){const a=this.el();a.play().then(()=>this.sync()).catch(()=>{if(a.error&&this.a===a) this.a=null;this.sync()})},
+  /* 켜 두었는데 멈춰 있으면 다시 틂(안내 영상을 보는 동안은 빼고) */
+  wake(){if(settings().bgm&&(!this.a||this.a.paused)&&document.getElementById('vidModal').hidden) this.play()},
 };
-document.addEventListener('pointerdown',function first(e){
+['pointerdown','pointerup','click','keydown'].forEach(k=>document.addEventListener(k,e=>{
   if(e.target.closest&&e.target.closest('#bgmBtn')) return;
-  if(settings().bgm) BGM.play();
-},{once:true,capture:true});
+  BGM.wake();
+},true));
+/* 다른 앱에 다녀오거나 화면을 껐다 켜서 멈춘 음악 이어 틀기 */
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&BGM.a) BGM.wake()});
 document.addEventListener('click',e=>{
   if(!e.target.closest||!e.target.closest('#bgmBtn')) return;
   const playing=BGM.a&&!BGM.a.paused;
